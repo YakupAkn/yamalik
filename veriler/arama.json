@@ -1,20 +1,20 @@
 {
     "surum":  1,
-    "guncelleme":  "2026-12-06 14:37",
+    "guncelleme":  "2026-12-06 14:48",
     "kayitlar":  [
                      {
                          "slug":  "mind-scanners",
                          "ad":  "Mind Scanners",
                          "kisa":  "Distopik bir toplumda zihin taraması yapan psikiyatr rolündesin; hastaların diyalogları ve arayüz Türkçe.",
                          "kapak":  "oyunlar/mind-scanners/kapak.jpg",
-                         "metin":  "Mind Scanners Distopik bir toplumda zihin taraması yapan psikiyatr rolündesin; hastaların diyalogları ve arayüz Türkçe. The Outer Zone Simülasyon Macera Bulmaca Menü ve arayüz Diyaloglar Görev metinleri Kurulum paketi v1.0.4 uyumlu 5.854 satır %100 dolu çeviri Türkçe Yama (v1.0.4) v1.0.4 uyumlu resources.assets + level1 kurulum paketi. Çeviri Tablosu 5.854 satırlık kaynak çeviri tablosu; id, en ve tr sütunları."
+                         "metin":  "Mind Scanners Distopik bir toplumda zihin taraması yapan psikiyatr rolündesin; hastaların diyalogları ve arayüz Türkçe. The Outer Zone 1.0.0 Simülasyon Macera Bulmaca Menü ve arayüz Diyaloglar Görev metinleri Kurulum paketi v1.0.4 uyumlu 5.854 satır %100 dolu çeviri Türkçe Yama (v1.0.4) v1.0.4 uyumlu resources.assets + level1 kurulum paketi. Çeviri Tablosu 5.854 satırlık kaynak çeviri tablosu; id, en ve tr sütunları."
                      },
                      {
                          "slug":  "scp-containment-breach",
                          "ad":  "SCP: Containment Breach",
                          "kisa":  "Tesisin karanlık koridorlarında hayatta kalmaya çalışırken menüler, altyazılar ve belgeler artık Türkçe.",
                          "kapak":  "oyunlar/scp-containment-breach/kapak.jpg",
-                         "metin":  "SCP: Containment Breach Tesisin karanlık koridorlarında hayatta kalmaya çalışırken menüler, altyazılar ve belgeler artık Türkçe. Joonas \"Regalis\" Rikkonen Korku Hayatta Kalma Birinci Şahıs Menü ve ayarlar Altyazılar Eşya adları Ölüm mesajları SCP-294 içecekleri ASCII yedek sürüm 42 oyun içi belge Metinler Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri; Türkçe + ASCII sürüm. Belgeler (v2) Orijinal çözünürlükte 42 belge görseli; dosya adları oyuna hazır."
+                         "metin":  "SCP: Containment Breach Tesisin karanlık koridorlarında hayatta kalmaya çalışırken menüler, altyazılar ve belgeler artık Türkçe. Joonas \"Regalis\" Rikkonen 1.1.0 Korku Hayatta Kalma Birinci Şahıs Menü ve ayarlar Altyazılar Eşya adları Ölüm mesajları SCP-294 içecekleri ASCII yedek sürüm 42 oyun içi belge Metinler Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri; Türkçe + ASCII sürüm. Belgeler (v2) Orijinal çözünürlükte 42 belge görseli; dosya adları oyuna hazır."
                      }
                  ]
 }

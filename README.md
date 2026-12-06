@@ -40,8 +40,9 @@ dizin-olustur.ps1      klasör tarayıcı / JSON üretici
 2. İçine `oyun.json`, `kapak.jpg`, `galeri/` ve `yamalar/` ekle.
 3. `oyun.json` içinde en az `ad` alanı bulunsun. İsteğe bağlı alanlar:
    `etiket`, `kisa`, `gelistirici`, `cikis`, `turler`, `aciklama`,
-   `ozellikler`, `kurulum`, `notlar`, `istatistikler`, `yamaAdlari`,
-   `yamaAciklamalari`, `oneCikanYama`.
+   `ozellikler`, `kurulum`, `notlar`, `istatistikler`, `surum`,
+   `degisiklikler`, `yamaAdlari`, `yamaAciklamalari`, `oneCikanYama`.
+   `degisiklikler` her kaydında `surum`, `tarih` ve `maddeler` alanlarını taşır.
 4. Dizini yenile:
 
 ```powershell
@@ -91,6 +92,12 @@ okunduğu için sayfaların `file://` yerine HTTP üzerinden açılması gerekir
 - `system_sheet.csv` — 5.854 satırlık kaynak çeviri tablosu. `id` ve `en`
   sütunları kaynaktır; Türkçe karşılıklar `tr` sütunundadır. CSV doğrudan
   oyuna kopyalanmaz; uygulanmış hâli kurulum paketindeki iki dosyadır.
+
+## Yasal not
+
+Bu sitedeki indirmeler oyunların tam sürümünü içermez. Yalnızca Türkçe yama
+dosyaları paylaşılır; oyunu ayrıca satın almak gerekir. Oyun adları ve kapak
+görselleri ilgili hak sahiplerine aittir.
 
 ## Lisans ve emeği geçenler
 

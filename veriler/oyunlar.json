@@ -1,6 +1,6 @@
 {
     "surum":  1,
-    "guncelleme":  "2026-12-06 14:37",
+    "guncelleme":  "2026-12-06 14:48",
     "oyunlar":  [
                     {
                         "slug":  "mind-scanners",
@@ -61,6 +61,18 @@
                                               {
                                                   "deger":  "4.252",
                                                   "etiket":  "Türkçe karakterli satır"
+                                              }
+                                          ],
+                        "surum":  "1.0.0",
+                        "degisiklikler":  [
+                                              {
+                                                  "surum":  "1.0.0",
+                                                  "tarih":  "2026-12-06",
+                                                  "maddeler":  [
+                                                                   "Menü, arayüz, diyalog ve görev metinleri dahil 5.854 satır Türkçeye çevrildi.",
+                                                                   "v1.0.4 uyumlu `resources.assets` + `level1` kurulum paketi hazırlandı.",
+                                                                   "Kaynak çeviri tablosu `system_sheet.csv` olarak eklendi; parantezli dosya adı kaldırıldı."
+                                                               ]
                                               }
                                           ],
                         "yamalar":  [
@@ -136,6 +148,26 @@
                                               {
                                                   "deger":  "42 görsel",
                                                   "etiket":  "v2 • orijinal boyut"
+                                              }
+                                          ],
+                        "surum":  "1.1.0",
+                        "degisiklikler":  [
+                                              {
+                                                  "surum":  "1.1.0",
+                                                  "tarih":  "2026-12-06",
+                                                  "maddeler":  [
+                                                                   "Belgeler v2 paketi orijinal çözünürlükle yenilendi; görsellerin tamamı görünüyor.",
+                                                                   "Belge dosyalarındaki `_tr` eki kaldırıldı; kurulumda yeniden adlandırma gerekmiyor.",
+                                                                   "Metin paketinin ASCII yedek sürümü ve kurulum notları netleştirildi."
+                                                               ]
+                                              },
+                                              {
+                                                  "surum":  "1.0.0",
+                                                  "tarih":  "2026-12-05",
+                                                  "maddeler":  [
+                                                                   "Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri Türkçeye çevrildi.",
+                                                                   "42 oyun içi belge görseli Türkçeye çevrildi."
+                                                               ]
                                               }
                                           ],
                         "yamalar":  [

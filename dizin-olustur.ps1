@@ -120,6 +120,8 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
         kurulum       = @($meta.kurulum)
         notlar        = @($meta.notlar)
         istatistikler = @($meta.istatistikler)
+        surum         = if ($meta.surum) { [string]$meta.surum } else { '' }
+        degisiklikler = @($meta.degisiklikler)
         yamalar       = @($patches)
         guncelleme    = $lastWrite.ToString('yyyy-MM-dd')
     }
@@ -129,6 +131,7 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
         $game.ad,
         $game.kisa,
         $game.gelistirici,
+        $game.surum,
         ($game.turler -join ' '),
         ($game.ozellikler -join ' '),
         (($patches | ForEach-Object { "$($_.ad) $($_.aciklama)" }) -join ' ')

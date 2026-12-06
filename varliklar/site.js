@@ -116,6 +116,7 @@
 
     const meta = el('div', 'card-meta');
     addTags(meta, game.turler, 3);
+    if (game.surum) meta.appendChild(el('span', 'tag', 'v' + game.surum));
     const patchCount = Array.isArray(game.yamalar) ? game.yamalar.length : 0;
     meta.appendChild(el('span', 'tag', patchCount + ' indirme'));
     body.appendChild(meta);
@@ -287,7 +288,8 @@
         const headText = el('div');
         headText.appendChild(el('h2', null, game.ad));
         const count = game.yamalar.length;
-        headText.appendChild(el('p', null, count + ' indirme paketi • ' + (game.etiket || 'PC')));
+        const version = game.surum ? ' • v' + game.surum : '';
+        headText.appendChild(el('p', null, count + ' indirme paketi • ' + (game.etiket || 'PC') + version));
         head.appendChild(headText);
 
         const detail = el('a', 'btn btn-ghost btn-sm to-detail', 'Oyun sayfası');
@@ -439,9 +441,10 @@
     const head = el('div', 'detail-head');
     head.appendChild(el('h1', null, game.ad));
     if (game.kisa) head.appendChild(el('p', null, game.kisa));
-    if (game.etiket || (Array.isArray(game.turler) && game.turler.length)) {
+    if (game.etiket || game.surum || (Array.isArray(game.turler) && game.turler.length)) {
       const pills = el('div', 'pills');
       if (game.etiket) pills.appendChild(el('span', 'pill', game.etiket));
+      if (game.surum) pills.appendChild(el('span', 'pill', 'Yama v' + game.surum));
       (game.turler || []).forEach(function (item) { pills.appendChild(el('span', 'pill', item)); });
       head.appendChild(pills);
     }
@@ -501,6 +504,28 @@
       main.appendChild(panel);
     }
 
+    if (Array.isArray(game.degisiklikler) && game.degisiklikler.length) {
+      const panel = el('section', 'panel');
+      panel.appendChild(el('h2', null, 'Değişiklik Günlüğü'));
+      const list = el('div', 'changelog');
+      game.degisiklikler.forEach(function (entry) {
+        if (!entry) return;
+        const item = el('div', 'changelog-item');
+        const entryHead = el('div', 'changelog-head');
+        if (entry.surum) entryHead.appendChild(el('span', 'changelog-version', 'v' + entry.surum));
+        if (entry.tarih) entryHead.appendChild(el('span', 'changelog-date', entry.tarih));
+        item.appendChild(entryHead);
+        if (Array.isArray(entry.maddeler) && entry.maddeler.length) {
+          const ul = el('ul', 'changelog-list');
+          entry.maddeler.forEach(function (madde) { ul.appendChild(richText(madde, 'li')); });
+          item.appendChild(ul);
+        }
+        list.appendChild(item);
+      });
+      panel.appendChild(list);
+      main.appendChild(panel);
+    }
+
     addStats(main, game.istatistikler, 4);
 
     const info = el('section', 'panel');
@@ -510,6 +535,7 @@
       ['Geliştirici', game.gelistirici],
       ['Çıkış', game.cikis],
       ['Platform', game.etiket],
+      ['Yama sürümü', game.surum ? 'v' + game.surum : ''],
       ['Güncelleme', game.guncelleme]
     ];
     rows.forEach(function (row) {
@@ -554,6 +580,11 @@
       panel.appendChild(el('p', null, 'Bu oyun için henüz indirilebilir bir paket eklenmedi.'));
       aside.appendChild(panel);
     }
+
+    const legal = el('div', 'legal-note');
+    legal.appendChild(el('strong', null, 'Yasal not'));
+    legal.appendChild(document.createTextNode(' Bu indirmeler oyunun tam sürümünü içermez; yalnızca yama dosyalarını içerir. Oyunu ayrıca satın almanız gerekir.'));
+    aside.appendChild(legal);
 
     layout.appendChild(main);
     layout.appendChild(aside);

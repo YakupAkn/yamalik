@@ -36,6 +36,18 @@
     { "deger": "2 dosya", "etiket": "kurulum paketi" },
     { "deger": "4.252", "etiket": "Türkçe karakterli satır" }
   ],
+  "surum": "1.0.0",
+  "degisiklikler": [
+    {
+      "surum": "1.0.0",
+      "tarih": "2026-12-06",
+      "maddeler": [
+        "Menü, arayüz, diyalog ve görev metinleri dahil 5.854 satır Türkçeye çevrildi.",
+        "v1.0.4 uyumlu `resources.assets` + `level1` kurulum paketi hazırlandı.",
+        "Kaynak çeviri tablosu `system_sheet.csv` olarak eklendi; parantezli dosya adı kaldırıldı."
+      ]
+    }
+  ],
   "oneCikanYama": "Mind-Scanners-Turkce-Yama.zip",
   "yamaAdlari": {
     "Mind-Scanners-Turkce-Yama.zip": "Türkçe Yama (v1.0.4)",

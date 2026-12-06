@@ -34,6 +34,26 @@
     { "deger": "10 INI", "etiket": "5 Türkçe + 5 ASCII" },
     { "deger": "42 görsel", "etiket": "v2 • orijinal boyut" }
   ],
+  "surum": "1.1.0",
+  "degisiklikler": [
+    {
+      "surum": "1.1.0",
+      "tarih": "2026-12-06",
+      "maddeler": [
+        "Belgeler v2 paketi orijinal çözünürlükle yenilendi; görsellerin tamamı görünüyor.",
+        "Belge dosyalarındaki `_tr` eki kaldırıldı; kurulumda yeniden adlandırma gerekmiyor.",
+        "Metin paketinin ASCII yedek sürümü ve kurulum notları netleştirildi."
+      ]
+    },
+    {
+      "surum": "1.0.0",
+      "tarih": "2026-12-05",
+      "maddeler": [
+        "Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri Türkçeye çevrildi.",
+        "42 oyun içi belge görseli Türkçeye çevrildi."
+      ]
+    }
+  ],
   "oneCikanYama": "SCP-CB-Turkce-Yama.zip",
   "gizliYamalar": ["SCP_Turkce_Belgeler_Yama.zip"],
   "yamaAdlari": {

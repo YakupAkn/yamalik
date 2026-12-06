@@ -592,6 +592,26 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
 .note-list { margin: 0; padding-left: 19px; }
 .note-list li { color: #b6c5d2; margin: 6px 0; }
 
+.changelog { display: flex; flex-direction: column; gap: 16px; }
+.changelog-item { border-left: 2px solid #2f4d66; padding-left: 14px; }
+.changelog-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.changelog-version { color: #fff; font-weight: 800; font-size: 14px; }
+.changelog-date { color: var(--muted); font-size: 12px; }
+.changelog-list { margin: 6px 0 0; padding-left: 18px; color: #b6c5d2; font-size: 13.5px; }
+.changelog-list li { margin: 4px 0; }
+
+.legal-note {
+  padding: 12px 14px;
+  background: #1a2735;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 5px;
+  color: #9fbdd2;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.legal-note strong { color: #dbe8f2; }
+
 .info-list { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .info-list div { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--border-soft); padding-bottom: 7px; }
 .info-list div:last-child { border-bottom: 0; padding-bottom: 0; }
