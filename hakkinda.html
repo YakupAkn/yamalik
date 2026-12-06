@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hakkında — Yamalık</title>
+<meta name="description" content="Yamalık nedir, yamalar nasıl hazırlanır, oyun klasörleri nasıl eklenir ve içerik güvenliği nasıl sağlanır?">
+<link rel="stylesheet" href="varliklar/stil.css">
+<script src="varliklar/site.js" defer></script>
+</head>
+<body data-page="hakkinda">
+<a class="skip-link" href="#main">İçeriğe atla</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">YAMA<span>LIK</span></a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="index.html">Mağaza</a>
+      <a href="yamalar.html">Yamalar</a>
+      <a href="ara.html">Arama</a>
+      <a href="hakkinda.html" aria-current="page">Hakkında</a>
+    </nav>
+    <form class="searchbox" action="ara.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Yama ara..." aria-label="Yama ara">
+      <button type="submit" aria-label="Ara">⌕</button>
+    </form>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="page-head">
+    <h1>Hakkında</h1>
+    <p>Yamalık, oyunları Türkçe oynamak için hazırlanmış gayriresmî yama ve çeviri arşividir. İçerikler oyun klasörlerinde tutulur; site bu klasörlerden üretilen JSON verisiyle çalışır.</p>
+  </div>
+
+  <section class="panel">
+    <h2>Burada ne var?</h2>
+    <ul>
+      <li><strong>SCP: Containment Breach</strong> — menü, altyazı, eşya ve ölüm mesajlarını kapsayan metin yaması; ayrıca 42 oyun içi belge görseli.</li>
+      <li><strong>Mind Scanners</strong> — v1.0.4 için kurulum paketi ve 5.854 satırlık kaynak çeviri tablosu; menü, arayüz ve diyaloglar.</li>
+      <li>Her oyunun kendi detay sayfasında açıklama, galeri, kurulum adımları ve indirme paketleri bulunur.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Klasör yapısı</h2>
+    <p>Her oyun kendi klasöründe durur. Kapak ve galeri görselleri, yama paketleri ve açıklama bilgileri aynı klasörde toplanır:</p>
+    <pre>oyunlar/
+  scp-containment-breach/
+    oyun.json          açıklama, kurulum, özellikler
+    kapak.jpg          kart ve detay kapağı
+    galeri/            1.jpg, 2.jpg, 3.jpg ...
+    yamalar/           zip, csv ve diğer indirme dosyaları
+  mind-scanners/
+    ...</pre>
+    <p>Görselleri veya yamaları değiştirdikten sonra dizin betiğini çalıştır:</p>
+    <pre>powershell -ExecutionPolicy Bypass -File .\dizin-olustur.ps1</pre>
+    <p>Betik klasörleri tarar, dosya boyutlarını hesaplar ve <code>veriler/oyunlar.json</code> ile <code>veriler/arama.json</code> dosyalarını yeniden üretir. Yeni bir görsel eklediğinde galeriye otomatik girer.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Güvenlik yaklaşımı</h2>
+    <ul>
+      <li>Tüm içerik JSON dosyalarından gelir; sayfalar veriyi HTML olarak yorumlamaz, DOM düğümleri <code>textContent</code> ile kurulur.</li>
+      <li>İndirme ve görsel yolları yalnızca site içindeki göreli adreslere izin verilerek doğrulanır; dış adresler ve <code>..</code> içeren yollar reddedilir.</li>
+      <li>Detay sayfası yalnızca doğrulanmış klasör adlarını (<code>a-z</code>, <code>0-9</code>, <code>-</code>) kabul eder.</li>
+      <li>Site üçüncü taraf betik, reklam veya takip kodu içermez.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Emeği geçenler ve lisans</h2>
+    <ul>
+      <li>SCP: Containment Breach — Joonas “Regalis” Rikkonen ve katkıda bulunanlar. Evren: <a href="https://scp-wiki.wikidot.com/" target="_blank" rel="noopener noreferrer">SCP Wiki</a>.</li>
+      <li>Mind Scanners — The Outer Zone.</li>
+      <li>Türkçe çeviri ve düzenleme: Yakup Delil Akın.</li>
+      <li>Çeviri metinleri <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> lisansıyla paylaşılır.</li>
+    </ul>
+    <p>Bu site oyun geliştiricileri, yayıncıları veya Steam ile bağlantılı değildir. Tüm oyun adları ve görselleri ilgili sahiplerine aittir.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Küçük not</h2>
+    <p>SCP-294 klavyesinde Türkçe harf yoktur; içecekleri <code>kahve</code>, <code>cikolata</code>, <code>portakal suyu</code> gibi harfsiz yaz.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>YAMALIK • Türkçe yama merkezi</span>
+    <span>Gayriresmî hayran çalışması</span>
+  </div>
+</footer>
+</body>
+</html>

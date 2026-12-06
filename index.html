@@ -3,103 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCP: Containment Breach Türkçe Yama | Yamalık</title>
-<meta name="description" content="SCP: Containment Breach için gayriresmî Türkçe yama: menüler, altyazılar ve oyun içi metinler.">
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fbf8ef;color:#161616;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:#161616}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{background:#141414;color:#fff;border-bottom:4px solid #ffd23f}
-header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;min-height:64px}
-.logo{font-weight:900;font-size:22px;letter-spacing:.04em;margin-right:auto}
-header a{color:#fff;text-decoration:none;padding:10px 0}
-header a:hover{color:#ffd23f}
-.hero{background:#141414;color:#fff;padding:36px 0 44px}
-.crumb{color:#ffd23f;font-size:14px;font-weight:600}
-h1{margin:8px 0 12px;font-size:clamp(28px,5vw,42px);line-height:1.15}
-.hero p{margin:0;max-width:640px;color:#d6d6d6}
-.grid{display:flex;flex-wrap:wrap;gap:24px;padding-top:28px;padding-bottom:48px;align-items:flex-start}
-.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
-aside{flex:1 1 280px}
-.card{background:#fff;border:1px solid #e3dcc6;border-radius:14px;padding:24px}
-h2{margin:0 0 12px;font-size:21px}
-ol,ul{margin:0;padding-left:22px}
-li{margin:6px 0}
-table{width:100%;border-collapse:collapse}
-td{padding:9px 0;border-bottom:1px solid #eee7d3}
-td+td{text-align:right;font-weight:700}
-code{background:#f3eed9;padding:2px 6px;border-radius:5px;font-size:14px;overflow-wrap:anywhere}
-.btn{display:block;text-align:center;background:#ffd23f;color:#141414;font-weight:800;font-size:18px;padding:15px;border-radius:10px;text-decoration:none}
-.btn:hover{background:#f2c21f}
-.note{font-size:14px;color:#555;margin:12px 0 0}
-#started{display:none;margin-top:14px;background:#141414;color:#fff;border-radius:10px;padding:14px;font-size:14px}
-#started a{color:#ffd23f}
-footer{border-top:1px solid #e3dcc6;padding:24px 0;font-size:14px;color:#555}
-</style>
+<title>Yamalık — Türkçe Yama Merkezi</title>
+<meta name="description" content="SCP: Containment Breach ve Mind Scanners için Türkçe yamalar: metinler, belgeler ve çeviri tabloları.">
+<link rel="stylesheet" href="varliklar/stil.css">
+<script src="varliklar/site.js" defer></script>
 </head>
-<body>
-<header><div class="wrap">
-<span class="logo">YAMALIK</span>
-<a href="#hakkinda">Hakkında</a>
-<a href="#kurulum">Kurulum</a>
-<a href="#indir">İndir</a>
-</div></header>
+<body data-page="magaza">
+<a class="skip-link" href="#main">İçeriğe atla</a>
 
-<div class="hero"><div class="wrap">
-<div class="crumb">Keşfet / Türkçe yama</div>
-<h1>SCP: Containment Breach Türkçe Yama</h1>
-<p>Menüler, altyazılar ve oyun içi metinler Türkçe. Gayriresmî hayran çalışmasıdır, şu an test aşamasındadır.</p>
-</div></div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">YAMA<span>LIK</span></a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="index.html" aria-current="page">Mağaza</a>
+      <a href="yamalar.html">Yamalar</a>
+      <a href="ara.html">Arama</a>
+      <a href="hakkinda.html">Hakkında</a>
+    </nav>
+    <form class="searchbox" action="ara.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Yama ara..." aria-label="Yama ara">
+      <button type="submit" aria-label="Ara">⌕</button>
+    </form>
+  </div>
+</header>
 
-<div class="wrap grid">
-<main class="main">
-<section class="card" id="hakkinda">
-<h2>Neler çevrildi?</h2>
-<table>
-<tr><td>Menüler, ayarlar, ipuçları, başarımlar</td><td>Türkçe</td></tr>
-<tr><td>Konuşma ve ses efekti altyazıları</td><td>Türkçe</td></tr>
-<tr><td>Eşya adları ve ölüm mesajları</td><td>Türkçe</td></tr>
-<tr><td>SCP-294 içecek mesajları</td><td>Türkçe</td></tr>
-<tr><td>Seslendirme</td><td>İngilizce</td></tr>
-<tr><td>Belgeler, etiketler, tabelalar</td><td>İngilizce</td></tr>
-</table>
-<p class="note">SCP-294 klavyesinde Türkçe harf olmadığı için içecekleri harfsiz yaz: <code>kahve</code>, <code>cikolata</code>, <code>portakal suyu</code>.</p>
+<section class="feature" id="feature">
+  <img class="feature-img" id="feature-img" alt="" hidden>
+  <div class="wrap">
+    <div class="feature-content">
+      <span class="eyebrow" id="feature-eyebrow">Öne çıkan</span>
+      <h1 id="feature-title">Türkçe Yama Merkezi</h1>
+      <p id="feature-desc">Oyunlarını kendi dilinde oyna. Metinler, altyazılar ve oyun içi belgeler için hazırlanmış gayriresmî Türkçe yamalar.</p>
+      <div class="pills" id="feature-pills">
+        <span class="pill" id="pill-games">2 oyun</span>
+        <span class="pill" id="pill-patches">3 indirme paketi</span>
+        <span class="pill">Ücretsiz</span>
+      </div>
+      <div class="feature-actions" id="feature-actions"></div>
+    </div>
+  </div>
 </section>
 
-<section class="card" id="kurulum">
-<h2>Kurulum (Steam sürümü)</h2>
-<ol>
-<li>İndirdiğin zip dosyasına sağ tıkla, <b>Tümünü ayıkla</b> de.</li>
-<li>Steam'de oyuna sağ tıkla, <b>Yönet</b>, <b>Yerel dosyalara göz at</b>.</li>
-<li>Oyundaki <code>Data</code> klasörünü başka bir yere kopyalayıp yedekle.</li>
-<li>Ayıkladığın <code>Turkce\Data</code> içindeki 5 dosyayı oyunun <code>Data</code> klasörüne yapıştır, <b>Değiştir</b> de.</li>
-<li>Oyunu aç.</li>
-</ol>
-<p class="note"><b>Harfler "?", kutu veya boş çıkarsa:</b> aynı işlemi <code>ASCII_Yedek\Data</code> içindeki dosyalarla yap.</p>
-<p class="note"><b>Kaldırmak için:</b> yedeklediğin dosyaları geri kopyala. Steam güncellemesi yamayı silebilir; o zaman yeniden yapıştır.</p>
-</section>
+<main class="wrap" id="main">
+  <div class="section-head">
+    <h2>Tüm Oyunlar</h2>
+    <div class="line"></div>
+    <span class="hint">karttan detay sayfasına geç</span>
+  </div>
 
-<section class="card">
-<h2>Lisans ve emeği geçenler</h2>
-<ul>
-<li>Oyun: Joonas "Regalis" Rikkonen ve katkıda bulunanlar (<a href="https://github.com/Regalis11/scpcb">kaynak kodu</a>).</li>
-<li>Evren: <a href="https://scp-wiki.wikidot.com/">SCP Wiki</a> topluluğu.</li>
-<li>Çeviri: Yakup Delil Akın, özgün İngilizce metinler Türkçeye çevrildi.</li>
-<li>Lisans: <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.tr">CC BY-SA 3.0</a>. Yamayı aynı lisansla paylaşabilirsin.</li>
-</ul>
-</section>
+  <div class="card-grid" id="cardlist">
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+  </div>
 </main>
 
-<aside class="card" id="indir">
-<h2>İndir</h2>
-<a class="btn" href="SCP-CB-Turkce-Yama.zip" download onclick="document.getElementById('started').style.display='block'">Yamayı indir (.zip)</a>
-<div id="started" role="status">İndirme isteği gönderildi. Tarayıcının İndirilenler bölümüne bak (Ctrl+J), sonra <a href="#kurulum">kurulum adımlarını</a> izle.</div>
-<p class="note">İçinde Türkçe harfli ve harfsiz (ASCII) sürüm birlikte gelir. Oyunun kendisi dahil değildir.</p>
-</aside>
-</div>
-
-<footer><div class="wrap">Bu site oyunun geliştiricileri veya SCP Wiki ile bağlantılı değildir.</div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>YAMALIK • Türkçe yama merkezi</span>
+    <span>Gayriresmî hayran çalışması • <a href="hakkinda.html">Bilgi</a></span>
+  </div>
+</footer>
 </body>
 </html>

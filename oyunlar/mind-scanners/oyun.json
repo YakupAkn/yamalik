@@ -1,0 +1,48 @@
+{
+  "ad": "Mind Scanners",
+  "etiket": "Steam • PC",
+  "kisa": "Distopik bir toplumda zihin taraması yapan psikiyatr rolündesin; hastaların diyalogları ve arayüz Türkçe.",
+  "gelistirici": "The Outer Zone",
+  "cikis": "2021",
+  "turler": ["Simülasyon", "Macera", "Bulmaca"],
+  "aciklama": [
+    "Mind Scanners, bürokratik bir distopyada geçen bir zihin tarama simülasyonu. Hastaları dinliyor, zihinlerini tarıyor ve toplumun normlarına uyup uymadıklarına karar veriyorsun. Her karar hem hastanın hem de senin hikâyeni değiştiriyor.",
+    "Türkçe çalışma; menü, arayüz, diyalog ve görev metinleri dahil 5.854 satırın tamamını kapsıyor. Kurulum paketi, oyunun v1.0.4 sürümündeki `resources.assets` ve `level1` dosyalarına uygulanmış hâli içerir. `system_sheet.csv` ise yamanın kaynak çeviri tablosudur."
+  ],
+  "ozellikler": [
+    "Menü ve arayüz",
+    "Diyaloglar",
+    "Görev metinleri",
+    "Kurulum paketi",
+    "v1.0.4 uyumlu",
+    "5.854 satır",
+    "%100 dolu çeviri"
+  ],
+  "kurulum": [
+    "Oyunu tamamen kapat ve `Mind Scanners_Data` klasörünün bir yedeğini al.",
+    "`Mind-Scanners-Turkce-Yama.zip` paketini indir.",
+    "Zip içindeki `resources.assets` ve `level1` dosyalarını oyunun `Mind Scanners_Data` klasörüne çıkar; var olan dosyaların üzerine yaz.",
+    "Oyunu aç ve Ayarlar > Dil bölümünden Türkçe seç.",
+    "Steam üzerinden dosya doğrulaması yaparsan yama silinir; zip'i yeniden uygula."
+  ],
+  "notlar": [
+    "Kurulum paketi Mind Scanners v1.0.4 için hazırlandı.",
+    "`system_sheet.csv` kaynak çeviri tablosudur; doğrudan oyuna kopyalanmaz. Uygulanmış hâli zip içindeki `resources.assets` ve `level1` dosyalarıdır.",
+    "Tabloda boş veya İngilizce bırakılmış satır yok; 4.252 satırda Türkçe karakter bulunuyor."
+  ],
+  "istatistikler": [
+    { "deger": "5.854", "etiket": "çevrilen satır" },
+    { "deger": "%100", "etiket": "dolu çeviri" },
+    { "deger": "2 dosya", "etiket": "kurulum paketi" },
+    { "deger": "4.252", "etiket": "Türkçe karakterli satır" }
+  ],
+  "oneCikanYama": "Mind-Scanners-Turkce-Yama.zip",
+  "yamaAdlari": {
+    "Mind-Scanners-Turkce-Yama.zip": "Türkçe Yama (v1.0.4)",
+    "system_sheet.csv": "Çeviri Tablosu"
+  },
+  "yamaAciklamalari": {
+    "Mind-Scanners-Turkce-Yama.zip": "v1.0.4 uyumlu resources.assets + level1 kurulum paketi.",
+    "system_sheet.csv": "5.854 satırlık kaynak çeviri tablosu; id, en ve tr sütunları."
+  }
+}

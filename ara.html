@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arama — Yamalık</title>
+<meta name="description" content="Oyun adı, tür veya yama adına göre Türkçe yama ara.">
+<link rel="stylesheet" href="varliklar/stil.css">
+<script src="varliklar/site.js" defer></script>
+</head>
+<body data-page="ara">
+<a class="skip-link" href="#main">İçeriğe atla</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">YAMA<span>LIK</span></a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="index.html">Mağaza</a>
+      <a href="yamalar.html">Yamalar</a>
+      <a href="ara.html" aria-current="page">Arama</a>
+      <a href="hakkinda.html">Hakkında</a>
+    </nav>
+    <form class="searchbox" action="ara.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Yama ara..." aria-label="Yama ara">
+      <button type="submit" aria-label="Ara">⌕</button>
+    </form>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="page-head">
+    <h1>Yama Ara</h1>
+    <p>Oyun adı, tür, geliştirici veya yama adına göre ara. Dizin, oyun klasörlerinden üretilen <code>veriler/arama.json</code> dosyasından okunur.</p>
+  </div>
+
+  <div class="search-panel">
+    <form id="search-form" role="search">
+      <label for="search-q">Arama dizini</label>
+      <div class="search-input-row">
+        <input id="search-q" name="q" type="search" placeholder="Örn. SCP, korku, belge, Mind Scanners" autocomplete="off">
+        <button class="btn btn-primary" type="submit">Ara</button>
+      </div>
+    </form>
+    <p class="result-meta" id="result-meta">Dizin yükleniyor…</p>
+  </div>
+
+  <div class="section-head">
+    <h2>Sonuçlar</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="card-grid" id="search-results">
+    <div class="skeleton"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>YAMALIK • Türkçe yama merkezi</span>
+    <span>Gayriresmî hayran çalışması • <a href="hakkinda.html">Bilgi</a></span>
+  </div>
+</footer>
+</body>
+</html>
