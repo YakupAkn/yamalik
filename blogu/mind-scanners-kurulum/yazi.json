@@ -1,0 +1,13 @@
+{
+  "baslik": "Mind Scanners Türkçe yama nasıl kurulur?",
+  "tarih": "2026-12-06",
+  "ozet": "v1.0.4 uyumlu kurulum paketi iki dosyadan oluşuyor: resources.assets ve level1. Adım adım kurulum rehberi.",
+  "etiketler": ["Mind Scanners", "kurulum", "rehber"],
+  "icerik": [
+    "Mind Scanners Türkçe yaması, oyunun v1.0.4 sürümü için hazırlandı. Paket, çevirinin uygulanmış hâli olan `resources.assets` ve `level1` dosyalarını içeriyor.",
+    "Kuruluma başlamadan önce oyunu tamamen kapat ve `Mind Scanners_Data` klasörünün bir yedeğini al. Bu klasör, oyunun kurulu olduğu yerde Steam üzerinden bulunabilir.",
+    "İndirdiğin `Mind-Scanners-Turkce-Yama.zip` paketini aç. İçindeki iki dosyayı `Mind Scanners_Data` klasörüne kopyala ve var olan dosyaların üzerine yaz.",
+    "Oyunu açtıktan sonra Ayarlar menüsünden Dil bölümüne gir ve Türkçe seç. Arayüz ve diyaloglar artık Türkçe görünecek.",
+    "Steam üzerinden dosya doğrulaması yaparsan yama silinir; bu durumda zip paketini yeniden uygulaman yeterli. `system_sheet.csv` kaynak çeviri tablosudur, doğrudan oyuna kopyalanmaz."
+  ]
+}

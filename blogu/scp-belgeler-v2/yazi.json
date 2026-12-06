@@ -1,0 +1,12 @@
+{
+  "baslik": "SCP: Containment Breach belgeleri v2 yayında",
+  "tarih": "2026-12-06",
+  "ozet": "Belge görselleri orijinal çözünürlüğe döndü. 42 görselin tamamı eksiksiz görünüyor ve dosya adlarında _tr eki yok.",
+  "etiketler": ["SCP: Containment Breach", "güncelleme", "belgeler"],
+  "icerik": [
+    "SCP: Containment Breach Türkçe yamasının belge paketi v2 olarak yenilendi. İlk sürümde bazı görseller oyun içinde kesik veya büyümüş görünüyordu; v2 paketi görselleri orijinal çözünürlüğe döndürüyor.",
+    "Yeni paket 42 oyun içi belge görseli içeriyor. Dosya adlarındaki `_tr` eki kaldırıldı; böylece kurulum sırasında yeniden adlandırma yapman gerekmiyor. Zip içindeki dosyaları doğrudan oyunun `GFX\\items` klasörüne çıkarabilirsin.",
+    "Metin paketi değişmedi. Menü, altyazı, eşya adları, ölüm mesajları ve SCP-294 içecek metinleri aynı sürümde kalıyor. Harfler bozuk görünürse metin paketindeki ASCII yedek sürümü kullanabilirsin.",
+    "Belgeler (v2) paketini oyunun detay sayfasındaki indirme bölümünden alabilirsin. Kurulumdan önce `GFX\\items` klasörünün bir yedeğini almanı öneririz."
+  ]
+}

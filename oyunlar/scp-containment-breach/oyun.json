@@ -56,6 +56,16 @@
   ],
   "oneCikanYama": "SCP-CB-Turkce-Yama.zip",
   "gizliYamalar": ["SCP_Turkce_Belgeler_Yama.zip"],
+  "hariciYamalar": {
+    "SCP-CB-Turkce-Yama.zip": {
+      "url": "https://github.com/YakupAkn/yamalik/releases/download/scp-cb-v1.1.0/SCP-CB-Turkce-Yama.zip",
+      "sha256": "a46c2937c8bed4551c409eb1cd4ee247257b72473b5da0e0f421a3f6b990c209"
+    },
+    "SCP_Turkce_Gorseller_v2.zip": {
+      "url": "https://github.com/YakupAkn/yamalik/releases/download/scp-cb-v1.1.0/SCP_Turkce_Gorseller_v2.zip",
+      "sha256": "f5620acc59a9bea65d7bbfc2bf9c876e11312b716d7887c1fb8ae3b7a08ffd42"
+    }
+  },
   "yamaAdlari": {
     "SCP-CB-Turkce-Yama.zip": "Metinler",
     "SCP_Turkce_Gorseller_v2.zip": "Belgeler (v2)"

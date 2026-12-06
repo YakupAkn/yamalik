@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yakupakn.github.io/yamalik/sitemap.xml

@@ -1,6 +1,6 @@
 {
-    "surum":  1,
-    "guncelleme":  "2026-12-06 14:48",
+    "surum":  2,
+    "guncelleme":  "2026-12-06 15:41",
     "oyunlar":  [
                     {
                         "slug":  "mind-scanners",
@@ -78,21 +78,33 @@
                         "yamalar":  [
                                         {
                                             "ad":  "Türkçe Yama (v1.0.4)",
+                                            "slug":  "mind-scanners-turkce-yama",
                                             "dosya":  "Mind-Scanners-Turkce-Yama.zip",
-                                            "yol":  "oyunlar/mind-scanners/yamalar/Mind-Scanners-Turkce-Yama.zip",
+                                            "yol":  "https://github.com/YakupAkn/yamalik/releases/download/mind-scanners-v1.0.0/Mind-Scanners-Turkce-Yama.zip",
                                             "boyut":  "1.9 MB",
                                             "bayt":  2041446,
                                             "uzanti":  "zip",
-                                            "aciklama":  "v1.0.4 uyumlu resources.assets + level1 kurulum paketi."
+                                            "aciklama":  "v1.0.4 uyumlu resources.assets + level1 kurulum paketi.",
+                                            "harici":  true,
+                                            "sha256":  "db7218608abae8ca2163cf1cc54443079be0286ea062c049a80384bdd7302646",
+                                            "dogrulama":  "ok",
+                                            "dogrulamaT":  "2026-12-06",
+                                            "sayfa":  "indir/mind-scanners/mind-scanners-turkce-yama/"
                                         },
                                         {
                                             "ad":  "Çeviri Tablosu",
+                                            "slug":  "system-sheet",
                                             "dosya":  "system_sheet.csv",
-                                            "yol":  "oyunlar/mind-scanners/yamalar/system_sheet.csv",
+                                            "yol":  "https://github.com/YakupAkn/yamalik/releases/download/mind-scanners-v1.0.0/system_sheet.csv",
                                             "boyut":  "4 MB",
                                             "bayt":  4182118,
                                             "uzanti":  "csv",
-                                            "aciklama":  "5.854 satırlık kaynak çeviri tablosu; id, en ve tr sütunları."
+                                            "aciklama":  "5.854 satırlık kaynak çeviri tablosu; id, en ve tr sütunları.",
+                                            "harici":  true,
+                                            "sha256":  "b020fd0200a8d9d0f0aae9a19f0ce7312f098de5064d6779eed78eccfb045f3f",
+                                            "dogrulama":  "ok",
+                                            "dogrulamaT":  "2026-12-06",
+                                            "sayfa":  "indir/mind-scanners/system-sheet/"
                                         }
                                     ],
                         "guncelleme":  "2026-12-06"
@@ -173,21 +185,33 @@
                         "yamalar":  [
                                         {
                                             "ad":  "Metinler",
+                                            "slug":  "scp-cb-turkce-yama",
                                             "dosya":  "SCP-CB-Turkce-Yama.zip",
-                                            "yol":  "oyunlar/scp-containment-breach/yamalar/SCP-CB-Turkce-Yama.zip",
+                                            "yol":  "https://github.com/YakupAkn/yamalik/releases/download/scp-cb-v1.1.0/SCP-CB-Turkce-Yama.zip",
                                             "boyut":  "97 KB",
                                             "bayt":  99132,
                                             "uzanti":  "zip",
-                                            "aciklama":  "Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri; Türkçe + ASCII sürüm."
+                                            "aciklama":  "Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri; Türkçe + ASCII sürüm.",
+                                            "harici":  true,
+                                            "sha256":  "a46c2937c8bed4551c409eb1cd4ee247257b72473b5da0e0f421a3f6b990c209",
+                                            "dogrulama":  "ok",
+                                            "dogrulamaT":  "2026-12-06",
+                                            "sayfa":  "indir/scp-containment-breach/scp-cb-turkce-yama/"
                                         },
                                         {
                                             "ad":  "Belgeler (v2)",
+                                            "slug":  "scp-turkce-gorseller-v2",
                                             "dosya":  "SCP_Turkce_Gorseller_v2.zip",
-                                            "yol":  "oyunlar/scp-containment-breach/yamalar/SCP_Turkce_Gorseller_v2.zip",
+                                            "yol":  "https://github.com/YakupAkn/yamalik/releases/download/scp-cb-v1.1.0/SCP_Turkce_Gorseller_v2.zip",
                                             "boyut":  "5.3 MB",
                                             "bayt":  5587324,
                                             "uzanti":  "zip",
-                                            "aciklama":  "Orijinal çözünürlükte 42 belge görseli; dosya adları oyuna hazır."
+                                            "aciklama":  "Orijinal çözünürlükte 42 belge görseli; dosya adları oyuna hazır.",
+                                            "harici":  true,
+                                            "sha256":  "f5620acc59a9bea65d7bbfc2bf9c876e11312b716d7887c1fb8ae3b7a08ffd42",
+                                            "dogrulama":  "ok",
+                                            "dogrulamaT":  "2026-12-06",
+                                            "sayfa":  "indir/scp-containment-breach/scp-turkce-gorseller-v2/"
                                         }
                                     ],
                         "guncelleme":  "2026-12-06"

@@ -6,13 +6,20 @@ klasörleri tarayıp JSON verisi üretir, sayfalar da bu JSON ile çalışır.
 
 ## Sayfalar
 
-| Sayfa | Açıklama |
+| Adres | Açıklama |
 | --- | --- |
-| `index.html` | Mağaza: öne çıkan oyun, tüm oyun kartları |
-| `yamalar.html` | Tüm indirme paketleri ve doğrudan indirme bağlantıları |
-| `ara.html` | Oyun, tür veya yama adına göre arama |
-| `hakkinda.html` | Site, klasör yapısı, güvenlik ve lisans bilgileri |
-| `detay.html?oyun=<slug>` | Oyun detayı: açıklama, galeri, kurulum, indirmeler |
+| `/` (`index.html`) | Mağaza: öne çıkan oyun, tüm oyun kartları |
+| `/yamalar.html` | Tüm indirme paketleri; her satır indirme sayfasına gider |
+| `/ara.html` | Oyun, tür veya yama adına göre arama |
+| `/hakkinda.html` | Site, klasör yapısı, güvenlik ve lisans bilgileri |
+| `/blog/` | Blog listesi |
+| `/blog/<yazi>/` | Blog yazısı |
+| `/oyun/<slug>/` | Oyun detayı: açıklama, galeri, kurulum, değişiklik günlüğü |
+| `/indir/<slug>/<paket>/` | İndirme sayfası: dosya bilgisi, doğrulama, indirme, reklam alanı |
+
+Eski `detay.html?oyun=<slug>` bağlantıları `/oyun/<slug>/` adresine yönlenir.
+`oyun/`, `indir/` ve `blog/` altındaki sayfalar `dizin-olustur.ps1` tarafından
+üretilir; elle düzenlenmez.
 
 ## Klasör yapısı
 
@@ -22,16 +29,24 @@ oyunlar/
     oyun.json          açıklama, özellikler, kurulum adımları, notlar
     kapak.jpg          kart ve detay kapağı
     galeri/            1.jpg, 2.jpg, 3.jpg ...
-    yamalar/           zip, csv ve diğer indirme dosyaları
+    yamalar/           yerel kopyalar (git'e girmez, Releases'te yayınlanır)
   mind-scanners/
     ...
+blogu/
+  <yazi>/
+    yazi.json          baslik, tarih, ozet, etiketler, icerik
+    kapak.jpg          isteğe bağlı kapak
+sablonlar/
+  sayfa.html           üretilen sayfaların ortak kabuğu
 varliklar/
   stil.css             ortak görünüm
   site.js              JSON verisini güvenli DOM API'leriyle işler
 veriler/
   oyunlar.json         üretilen oyun dizini
   arama.json           üretilen arama dizini
-dizin-olustur.ps1      klasör tarayıcı / JSON üretici
+  blog.json            üretilen blog dizini
+oyun/  indir/  blog/   üretilen statik sayfalar
+dizin-olustur.ps1      klasör tarayıcı / sayfa ve JSON üretici
 ```
 
 ### Yeni oyun ekleme
@@ -41,17 +56,27 @@ dizin-olustur.ps1      klasör tarayıcı / JSON üretici
 3. `oyun.json` içinde en az `ad` alanı bulunsun. İsteğe bağlı alanlar:
    `etiket`, `kisa`, `gelistirici`, `cikis`, `turler`, `aciklama`,
    `ozellikler`, `kurulum`, `notlar`, `istatistikler`, `surum`,
-   `degisiklikler`, `yamaAdlari`, `yamaAciklamalari`, `oneCikanYama`.
+   `degisiklikler`, `yamaAdlari`, `yamaAciklamalari`, `oneCikanYama`,
+   `gizliYamalar`, `hariciYamalar`.
    `degisiklikler` her kaydında `surum`, `tarih` ve `maddeler` alanlarını taşır.
-4. Dizini yenile:
+4. Dizini ve sayfaları yenile:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\dizin-olustur.ps1
 ```
 
 Betik galerideki tüm görselleri ve `yamalar/` içindeki tüm dosyaları otomatik
-toplar, boyutlarını hesaplar ve JSON dosyalarını UTF-8 olarak yazar. Görsel veya
-yama dosyası ekledikten sonra betiği tekrar çalıştırmak yeterlidir.
+toplar, boyutlarını hesaplar, JSON dosyalarını ve statik sayfaları UTF-8 olarak
+yazar. Görsel veya yama dosyası ekledikten sonra betiği tekrar çalıştırmak
+yeterlidir.
+
+### Blog yazısı ekleme
+
+1. `blogu/<yazi-slug>/` klasörü aç ve içine `yazi.json` koy.
+2. Alanlar: `baslik`, `tarih` (`YYYY-MM-DD`), `ozet`, `etiketler`, `icerik`
+   (paragraf dizisi). İsteğe bağlı `kapak.jpg`.
+3. `dizin-olustur.ps1` çalıştır; `/blog/<yazi>/` sayfası ve blog listesi
+   kendiliğinden üretilir.
 
 ### Yerel sunucu
 
@@ -62,14 +87,62 @@ python -m http.server 8765 --bind 127.0.0.1
 Ardından `http://127.0.0.1:8765/` adresini aç. JSON dosyaları `fetch` ile
 okunduğu için sayfaların `file://` yerine HTTP üzerinden açılması gerekir.
 
+## Yamaların barındırılması (GitHub Releases)
+
+Yama dosyaları depoda tutulmaz. Her sürüm bir GitHub Release olarak yayınlanır:
+
+- `scp-cb-v1.1.0` — `SCP-CB-Turkce-Yama.zip`, `SCP_Turkce_Gorseller_v2.zip`
+- `mind-scanners-v1.0.0` — `Mind-Scanners-Turkce-Yama.zip`, `system_sheet.csv`
+
+`oyun.json` içindeki `hariciYamalar` alanı dosya adını indirme adresine ve
+SHA-256 özetine bağlar:
+
+```json
+"hariciYamalar": {
+  "SCP-CB-Turkce-Yama.zip": {
+    "url": "https://github.com/.../releases/download/scp-cb-v1.1.0/SCP-CB-Turkce-Yama.zip",
+    "sha256": "..."
+  }
+}
+```
+
+`dizin-olustur.ps1 -Dogrula` her harici adrese HEAD isteği atar ve sonucu JSON'a
+yazar. İndirme sayfası "✓ Doğrulandı" rozetini bu sonuçtan gösterir.
+
+`oyunlar/*/yamalar/` yerel kopyalar önizleme için diskte kalabilir; `.gitignore`
+sayesinde depoya girmez. Yeni sürüm yüklemek için:
+
+```powershell
+gh release create <etiket> <dosya> --title "..." --notes "..."
+gh release upload <etiket> <yeni-dosya> --clobber
+```
+
+## İndirme sayfası, reklam ve indirme kimliği
+
+- İndirme bağlantısı yalnızca `/indir/<oyun>/<paket>/` sayfasında oluşturulur;
+  mağaza, yamalar ve detay sayfalarındaki butonlar bu sayfaya yönlendirir.
+- Reklam alanı (`#reklam-alani`) sayfa açılışında gizlidir; yalnızca "İndir"
+  butonuna basıldığında görünür. Reklam bir kapı değildir, indirmeyi engellemez.
+- Her tıklamada rastgele bir indirme kimliği üretilir. Kimlik sayfada gösterilir
+  ve `localStorage` içindeki `yamalik-indirmeler` listesine yazılır.
+- İsteğe bağlı analitik: sayfaya `window.YAMALIK_ANALITIK = function (kayit) {}`
+  tanımlarsan her indirme bu fonksiyona da iletilir.
+- Not: GitHub Releases yanıtı `Content-Disposition` ile dosya adını sabitlediği
+  ve CORS başlığı göndermediği için kimlik, indirilen dosyanın adına
+  yazılamıyor. Dosya adına kimlik yazmak için aynı kaynaklı bir sunucu veya
+  Cloudflare Worker gerekir.
+
 ## Güvenlik yaklaşımı
 
 - JSON yalnızca veri olarak kullanılır; sayfalar `innerHTML` ile HTML basmaz,
   düğümleri `textContent` ile kurar.
-- Görsel ve indirme yolları göreli adreslerle sınırlandırılır; `..`, ters bölü,
-  tırnak ve dış URL'ler reddedilir.
-- Detay sayfası yalnızca `a-z`, `0-9` ve `-` içeren doğrulanmış slug kabul eder.
-- Site üçüncü taraf betik, reklam veya takip kodu içermez.
+- Görsel yolları göreli adreslerle sınırlandırılır; `..`, ters bölü, tırnak ve
+  dış URL'ler reddedilir. İndirme adresleri yalnızca `https://` veya yerel yol
+  olabilir.
+- Detay ve indirme sayfaları yalnızca `a-z`, `0-9` ve `-` içeren doğrulanmış
+  slug kabul eder.
+- Reklam alanı boş bir yer tutucudur; site kendi başına üçüncü taraf betik
+  yüklemez.
 
 ## Yamalar
 

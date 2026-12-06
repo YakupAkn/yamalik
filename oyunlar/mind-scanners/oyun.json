@@ -49,6 +49,16 @@
     }
   ],
   "oneCikanYama": "Mind-Scanners-Turkce-Yama.zip",
+  "hariciYamalar": {
+    "Mind-Scanners-Turkce-Yama.zip": {
+      "url": "https://github.com/YakupAkn/yamalik/releases/download/mind-scanners-v1.0.0/Mind-Scanners-Turkce-Yama.zip",
+      "sha256": "db7218608abae8ca2163cf1cc54443079be0286ea062c049a80384bdd7302646"
+    },
+    "system_sheet.csv": {
+      "url": "https://github.com/YakupAkn/yamalik/releases/download/mind-scanners-v1.0.0/system_sheet.csv",
+      "sha256": "b020fd0200a8d9d0f0aae9a19f0ce7312f098de5064d6779eed78eccfb045f3f"
+    }
+  },
   "yamaAdlari": {
     "Mind-Scanners-Turkce-Yama.zip": "Türkçe Yama (v1.0.4)",
     "system_sheet.csv": "Çeviri Tablosu"
