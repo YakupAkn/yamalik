@@ -1,6 +1,6 @@
 {
     "surum":  2,
-    "guncelleme":  "2026-12-06 15:41",
+    "guncelleme":  "2026-12-06 16:01",
     "oyunlar":  [
                     {
                         "slug":  "mind-scanners",
@@ -87,8 +87,8 @@
                                             "aciklama":  "v1.0.4 uyumlu resources.assets + level1 kurulum paketi.",
                                             "harici":  true,
                                             "sha256":  "db7218608abae8ca2163cf1cc54443079be0286ea062c049a80384bdd7302646",
-                                            "dogrulama":  "ok",
-                                            "dogrulamaT":  "2026-12-06",
+                                            "dogrulama":  "",
+                                            "dogrulamaT":  "",
                                             "sayfa":  "indir/mind-scanners/mind-scanners-turkce-yama/"
                                         },
                                         {
@@ -102,8 +102,8 @@
                                             "aciklama":  "5.854 satırlık kaynak çeviri tablosu; id, en ve tr sütunları.",
                                             "harici":  true,
                                             "sha256":  "b020fd0200a8d9d0f0aae9a19f0ce7312f098de5064d6779eed78eccfb045f3f",
-                                            "dogrulama":  "ok",
-                                            "dogrulamaT":  "2026-12-06",
+                                            "dogrulama":  "",
+                                            "dogrulamaT":  "",
                                             "sayfa":  "indir/mind-scanners/system-sheet/"
                                         }
                                     ],
@@ -194,8 +194,8 @@
                                             "aciklama":  "Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri; Türkçe + ASCII sürüm.",
                                             "harici":  true,
                                             "sha256":  "a46c2937c8bed4551c409eb1cd4ee247257b72473b5da0e0f421a3f6b990c209",
-                                            "dogrulama":  "ok",
-                                            "dogrulamaT":  "2026-12-06",
+                                            "dogrulama":  "",
+                                            "dogrulamaT":  "",
                                             "sayfa":  "indir/scp-containment-breach/scp-cb-turkce-yama/"
                                         },
                                         {
@@ -209,8 +209,8 @@
                                             "aciklama":  "Orijinal çözünürlükte 42 belge görseli; dosya adları oyuna hazır.",
                                             "harici":  true,
                                             "sha256":  "f5620acc59a9bea65d7bbfc2bf9c876e11312b716d7887c1fb8ae3b7a08ffd42",
-                                            "dogrulama":  "ok",
-                                            "dogrulamaT":  "2026-12-06",
+                                            "dogrulama":  "",
+                                            "dogrulamaT":  "",
                                             "sayfa":  "indir/scp-containment-breach/scp-turkce-gorseller-v2/"
                                         }
                                     ],
