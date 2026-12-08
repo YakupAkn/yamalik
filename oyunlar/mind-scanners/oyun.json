@@ -37,6 +37,11 @@
     { "deger": "4.252", "etiket": "Türkçe karakterli satır" }
   ],
   "surum": "1.0.0",
+  "uyumluluk": {
+    "surum": "Mind Scanners v1.0.4",
+    "platform": "Steam (PC, Windows)",
+    "uyari": "Oyunun sürümü 1.0.4 değilse paket çalışmayabilir. Steam oyunu güncellerse dosyaların üzerine yazılması gerekir."
+  },
   "degisiklikler": [
     {
       "surum": "1.0.0",

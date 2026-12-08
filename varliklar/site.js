@@ -8,6 +8,8 @@
  */
 (function () {
   const KOK = document.body.dataset.kok || '';
+  let KOK_OVERRIDE = null;
+  function kok() { return KOK_OVERRIDE === null ? KOK : KOK_OVERRIDE; }
   const DATA_URL = KOK + 'veriler/oyunlar.json';
   const INDEX_URL = KOK + 'veriler/arama.json';
   const BLOG_URL = KOK + 'veriler/blog.json';
@@ -50,6 +52,22 @@
     return safePath(url);
   }
 
+  // Bağlantı hedefi doğrulaması (XSS koruması).
+  // Yalnızca http(s), mailto ve site içi göreli yollar kabul edilir;
+  // javascript:, data:, vbscript: ve benzeri şemalar reddedilir.
+  function safeHref(value) {
+    if (typeof value !== 'string') return '';
+    const href = value.trim();
+    if (!href) return '';
+    // HTML entity ile gizlenmiş şema denemelerini (java&#115;cript:) reddet.
+    if (/(&(#|amp#))/i.test(href)) return '';
+    if (/^(https?:\/\/|mailto:)/i.test(href)) return href;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return '';
+    if (href.startsWith('//')) return '';
+    if (/[\u0000-\u0020\\]/.test(href)) return '';
+    return href;
+  }
+
   function patchSlug(name) {
     return String(name || '')
       .toLowerCase()
@@ -61,17 +79,17 @@
   }
 
   function detailHref(slug) {
-    return KOK + 'oyun/' + encodeURIComponent(slug) + '/';
+    return kok() + 'oyun/' + encodeURIComponent(slug) + '/';
   }
 
   function downloadHref(gameSlug, patch) {
     const slug = (patch && patch.slug) || patchSlug(patch && patch.dosya);
-    return KOK + 'indir/' + encodeURIComponent(gameSlug) + '/' + encodeURIComponent(slug) + '/';
+    return kok() + 'indir/' + encodeURIComponent(gameSlug) + '/' + encodeURIComponent(slug) + '/';
   }
 
   function assetPath(value) {
     const path = safePath(value);
-    return path ? KOK + path : '';
+    return path ? kok() + path : '';
   }
 
   function coverOf(game) {
@@ -86,15 +104,75 @@
     return '';
   }
 
+  // Minimal inline markdown: `code`, **bold** and [metin](@/yol/) bağlantıları.
+  function appendInline(node, text) {
+    const source = String(text === undefined || text === null ? '' : text);
+    const re = /`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+    let last = 0;
+    let match;
+    while ((match = re.exec(source))) {
+      if (match.index > last) node.appendChild(document.createTextNode(source.slice(last, match.index)));
+      if (match[1] !== undefined) {
+        node.appendChild(el('code', null, match[1]));
+      } else if (match[2] !== undefined) {
+        let href = match[3];
+        if (href.indexOf('@/') === 0) href = KOK + href.slice(2);
+        href = safeHref(href);
+        if (!href) {
+          // Geçersiz şema: bağlantıyı metin olarak göster, tıklanabilir yapma.
+          node.appendChild(document.createTextNode(match[2]));
+        } else {
+          const a = el('a', null, match[2]);
+          a.href = href;
+          if (/^https?:\/\//i.test(href)) a.rel = 'noopener noreferrer';
+          node.appendChild(a);
+        }
+      } else {
+        node.appendChild(el('strong', null, match[4]));
+      }
+      last = re.lastIndex;
+    }
+    if (last < source.length) node.appendChild(document.createTextNode(source.slice(last)));
+  }
+
   function richText(value, tag) {
     const node = el(tag || 'p');
-    const parts = String(value === undefined || value === null ? '' : value).split('`');
-    parts.forEach(function (part, index) {
-      if (!part) return;
-      if (index % 2 === 1) node.appendChild(el('code', null, part));
-      else node.appendChild(document.createTextNode(part));
-    });
+    appendInline(node, value);
     return node;
+  }
+
+  // Blog gövdesi: "## ", "### ", "> " ve "- " önekleriyle başlık, not ve liste üretir.
+  function richBlocks(values) {
+    const fragment = document.createDocumentFragment();
+    let list = null;
+    function closeList() {
+      if (list) { fragment.appendChild(list); list = null; }
+    }
+    (Array.isArray(values) ? values : []).forEach(function (raw) {
+      const line = String(raw === undefined || raw === null ? '' : raw);
+      if (line.indexOf('## ') === 0) {
+        closeList();
+        fragment.appendChild(el('h2', null, line.slice(3)));
+      } else if (line.indexOf('### ') === 0) {
+        closeList();
+        fragment.appendChild(el('h3', null, line.slice(4)));
+      } else if (line.indexOf('> ') === 0) {
+        closeList();
+        const note = el('p', 'not-kutusu');
+        appendInline(note, line.slice(2));
+        fragment.appendChild(note);
+      } else if (line.indexOf('- ') === 0) {
+        if (!list) list = el('ul');
+        const item = el('li');
+        appendInline(item, line.slice(2));
+        list.appendChild(item);
+      } else {
+        closeList();
+        fragment.appendChild(richText(line));
+      }
+    });
+    closeList();
+    return fragment;
   }
 
   function addTags(parent, values, limit, className) {
@@ -179,6 +257,142 @@
     container.appendChild(box);
   }
 
+  function paramSlug(value) {
+    return String(value || '')
+      .toLocaleLowerCase('tr-TR')
+      .replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g')
+      .replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 40)
+      .replace(/-+$/g, '');
+  }
+
+  function readQuery() {
+    try {
+      return new URLSearchParams(window.location.search);
+    } catch (error) {
+      return new URLSearchParams('');
+    }
+  }
+
+  function writeQuery(key, value) {
+    try {
+      const url = new URL(window.location.href);
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+      window.history.replaceState(null, '', url);
+    } catch (error) { /* yoksay */ }
+  }
+
+  // Builds a filter/sort toolbar. `state` is mutated and `onChange` is called.
+  function buildFilterBar(container, config, state, onChange) {
+    if (!container) return;
+    clear(container);
+
+    const chips = el('div', 'filter-chips');
+    const all = el('button', 'chip', 'Tümü');
+    all.type = 'button';
+    if (!state.tur) all.classList.add('is-active');
+    all.addEventListener('click', function () {
+      state.tur = '';
+      syncChips();
+      onChange();
+    });
+    chips.appendChild(all);
+
+    const chipBySlug = {};
+    (config.turler || []).forEach(function (label) {
+      const slug = paramSlug(label);
+      if (!slug) return;
+      const chip = el('button', 'chip', label);
+      chip.type = 'button';
+      chip.dataset.slug = slug;
+      if (state.tur === slug) chip.classList.add('is-active');
+      chip.addEventListener('click', function () {
+        state.tur = state.tur === slug ? '' : slug;
+        syncChips();
+        onChange();
+      });
+      chipBySlug[slug] = chip;
+      chips.appendChild(chip);
+    });
+
+    function syncChips() {
+      all.classList.toggle('is-active', !state.tur);
+      Object.keys(chipBySlug).forEach(function (slug) {
+        chipBySlug[slug].classList.toggle('is-active', state.tur === slug);
+      });
+    }
+
+    container.appendChild(chips);
+
+    if (config.onlyPatched) {
+      const wrap = el('label', 'filter-toggle');
+      const box = el('input');
+      box.type = 'checkbox';
+      box.checked = !!state.yamali;
+      box.addEventListener('change', function () {
+        state.yamali = box.checked;
+        onChange();
+      });
+      wrap.appendChild(box);
+      wrap.appendChild(document.createTextNode(' Yalnızca yaması olanlar'));
+      container.appendChild(wrap);
+    }
+
+    if (config.sort) {
+      const select = el('select', 'filter-select');
+      select.setAttribute('aria-label', 'Sıralama');
+      [
+        ['yeni', 'En yeni güncelleme'],
+        ['eski', 'En eski güncelleme'],
+        ['ad', 'Ada göre (A–Z)'],
+        ['boyut', 'En büyük paket'],
+        ['indirme', 'En çok indirilen']
+      ].forEach(function (pair) {
+        const opt = el('option', null, pair[1]);
+        opt.value = pair[0];
+        if ((state.sirala || 'yeni') === pair[0]) opt.selected = true;
+        select.appendChild(opt);
+      });
+      select.addEventListener('change', function () {
+        state.sirala = select.value;
+        onChange();
+      });
+      container.appendChild(select);
+    }
+  }
+
+  function sortGames(games, mode) {
+    const list = games.slice();
+    list.sort(function (a, b) {
+      if (mode === 'ad') return a.ad.localeCompare(b.ad, 'tr');
+      if (mode === 'eski') return String(a.guncelleme || '').localeCompare(String(b.guncelleme || ''));
+      if (mode === 'boyut') return patchTotal(b) - patchTotal(a);
+      if (mode === 'indirme') return downloadTotal(b) - downloadTotal(a);
+      return String(b.guncelleme || '').localeCompare(String(a.guncelleme || ''));
+    });
+    return list;
+  }
+
+  function patchTotal(game) {
+    return (Array.isArray(game.yamalar) ? game.yamalar : [])
+      .reduce(function (sum, patch) { return sum + (Number(patch.bayt) || 0); }, 0);
+  }
+
+  function downloadTotal(game) {
+    return (Array.isArray(game.yamalar) ? game.yamalar : [])
+      .reduce(function (sum, patch) { return sum + (Number(patch.indirme) || 0); }, 0);
+  }
+
+  function gameHasTur(game, turSlug) {
+    if (!turSlug) return true;
+    return (Array.isArray(game.turler) ? game.turler : []).some(function (label) {
+      return paramSlug(label) === turSlug;
+    });
+  }
+
   function renderFeature(games) {
     const feature = document.getElementById('feature');
     if (!feature || !games.length) return;
@@ -230,6 +444,7 @@
 
   async function initStore() {
     const list = document.getElementById('cardlist');
+    const bar = document.getElementById('filter-bar');
     try {
       const data = await getJSON(DATA_URL);
       const games = Array.isArray(data.oyunlar) ? data.oyunlar : [];
@@ -238,8 +453,42 @@
         return;
       }
       renderFeature(games);
-      clear(list);
-      games.forEach(function (game) { list.appendChild(gameCard(game)); });
+
+      const query = readQuery();
+      const turler = [];
+      games.forEach(function (game) {
+        (Array.isArray(game.turler) ? game.turler : []).forEach(function (label) {
+          if (label && turler.indexOf(label) === -1) turler.push(label);
+        });
+      });
+      turler.sort(function (a, b) { return a.localeCompare(b, 'tr'); });
+
+      const state = {
+        tur: paramSlug(query.get('tur') || ''),
+        sirala: query.get('sirala') || 'yeni',
+        yamali: query.get('yamali') === '1'
+      };
+
+      function render() {
+        const visible = games.filter(function (game) {
+          if (!gameHasTur(game, state.tur)) return false;
+          if (state.yamali && !(Array.isArray(game.yamalar) && game.yamalar.length)) return false;
+          return true;
+        });
+        clear(list);
+        if (!visible.length) {
+          showState(list, 'Bu filtreye uyan oyun yok', 'Başka bir tür seç veya filtreyi temizle.');
+        } else {
+          sortGames(visible, state.sirala).forEach(function (game) {
+            list.appendChild(gameCard(game));
+          });
+        }
+        writeQuery('tur', state.tur);
+        writeQuery('sirala', state.sirala === 'yeni' ? '' : state.sirala);
+        writeQuery('yamali', state.yamali ? '1' : '');
+      }
+
+      buildFilterBar(bar, { turler: turler, sort: true, onlyPatched: true }, state, render);
 
       const pillGames = document.getElementById('pill-games');
       const pillPatches = document.getElementById('pill-patches');
@@ -248,6 +497,8 @@
       }, 0);
       if (pillGames) pillGames.textContent = games.length + ' oyun';
       if (pillPatches) pillPatches.textContent = totalPatches + ' indirme paketi';
+
+      render();
     } catch (error) {
       showState(list, 'Veri yüklenemedi', 'veriler/oyunlar.json okunamadı. Dizin betiğini yeniden çalıştır.');
       console.error(error);
@@ -277,50 +528,98 @@
 
   async function initPatches() {
     const root = document.getElementById('patch-list');
+    const bar = document.getElementById('filter-bar');
     try {
       const data = await getJSON(DATA_URL);
       const games = Array.isArray(data.oyunlar) ? data.oyunlar : [];
       const withPatches = games.filter(function (game) {
         return Array.isArray(game.yamalar) && game.yamalar.length > 0;
       });
-      clear(root);
       if (!withPatches.length) {
         showState(root, 'Yama bulunamadı', 'Oyun klasörlerinin yamalar alt klasörüne dosya ekleyip dizin betiğini çalıştır.');
         return;
       }
 
+      const query = readQuery();
+      const turler = [];
       withPatches.forEach(function (game) {
-        const group = el('section', 'patch-group');
-        const head = el('div', 'patch-group-head');
-        const cover = coverOf(game);
-        if (cover) {
-          const img = el('img');
-          img.src = cover;
-          img.alt = game.ad + ' kapak görseli';
-          img.loading = 'lazy';
-          head.appendChild(img);
-        }
-        const headText = el('div');
-        headText.appendChild(el('h2', null, game.ad));
-        const count = game.yamalar.length;
-        const version = game.surum ? ' • v' + game.surum : '';
-        headText.appendChild(el('p', null, count + ' indirme paketi • ' + (game.etiket || 'PC') + version));
-        head.appendChild(headText);
-
-        const detail = el('a', 'btn btn-ghost btn-sm to-detail', 'Oyun sayfası');
-        detail.href = detailHref(game.slug);
-        head.appendChild(detail);
-        group.appendChild(head);
-
-        game.yamalar.forEach(function (patch) { group.appendChild(patchRow(game, patch)); });
-        root.appendChild(group);
+        (Array.isArray(game.turler) ? game.turler : []).forEach(function (label) {
+          if (label && turler.indexOf(label) === -1) turler.push(label);
+        });
       });
+      turler.sort(function (a, b) { return a.localeCompare(b, 'tr'); });
 
-      const total = withPatches.reduce(function (sum, game) { return sum + game.yamalar.length; }, 0);
-      const statGames = document.getElementById('stat-games');
-      const statPatches = document.getElementById('stat-patches');
-      if (statGames) statGames.textContent = withPatches.length;
-      if (statPatches) statPatches.textContent = total;
+      const state = {
+        tur: paramSlug(query.get('tur') || ''),
+        sirala: query.get('sirala') || 'yeni'
+      };
+
+      function sortedPatches(game) {
+        const list = game.yamalar.slice();
+        list.sort(function (a, b) {
+          if (state.sirala === 'ad') return String(a.ad || '').localeCompare(String(b.ad || ''), 'tr');
+          if (state.sirala === 'boyut') return (Number(b.bayt) || 0) - (Number(a.bayt) || 0);
+          if (state.sirala === 'indirme') return (Number(b.indirme) || 0) - (Number(a.indirme) || 0);
+          if (state.sirala === 'eski') return (Number(a.bayt) || 0) - (Number(b.bayt) || 0);
+          return 0;
+        });
+        return list;
+      }
+
+      function render() {
+        clear(root);
+        const filtered = withPatches.filter(function (game) { return gameHasTur(game, state.tur); });
+        const ordered = sortGames(filtered, state.sirala);
+
+        if (!ordered.length) {
+          showState(root, 'Bu filtreye uyan yama yok', 'Başka bir tür seç veya filtreyi temizle.');
+        }
+
+        ordered.forEach(function (game) {
+          const group = el('section', 'patch-group');
+          const head = el('div', 'patch-group-head');
+          const cover = coverOf(game);
+          if (cover) {
+            const img = el('img');
+            img.src = cover;
+            img.alt = game.ad + ' kapak görseli';
+            img.loading = 'lazy';
+            head.appendChild(img);
+          }
+          const headText = el('div');
+          const headTitle = el('h2');
+          const headLink = el('a', null, game.ad);
+          headLink.href = detailHref(game.slug);
+          headTitle.appendChild(headLink);
+          headText.appendChild(headTitle);
+          const count = game.yamalar.length;
+          const version = game.surum ? ' • v' + game.surum : '';
+          headText.appendChild(el('p', null, count + ' indirme paketi • ' + (game.etiket || 'PC') + version));
+          head.appendChild(headText);
+
+          const detail = el('a', 'btn btn-ghost btn-sm to-detail', 'Oyun sayfası');
+          detail.href = detailHref(game.slug);
+          head.appendChild(detail);
+          group.appendChild(head);
+
+          sortedPatches(game).forEach(function (patch) {
+            group.appendChild(patchRow(game, patch));
+          });
+          root.appendChild(group);
+        });
+
+        writeQuery('tur', state.tur);
+        writeQuery('sirala', state.sirala === 'yeni' ? '' : state.sirala);
+
+        const total = ordered.reduce(function (sum, game) { return sum + game.yamalar.length; }, 0);
+        const statGames = document.getElementById('stat-games');
+        const statPatches = document.getElementById('stat-patches');
+        if (statGames) statGames.textContent = ordered.length;
+        if (statPatches) statPatches.textContent = total;
+      }
+
+      buildFilterBar(bar, { turler: turler, sort: true }, state, render);
+      render();
     } catch (error) {
       showState(root, 'Veri yüklenemedi', 'veriler/oyunlar.json okunamadı. Dizin betiğini yeniden çalıştır.');
       console.error(error);
@@ -423,7 +722,149 @@
     });
   }
 
-  function buildDetail(game) {
+  function compatibilityPanel(game) {
+    const info = game.uyumluluk;
+    if (!info) return null;
+    const panel = el('section', 'panel compat-panel');
+    const head = el('h2');
+    head.appendChild(document.createTextNode('Sürüm Uyumluluğu'));
+    panel.appendChild(head);
+
+    const list = el('dl', 'info-list');
+    const rows = [
+      ['Desteklenen oyun sürümü', info.surum],
+      ['Test edilen platform', info.platform],
+      ['Son kontrol', info.kontrol]
+    ];
+    rows.forEach(function (row) {
+      if (!row[1]) return;
+      const line = el('div');
+      line.appendChild(el('dt', null, row[0]));
+      line.appendChild(el('dd', null, row[1]));
+      list.appendChild(line);
+    });
+    panel.appendChild(list);
+
+    if (info.uyari) panel.appendChild(el('p', 'compat-warn', info.uyari));
+    return panel;
+  }
+
+  function relatedSection(games, current) {
+    const tags = (Array.isArray(current.turler) ? current.turler : []).map(paramSlug).filter(Boolean);
+    if (!tags.length) return null;
+    const related = games.filter(function (game) {
+      if (game.slug === current.slug) return false;
+      return (Array.isArray(game.turler) ? game.turler : []).some(function (label) {
+        return tags.indexOf(paramSlug(label)) !== -1;
+      });
+    }).slice(0, 3);
+    if (!related.length) return null;
+
+    const panel = el('section', 'panel');
+    panel.appendChild(el('h2', null, 'Bunu da beğenebilirsin'));
+    const grid = el('div', 'related-grid');
+    related.forEach(function (game) {
+      const card = el('a', 'related-card');
+      card.href = detailHref(game.slug);
+      const cover = coverOf(game);
+      if (cover) {
+        const img = el('img');
+        img.src = cover;
+        img.alt = '';
+        img.loading = 'lazy';
+        card.appendChild(img);
+      }
+      const body = el('div', 'related-body');
+      body.appendChild(el('strong', null, game.ad));
+      const patchCount = Array.isArray(game.yamalar) ? game.yamalar.length : 0;
+      body.appendChild(el('span', null, patchCount ? patchCount + ' yama paketi' : 'Yama hazırlanıyor'));
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+    panel.appendChild(grid);
+    return panel;
+  }
+
+  // Fetches GitHub Releases asset download counts, cached for six hours.
+  const COUNT_CACHE_KEY = 'yamalik-indirme-sayaci-v1';
+  const COUNT_TTL = 6 * 60 * 60 * 1000;
+
+  function readCountCache() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(COUNT_CACHE_KEY) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function writeCountCache(cache) {
+    try {
+      localStorage.setItem(COUNT_CACHE_KEY, JSON.stringify(cache));
+    } catch (error) { /* depolama kapalı olabilir */ }
+  }
+
+  function githubReleaseTarget(url) {
+    const match = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/(.+)$/.exec(String(url || ''));
+    if (!match) return null;
+    return {
+      owner: decodeURIComponent(match[1]),
+      repo: decodeURIComponent(match[2]),
+      tag: decodeURIComponent(match[3]),
+      file: decodeURIComponent(match[4])
+    };
+  }
+
+  async function fetchDownloadCount(patch) {
+    const target = githubReleaseTarget(patch.yol);
+    if (!target) return null;
+
+    const cache = readCountCache();
+    const key = target.owner + '/' + target.repo + '#' + target.tag;
+    const entry = cache[key];
+    const now = Date.now();
+    if (entry && now - entry.t < COUNT_TTL) {
+      const asset = entry.a && entry.a[target.file];
+      return asset ? Number(asset) || 0 : null;
+    }
+
+    try {
+      const response = await fetch(
+        'https://api.github.com/repos/' + encodeURIComponent(target.owner) + '/' +
+        encodeURIComponent(target.repo) + '/releases/tags/' + encodeURIComponent(target.tag),
+        { headers: { Accept: 'application/vnd.github+json' } }
+      );
+      if (!response.ok) return null;
+      const data = await response.json();
+      const assets = {};
+      (Array.isArray(data.assets) ? data.assets : []).forEach(function (asset) {
+        if (asset && asset.name) assets[asset.name] = Number(asset.download_count) || 0;
+      });
+      cache[key] = { t: now, a: assets };
+      writeCountCache(cache);
+      return Object.prototype.hasOwnProperty.call(assets, target.file) ? assets[target.file] : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function formatCount(value) {
+    if (value === null || value === undefined) return '';
+    return new Intl.NumberFormat('tr-TR').format(value) + ' indirme';
+  }
+
+  async function fillCounts(patch, targets) {
+    const count = await fetchDownloadCount(patch);
+    if (count === null) {
+      targets.forEach(function (node) { if (node && node.parentNode) node.parentNode.removeChild(node); });
+      return;
+    }
+    targets.forEach(function (node) {
+      if (node) node.textContent = formatCount(count);
+    });
+  }
+
+  function buildDetail(game, games) {
     const root = document.getElementById('detail-root');
     clear(root);
 
@@ -543,6 +984,14 @@
 
     addStats(main, game.istatistikler, 4);
 
+    const compat = compatibilityPanel(game);
+    if (compat) main.appendChild(compat);
+
+    if (Array.isArray(games) && games.length > 1) {
+      const related = relatedSection(games, game);
+      if (related) main.appendChild(related);
+    }
+
     const info = el('section', 'panel');
     info.appendChild(el('h2', null, 'Bilgiler'));
     const infoList = el('dl', 'info-list');
@@ -572,6 +1021,9 @@
         const metaText = [patch.dosya, patch.boyut].filter(Boolean).join(' • ');
         card.appendChild(el('p', 'meta', metaText));
         if (patch.aciklama) card.appendChild(el('p', null, patch.aciklama));
+        const count = el('p', 'meta download-count');
+        card.appendChild(count);
+        fillCounts(patch, [count]);
         const download = el('a', 'btn btn-primary', 'İndir');
         download.href = downloadHref(game.slug, patch);
         download.title = patch.ad || patch.dosya || 'Yamayı indir';
@@ -630,7 +1082,7 @@
         showState(root, 'Oyun bulunamadı', 'Bu adrese ait bir oyun klasörü yok. Mağazaya dönüp tekrar dene.');
         return;
       }
-      buildDetail(game);
+      buildDetail(game, games);
     } catch (error) {
       showState(root, 'Veri yüklenemedi', 'veriler/oyunlar.json okunamadı. Dizin betiğini yeniden çalıştır.');
       console.error(error);
@@ -762,6 +1214,103 @@
     });
   }
 
+  async function digestHex(input) {
+    const buffer = await input.arrayBuffer();
+    const hash = await crypto.subtle.digest('SHA-256', buffer);
+    return Array.from(new Uint8Array(hash))
+      .map(function (byte) { return byte.toString(16).padStart(2, '0'); })
+      .join('');
+  }
+
+  // Bu sayfadan yapılan son indirme; dosya seçmeden doğrulamak için bellekte tutulur.
+  let sonIndirme = null;
+
+  function hashPanel(patch) {
+    const panel = el('section', 'panel hash-panel');
+    panel.appendChild(el('h2', null, 'Dosya Doğrulama'));
+    panel.appendChild(el('p', null, 'İndirdiğin dosyanın bozulmadığını veya değiştirilmediğini kontrol edebilirsin. Tarayıcı SHA-256 özetini hesaplar ve sunucudaki değerle karşılaştırır. Hesaplama bilgisayarında yapılır, dosya hiçbir yere yüklenmez.'));
+
+    if (patch.sha256) {
+      const row = el('div', 'hash-row');
+      const code = el('code', 'hash-value', patch.sha256);
+      const copy = el('button', 'btn btn-ghost btn-sm', 'Kopyala');
+      copy.type = 'button';
+      copy.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(patch.sha256);
+          copy.textContent = 'Kopyalandı ✓';
+          setTimeout(function () { copy.textContent = 'Kopyala'; }, 1600);
+        } catch (error) {
+          copy.textContent = 'Kopyalanamadı';
+        }
+      });
+      row.appendChild(code);
+      row.appendChild(copy);
+      panel.appendChild(row);
+    }
+
+    const out = el('p', 'hash-result');
+
+    async function dogrula(file, kaynak) {
+      if (!file) return;
+      if (!window.crypto || !crypto.subtle) {
+        out.textContent = 'Bu tarayıcı SHA-256 hesaplamasını desteklemiyor; özeti elle karşılaştır.';
+        out.className = 'hash-result is-warn';
+        return;
+      }
+      out.textContent = 'Hesaplanıyor…';
+      out.className = 'hash-result';
+      try {
+        const hex = await digestHex(file);
+        if (!patch.sha256) {
+          out.textContent = 'Dosya özeti: ' + hex + ' (karşılaştırılacak kayıtlı özet yok)';
+          out.className = 'hash-result is-warn';
+        } else if (hex.toLowerCase() === String(patch.sha256).toLowerCase()) {
+          out.textContent = '✓ Eşleşti — ' + (kaynak || 'dosya') + ' sunucudaki kayıtla aynı.';
+          out.className = 'hash-result is-ok';
+        } else {
+          out.textContent = '✗ Eşleşmedi — dosyayı yeniden indir. Hesaplanan: ' + hex;
+          out.className = 'hash-result is-bad';
+        }
+      } catch (error) {
+        out.textContent = 'Dosya okunamadı: ' + error.message;
+        out.className = 'hash-result is-bad';
+      }
+    }
+
+    // Birincil yol: dosya seçmeden, bu sayfadan yapılan son indirmeyi doğrula.
+    const sonBtn = el('button', 'btn btn-primary btn-sm hash-last', 'Son indirilen dosyayı doğrula');
+    sonBtn.type = 'button';
+    sonBtn.addEventListener('click', function () {
+      if (!sonIndirme || !sonIndirme.blob) {
+        out.textContent = 'Bu sayfadan henüz indirme yapılmadı. Önce “İndir” düğmesine bas, sonra bu düğmeye tekrar dokun.';
+        out.className = 'hash-result is-warn';
+        return;
+      }
+      dogrula(sonIndirme.blob, 'son indirilen dosya');
+    });
+    const sonRow = el('div', 'hash-last-row');
+    sonRow.appendChild(sonBtn);
+    sonRow.appendChild(el('span', 'hash-last-not', 'Dosya seçmene gerek yok'));
+    panel.appendChild(sonRow);
+
+    // Yedek yol: başka bir yerden indirilen dosyayı elle seç.
+    const detay = el('details', 'hash-pick-detay');
+    detay.appendChild(el('summary', null, 'Başka bir dosyayı seçerek doğrula'));
+    const pick = el('label', 'hash-pick');
+    const input = el('input');
+    input.type = 'file';
+    input.addEventListener('change', function () {
+      dogrula(input.files && input.files[0], 'seçilen dosya');
+    });
+    pick.appendChild(document.createTextNode('Dosya seç'));
+    pick.appendChild(input);
+    detay.appendChild(pick);
+    panel.appendChild(detay);
+    panel.appendChild(out);
+    return panel;
+  }
+
   async function initDownload() {
     const root = document.getElementById('main');
     const gameSlug = document.body.dataset.oyun || '';
@@ -785,12 +1334,13 @@
       }
 
       document.title = (patch.ad || patch.dosya) + ' — ' + game.ad + ' | Yamalık';
+      // Statik HTML başlığı ve açıklamayı zaten içeriyor; yalnızca eksikse yeniden yaz.
+      const statik = document.body.dataset.statik === '1';
       const titleNode = document.getElementById('dl-baslik');
-      if (titleNode) titleNode.textContent = patch.ad || patch.dosya;
+      if (titleNode && !statik) titleNode.textContent = patch.ad || patch.dosya;
       const alt = document.getElementById('dl-alt');
-      if (alt) alt.textContent = game.ad + (game.surum ? ' • Yama v' + game.surum : '') + (patch.boyut ? ' • ' + patch.boyut : '');
-
-      const crumbGame = document.getElementById('dl-crumb-oyun');
+      if (alt && !statik) alt.textContent = game.ad + (game.surum ? ' • Yama v' + game.surum : '') + (patch.boyut ? ' • ' + patch.boyut : '');
+      const crumbGame = document.getElementById('dl-crumb-oyun-ad');
       if (crumbGame) {
         crumbGame.textContent = game.ad;
         crumbGame.href = detailHref(game.slug);
@@ -809,6 +1359,12 @@
         [patch.boyut, patch.dosya, patch.dogrulama === 'ok' ? '✓ Doğrulandı' : '']
           .filter(Boolean)
           .forEach(function (text) { facts.appendChild(el('span', 'dl-chip', text)); });
+        const hero = facts.parentNode;
+        if (hero && !hero.querySelector('.download-count')) {
+          const count = el('p', 'dl-count download-count');
+          hero.appendChild(count);
+          fillCounts(patch, [count]);
+        }
       }
 
       const fileList = document.getElementById('dl-dosya');
@@ -819,9 +1375,26 @@
           ['Sürüm', game.surum ? 'v' + game.surum : ''],
           ['Tür', (patch.uzanti || '').toUpperCase()],
           ['Kaynak', patch.harici ? 'GitHub Releases' : 'Yerel sunucu'],
-          ['SHA-256', patch.sha256 ? patch.sha256.slice(0, 16) + '…' : ''],
           ['Doğrulama', patch.dogrulama === 'ok' ? (patch.dogrulamaT || 'ok') : '']
         ]);
+      }
+
+      // Full SHA-256 + in-browser verification tool.
+      const hashPanelNode = hashPanel(patch);
+      const col = document.querySelector('.dl-col');
+      if (col) {
+        const stepPanel = document.getElementById('dl-adimlar');
+        const anchor = stepPanel && stepPanel.closest('.panel');
+        if (anchor && anchor.parentNode === col) col.insertBefore(hashPanelNode, anchor.nextSibling);
+        else col.appendChild(hashPanelNode);
+      }
+
+      const compat = compatibilityPanel(game);
+      if (compat && col && !document.querySelector('.compat-panel')) {
+        const stepPanel = document.getElementById('dl-adimlar');
+        const anchor = stepPanel && stepPanel.closest('.panel');
+        if (anchor && anchor.parentNode === col) col.insertBefore(compat, anchor);
+        else col.insertBefore(compat, col.firstChild);
       }
 
       const steps = document.getElementById('dl-adimlar');
@@ -833,6 +1406,7 @@
       const notesPanel = document.getElementById('dl-notlar-panel');
       const notesList = document.getElementById('dl-notlar');
       if (notesPanel && notesList && Array.isArray(game.notlar) && game.notlar.length) {
+        clear(notesList);
         game.notlar.forEach(function (item) { notesList.appendChild(richText(item, 'li')); });
         notesPanel.hidden = false;
       }
@@ -879,13 +1453,41 @@
     if (status) status.textContent = 'İndirme başladı…';
     if (button) button.textContent = 'İndirme başladı ✓';
 
-    const link = document.createElement('a');
-    link.href = url;
-    link.rel = 'noopener';
-    link.setAttribute('download', stamp);
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    function tetikle(kaynak, temizle) {
+      const link = document.createElement('a');
+      link.href = kaynak;
+      link.rel = 'noopener';
+      link.setAttribute('download', stamp);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      if (temizle) setTimeout(function () { URL.revokeObjectURL(kaynak); }, 60000);
+    }
+
+    // Yama paketlerini bir kez indirip bellekte tut: böylece
+    // "Son indirilen dosyayı doğrula" ek istek ve dosya seçimi yapmadan çalışır.
+    if (!/^https?:\/\//i.test(url)) {
+      const yerel = kok() + url;
+      fetch(yerel, { cache: 'force-cache' })
+        .then(function (resp) { return resp.ok ? resp.blob() : null; })
+        .then(function (blob) {
+          if (blob) {
+            sonIndirme = { dosya: patch.dosya || '', blob: blob };
+            tetikle(URL.createObjectURL(blob), true);
+          } else {
+            tetikle(yerel, false);
+          }
+        })
+        .catch(function () { tetikle(yerel, false); });
+    } else {
+      fetch(url, { cache: 'force-cache' })
+        .then(function (resp) { return resp.ok ? resp.blob() : null; })
+        .then(function (blob) {
+          if (blob) { sonIndirme = { dosya: patch.dosya || '', blob: blob }; }
+          tetikle(url, false);
+        })
+        .catch(function () { tetikle(url, false); });
+    }
 
     setTimeout(function () {
       if (status) status.textContent = 'İndirme tarayıcıya aktarıldı. Sorun olursa butona tekrar bas.';
@@ -923,6 +1525,8 @@
     try {
       const data = await getJSON(BLOG_URL);
       const posts = Array.isArray(data.yazilar) ? data.yazilar : [];
+      // Liste statik üretildiyse gereksiz yeniden çizim yapma.
+      if (list && list.querySelector('.blog-card')) return;
       clear(list);
       if (!posts.length) {
         showState(list, 'Henüz yazı yok', 'blogu klasörüne bir yazı ekleyip dizin betiğini çalıştır.');
@@ -937,6 +1541,9 @@
 
   async function initBlogPost() {
     const root = document.getElementById('blog-root');
+    // Dizin betiği yazıyı statik HTML olarak üretir; arama motorları
+    // JavaScript çalıştırmadan da tam metni görsün diye yeniden çizmiyoruz.
+    if (root && root.getAttribute('data-statik') === '1') return;
     const slug = document.body.dataset.yazi || '';
     try {
       const data = await getJSON(BLOG_URL);
@@ -973,7 +1580,8 @@
       }
 
       const body = el('div', 'blog-content');
-      (post.icerik || []).forEach(function (paragraph) { body.appendChild(richText(paragraph)); });
+      const blocks = richBlocks(post.icerik || []);
+      body.appendChild(blocks);
       root.appendChild(body);
 
       const back = el('p', 'blog-back');
@@ -987,6 +1595,40 @@
     }
   }
 
+  async function init404() {
+    const list = document.getElementById('nf-list');
+    if (!list) return;
+    let data = null;
+    try {
+      data = await getJSON(DATA_URL);
+    } catch (error) {
+      // Fallback for local previews where the site does not live under /yamalik/.
+      try {
+        KOK_OVERRIDE = '';
+        data = await getJSON('veriler/oyunlar.json');
+      } catch (retryError) {
+        data = null;
+      }
+    }
+    try {
+      if (!data) throw new Error('no data');
+      const games = Array.isArray(data.oyunlar) ? data.oyunlar : [];
+      clear(list);
+      if (!games.length) {
+        const head = list.closest('main').querySelector('.section-head');
+        if (head) head.hidden = true;
+        return;
+      }
+      sortGames(games, 'yeni').slice(0, 3).forEach(function (game) {
+        list.appendChild(gameCard(game));
+      });
+    } catch (error) {
+      const head = list.closest('main') ? list.closest('main').querySelector('.section-head') : null;
+      if (head) head.hidden = true;
+      clear(list);
+    }
+  }
+
   const page = document.body.dataset.page;
   if (page === 'magaza') initStore();
   else if (page === 'yamalar') initPatches();
@@ -995,4 +1637,5 @@
   else if (page === 'blog') initBlogList();
   else if (page === 'blog-yazi') initBlogPost();
   else if (page === 'ara') initSearch();
+  else if (page === '404') init404();
 })();

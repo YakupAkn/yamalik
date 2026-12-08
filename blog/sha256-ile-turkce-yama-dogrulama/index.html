@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>İndirdiğin Türkçe yamanın bozulmadığını SHA-256 ile doğrula — Yamalık Blog</title>
+<meta name="description" content="SHA-256 nedir, yama dosyasında ne işe yarar ve Windows&#39;ta nasıl hesaplanır? Kopyala-yapıştır komutlarıyla adım adım doğrulama rehberi.">
+<link rel="canonical" href="https://yakupakn.github.io/yamalik/blog/sha256-ile-turkce-yama-dogrulama/">
+<link rel="icon" href="../../varliklar/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../varliklar/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1b2838">
+<link rel="alternate" type="application/rss+xml" title="Yamalık Blog" href="../../feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yamalık">
+<meta property="og:title" content="İndirdiğin Türkçe yamanın bozulmadığını SHA-256 ile doğrula — Yamalık Blog">
+<meta property="og:description" content="SHA-256 nedir, yama dosyasında ne işe yarar ve Windows&#39;ta nasıl hesaplanır? Kopyala-yapıştır komutlarıyla adım adım doğrulama rehberi.">
+<meta property="og:url" content="https://yakupakn.github.io/yamalik/blog/sha256-ile-turkce-yama-dogrulama/">
+<meta property="og:image" content="https://yakupakn.github.io/yamalik/varliklar/og-gorsel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yakupakn.github.io/yamalik/varliklar/og-gorsel.png">
+<link rel="stylesheet" href="../../varliklar/stil.css">
+<script src="../../varliklar/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"WebPage","name":"İndirdiğin Türkçe yamanın bozulmadığını SHA-256 ile doğrula — Yamalık Blog","description":"SHA-256 nedir, yama dosyasında ne işe yarar ve Windows\u0027ta nasıl hesaplanır? Kopyala-yapıştır komutlarıyla adım adım doğrulama rehberi.","url":"https://yakupakn.github.io/yamalik/blog/sha256-ile-turkce-yama-dogrulama/","inLanguage":"tr"},{"@type":"BlogPosting","headline":"İndirdiğin Türkçe yamanın bozulmadığını SHA-256 ile doğrula","url":"https://yakupakn.github.io/yamalik/blog/sha256-ile-turkce-yama-dogrulama/","inLanguage":"tr","datePublished":"2026-12-07","dateModified":"2026-12-07","mainEntityOfPage":{"@type":"WebPage","@id":"https://yakupakn.github.io/yamalik/blog/sha256-ile-turkce-yama-dogrulama/"},"author":{"@type":"Organization","name":"Yamalık"},"publisher":{"@type":"Organization","name":"Yamalık","url":"https://yakupakn.github.io/yamalik/"},"description":"SHA-256 nedir, yama dosyasında ne işe yarar ve Windows\u0027ta nasıl hesaplanır? Kopyala-yapıştır komutlarıyla adım adım doğrulama rehberi.","keywords":"SHA-256, güvenlik, doğrulama, rehber"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mağaza","item":"https://yakupakn.github.io/yamalik/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://yakupakn.github.io/yamalik/blog/"},{"@type":"ListItem","position":3,"name":"İndirdiğin Türkçe yamanın bozulmadığını SHA-256 ile doğrula","item":"https://yakupakn.github.io/yamalik/blog/sha256-ile-turkce-yama-dogrulama/"}]}]}</script>
+<meta name="google-site-verification" content="aUGy8xndsm2f-Alxin7zXQJHMY_0LHyKETZ3m4LlYTA" />
+</head>
+<body data-page="blog-yazi" data-kok="../../" data-yazi="sha256-ile-turkce-yama-dogrulama">
+<a class="skip-link" href="#main">İçeriğe atla</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html">YAMA<span>LIK</span></a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="../../index.html">Mağaza</a>
+      <a href="../../yamalar.html">Yamalar</a>
+      <a href="../../blog/" aria-current="page">Blog</a>
+      <a href="../../ara.html">Arama</a>
+      <a href="../../hakkinda.html">Hakkında</a>
+      
+    </nav>
+    <form class="searchbox" action="../../ara.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Yama ara..." aria-label="Yama ara">
+      <button type="submit" aria-label="Ara">⌕</button>
+    </form>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <nav class="breadcrumb" aria-label="Sayfa yolu">
+    <a href="../../blog/">Blog</a>
+    <span class="sep">/</span>
+    <span>İndirdiğin Türkçe yamanın bozulmadığını SHA-256 ile doğrula</span>
+  </nav>
+  <article class="blog-post" id="blog-root" data-statik="1">
+    <header class="blog-head">
+      <time class="blog-date" datetime="2026-12-07">2026-12-07</time>
+      <h1>İndirdiğin Türkçe yamanın bozulmadığını SHA-256 ile doğrula</h1>
+      <div class="blog-tags"><span class="tag">SHA-256</span><span class="tag">güvenlik</span><span class="tag">doğrulama</span><span class="tag">rehber</span></div>
+    </header>
+    <div class="blog-content">
+<p>Bir yama indirdiğinde iki şey ters gidebilir: dosya indirme sırasında bozulur ya da indirdiğin dosya, yayınlanan dosyadan farklıdır. İkisini de tek bir yöntemle yakalayabilirsin: <strong>SHA-256</strong>. Bu yazıda hash&#39;in ne olduğunu, neden önemli olduğunu ve Windows&#39;ta nasıl hesaplayacağını anlatıyoruz.</p>
+<h2>SHA-256 nedir?</h2>
+<p>SHA-256, bir dosyanın içeriğinden üretilen 64 karakterlik parmak izidir. Aynı dosya her zaman aynı sonucu verir; tek bir bayt değişse bile sonuç tamamen farklı çıkar. Bu yüzden iki dosyanın aynı olup olmadığını anlamanın en güvenilir yollarından biridir.</p>
+<p>Örnek bir değer şöyle görünür: <code>3f786850e387550fdab836ed7e6dc881de23001b7b1a7c1e6f7e0f6f1e1d6b2a</code>. Uzun ve okunmaz görünür ama karşılaştırması tek tıktır.</p>
+<h2>Neden iki farklı hash olabilir?</h2>
+<ul>
+<li><strong>İndirme bozulması:</strong> Bağlantı koptu, tarayıcı yarım dosya kaydetti veya disk hatası oluştu.</li>
+<li><strong>Araya giren müdahale:</strong> Dosya bir proxy, uzantı veya zararlı yazılım tarafından değiştirildi.</li>
+<li><strong>Yanlış sürüm:</strong> Aynı isimli ama farklı sürüme ait paketi indirdin.</li>
+</ul>
+<p>Hangi sebep olursa olsun, hash uyuşmuyorsa o dosyayı kurmamalısın.</p>
+<h2>Windows&#39;ta hash hesaplama</h2>
+<p>PowerShell&#39;i aç ve şu adımları izle:</p>
+<ul>
+<li>Zip dosyasına sağ tıkla ve <strong>&quot;Yol olarak kopyala&quot;</strong> seç.</li>
+<li>PowerShell&#39;e <code>Get-FileHash -Algorithm SHA256 </code> yaz ve ardından yolu yapıştır. Örnek: <code>Get-FileHash -Algorithm SHA256 &quot;C:\Users\sen\Downloads\yama.zip&quot;</code></li>
+<li>Enter&#39;a bas. Çıkan <code>Hash</code> satırını indirme sayfasındaki değerle karşılaştır.</li>
+</ul>
+<p>Alternatif olarak Windows&#39;un Dosya Gezgini eklentisi olmadan da şu tek satır çalışır: <code>certutil -hashfile &quot;yama.zip&quot; SHA256</code>. Bu komut eski Windows sürümlerinde de bulunur.</p>
+<h2>Yamalık indirme sayfasındaki panel</h2>
+<p>Yamalık&#39;ta her indirme sayfasında hash paneli vardır. Panelde:</p>
+<ul>
+<li>Dosyanın tam SHA-256 değeri,</li>
+<li><strong>Kopyala</strong> düğmesi,</li>
+<li>İndirdiğin zip dosyasını seçip tarayıcıda doğrulama yapmanı sağlayan bir alan bulunur.</li>
+</ul>
+<p>Bu alan dosyayı sunucuya yüklemez; hash&#39;i tamamen tarayıcının içinde hesaplar. Yani internet bağlantın kesikken bile çalışır.</p>
+<h2>Doğruladıktan sonra ne yapmalısın?</h2>
+<p>Hash eşleştiyse dosya yayınlanan paketle birebir aynıdır. Bu noktadan sonra kurulum adımlarına geçebilirsin. Hash eşleşmediyse:</p>
+<ul>
+<li>Dosyayı sil ve bağlantıdan yeniden indir.</li>
+<li>Farklı bir tarayıcı veya indirme yöneticisi dene.</li>
+<li>VPN/proxy kullanıyorsan geçici olarak kapatıp tekrar dene.</li>
+<li>Sorun devam ederse <a href="../../hakkinda.html">iletişim kanallarından</a> bildir; dosya yeniden yayınlanabilir.</li>
+</ul>
+<h2>Hash tek başına yeterli mi?</h2>
+<p>Hayır. Hash, <strong>dosyanın değişmediğini</strong> kanıtlar; kaynağın güvenilir olduğunu kanıtlamaz. Yani hash, yayıncının verdiği değerle eşleşiyorsa dosya yayıncının yüklediği dosyadır. Yayıncıya güvenmiyorsan hash bir şey ifade etmez. Bu yüzden kaynağın şeffaflığı da önemlidir.</p>
+<p>Güvenlik zincirini tamamlamak için <a href="../../blog/turkce-yama-virus-mu/">virüs ve antivirüs uyarıları yazısını</a> ve <a href="../../blog/windows-defender-turkce-yama-engeli/">Defender çözümleri rehberini</a> de okuyabilirsin.</p>
+<h2>Özet</h2>
+<p>SHA-256, indirdiğin dosyanın yayınlanan dosyayla aynı olduğunu gösteren 64 karakterlik parmak izidir. Windows&#39;ta <code>Get-FileHash</code> veya <code>certutil</code> ile saniyeler içinde hesaplanır. Hash eşleşmiyorsa dosyayı kurma; eşleşiyorsa gönül rahatlığıyla kuruluma geçebilirsin.</p>
+    </div>
+    <nav class="blog-ilgili" aria-label="İlgili yazılar">
+      <h2>İlgili yazılar</h2>
+      <ul>
+        <li><a href="../../blog/turkce-yama-virus-mu/">Türkçe yama virüs mü? Antivirüs uyarıları ve dosya güvenliği</a></li>
+        <li><a href="../../blog/steam-dosya-dogrulama-yama/">Steam dosya bütünlüğünü doğrula Türkçe yamayı siler mi?</a></li>
+        <li><a href="../../blog/turkce-yama-neden-calismiyor/">Türkçe yama neden çalışmıyor? 9 yaygın sebep ve çözümü</a></li>
+      </ul>
+    </nav>
+    <p class="blog-back"><a href="../../blog/">← Tüm yazılar</a></p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>YAMALIK • Türkçe yama merkezi</span>
+    <span><a href="../../kurulum.html">Kurulum</a> • <a href="../../hakkinda.html">Bilgi</a> • Gayriresmî hayran çalışması</span>
+  </div>
+</footer>
+</body>
+</html>

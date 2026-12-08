@@ -35,6 +35,10 @@
     { "deger": "42 görsel", "etiket": "v2 • orijinal boyut" }
   ],
   "surum": "1.1.0",
+  "uyumluluk": {
+    "platform": "Steam (PC, Windows)",
+    "uyari": "Yama menü, altyazı ve belge dosyalarını değiştirir. Oyun güncellemesinden sonra dosyaların üzerine yazılması gerekebilir."
+  },
   "degisiklikler": [
     {
       "surum": "1.1.0",

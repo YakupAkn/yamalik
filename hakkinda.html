@@ -3,12 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Hakkında — Yamalık</title>
 <meta name="description" content="Yamalık nedir, yamalar nasıl hazırlanır, oyun klasörleri nasıl eklenir ve içerik güvenliği nasıl sağlanır?">
 <link rel="canonical" href="https://yakupakn.github.io/yamalik/hakkinda.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yamalık">
+<meta property="og:title" content="Hakkında — Yamalık">
+<meta property="og:description" content="Yamalık nedir, yamalar nasıl hazırlanır, oyun klasörleri nasıl eklenir ve içerik güvenliği nasıl sağlanır?">
+<meta property="og:url" content="https://yakupakn.github.io/yamalik/hakkinda.html">
+<meta property="og:image" content="https://yakupakn.github.io/yamalik/varliklar/og-gorsel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yakupakn.github.io/yamalik/varliklar/og-gorsel.png">
+<link rel="icon" href="varliklar/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="varliklar/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2838">
+<link rel="alternate" type="application/rss+xml" title="Yamalık Blog" href="feed.xml">
 <link rel="stylesheet" href="varliklar/stil.css">
 <script src="varliklar/site.js" defer></script>
 <meta name="google-site-verification" content="aUGy8xndsm2f-Alxin7zXQJHMY_0LHyKETZ3m4LlYTA" />
+<!--FAQ-JSONLD-START--><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"tr","mainEntity":[{"@type":"Question","name":"Yamalar virüslü mü?","acceptedAnswer":{"@type":"Answer","text":"Yama dosyaları yalnızca metin ve görsel içerir; çalıştırılabilir program eklenmez. Yine de her indirmeyi kendi bilgisayarında taramanı öneririz. İndirme sayfalarındaki SHA-256 özeti ve dosya doğrulama aracıyla indirdiğin dosyanın sunucudaki kayıtla aynı olduğunu kontrol edebilirsin."}},{"@type":"Question","name":"Yama yüzünden banlanır mıyım?","acceptedAnswer":{"@type":"Answer","text":"Bu yamalar çevrimdışı, tek oyunculu deneyim için hazırlanır ve çok oyunculu sunuculara bağlanmaz. Yalnızca yerel metin ve görsel dosyalarını değiştirdiğinden hile koruması tetiklemez. Yine de çok oyunculu bir oyunda dosya değiştirmek sunucu kurallarına aykırı olabilir; yamayı tek oyunculu modda kullan."}},{"@type":"Question","name":"Neden ücretsiz?","acceptedAnswer":{"@type":"Answer","text":"Çeviriler gönüllü hazırlanır ve CC BY-SA 3.0 lisansıyla paylaşılır. Site kendi kendini barındırır; indirme sırasında görünen reklam alanı ve bağışlar alan adı masraflarını karşılamaya yarar. İndirme hiçbir zaman reklama veya bağışa bağlı değildir."}},{"@type":"Question","name":"Oyunu satın almam gerekiyor mu?","acceptedAnswer":{"@type":"Answer","text":"Evet. Sitede yalnızca yama dosyaları paylaşılır; oyunun kendisi yer almaz. Yama, sahip olduğun oyun kopyasına uygulanmak üzere hazırlanır."}},{"@type":"Question","name":"Yama çalışmadı, ne yapmalıyım?","acceptedAnswer":{"@type":"Answer","text":"Önce oyunun sürümünün yamanın desteklediği sürümle aynı olduğunu kontrol et; oyun sayfasındaki Sürüm Uyumluluğu bölümü bunu belirtir. Ardından kurulum adımlarını sırayla uygula ve dosyaları doğru klasöre çıkardığından emin ol. Steam üzerinden dosya doğrulaması yaptıysan oyun orijinal dosyalara döner; yamayı yeniden uygulaman gerekir."}},{"@type":"Question","name":"Türkçe karakterler bozuk görünüyor","acceptedAnswer":{"@type":"Answer","text":"Bazı eski oyunların yazı tipi Türkçe karakterleri desteklemez. Bu durumda yama paketindeki ASCII yedek sürümü kullan; harfler yerine en yakın karşılıkları yazılır. Hangi oyunda hangi yöntemin geçerli olduğu oyun sayfasındaki notlarda belirtilir."}},{"@type":"Question","name":"Yama nasıl kaldırılır?","acceptedAnswer":{"@type":"Answer","text":"Kurulumdan önce aldığın yedeği geri kopyala veya Steam de oyuna sağ tıklayıp Özellikler, Yüklü Dosyalar, Dosya bütünlüğünü doğrula seçeneğini kullan. Doğrulama, değiştirilen dosyaları orijinal hâline döndürür. Ayrıntılar için kurulum rehberine göz at."}},{"@type":"Question","name":"İndirme sayacı gerçek mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. GitHub Releases üzerinden yayımlanan paketler için gerçek indirme sayısı GitHub açık API sinden okunur ve altı saat önbelleklenir. Yerel sunucuda tutulan paketlerde sayaç gösterilmez."}}]}</script><!--FAQ-JSONLD-END-->
 </head>
 <body data-page="hakkinda">
 <a class="skip-link" href="#main">İçeriğe atla</a>
@@ -71,6 +90,44 @@
     </ul>
   </section>
 
+  <section class="panel" id="sss">
+    <h2>Sık Sorulan Sorular</h2>
+    <div class="faq">
+      <details>
+        <summary>Yamalar virüslü mü?</summary>
+        <p>Yama dosyaları yalnızca metin ve görsel içerir; çalıştırılabilir program eklenmez. Yine de her indirmeyi kendi bilgisayarında taramanı öneririz. İndirme sayfalarındaki SHA-256 özeti ve dosya doğrulama aracıyla indirdiğin dosyanın sunucudaki kayıtla aynı olduğunu kontrol edebilirsin.</p>
+      </details>
+      <details>
+        <summary>Yama yüzünden banlanır mıyım?</summary>
+        <p>Bu yamalar çevrimdışı, tek oyunculu deneyim için hazırlanır ve çok oyunculu sunuculara bağlanmaz. Yalnızca yerel metin ve görsel dosyalarını değiştirdiğinden hile koruması tetiklemez. Yine de çok oyunculu bir oyunda dosya değiştirmek sunucu kurallarına aykırı olabilir; yamayı tek oyunculu modda kullan.</p>
+      </details>
+      <details>
+        <summary>Neden ücretsiz?</summary>
+        <p>Çeviriler gönüllü hazırlanır ve CC BY-SA 3.0 lisansıyla paylaşılır. Site kendi kendini barındırır; indirme sırasında görünen reklam alanı ve bağışlar alan adı masraflarını karşılamaya yarar. İndirme hiçbir zaman reklama veya bağışa bağlı değildir.</p>
+      </details>
+      <details>
+        <summary>Oyunu satın almam gerekiyor mu?</summary>
+        <p>Evet. Sitede yalnızca yama dosyaları paylaşılır; oyunun kendisi yer almaz. Yama, sahip olduğun oyun kopyasına uygulanmak üzere hazırlanır.</p>
+      </details>
+      <details>
+        <summary>Yama çalışmadı, ne yapmalıyım?</summary>
+        <p>Önce oyunun sürümünün yamanın desteklediği sürümle aynı olduğunu kontrol et; oyun sayfasındaki “Sürüm Uyumluluğu” bölümü bunu belirtir. Ardından kurulum adımlarını sırayla uygula ve dosyaları doğru klasöre çıkardığından emin ol. Steam üzerinden dosya doğrulaması yaptıysan oyun orijinal dosyalara döner; yamayı yeniden uygulaman gerekir.</p>
+      </details>
+      <details>
+        <summary>Türkçe karakterler bozuk görünüyor</summary>
+        <p>Bazı eski oyunların yazı tipi Türkçe karakterleri desteklemez. Bu durumda yama paketindeki ASCII yedek sürümü kullan; harfler yerine en yakın karşılıkları (ş → s, ğ → g gibi) yazılır. Hangi oyunda hangi yöntemin geçerli olduğu oyun sayfasındaki notlarda belirtilir.</p>
+      </details>
+      <details>
+        <summary>Yama nasıl kaldırılır?</summary>
+        <p>Kurulumdan önce aldığın yedeği geri kopyala veya Steam’de oyuna sağ tıklayıp “Özellikler → Yüklü Dosyalar → Dosya bütünlüğünü doğrula” seçeneğini kullan. Doğrulama, değiştirilen dosyaları orijinal hâline döndürür. Ayrıntılar için <a href="kurulum.html">kurulum rehberine</a> göz at.</p>
+      </details>
+      <details>
+        <summary>İndirme sayacı gerçek mi?</summary>
+        <p>Evet. GitHub Releases üzerinden yayımlanan paketler için gerçek indirme sayısı GitHub’ın açık API’sinden okunur ve altı saat önbelleklenir. Yerel sunucuda tutulan paketlerde sayaç gösterilmez.</p>
+      </details>
+    </div>
+  </section>
+
   <section class="panel">
     <h2>Yasal uyarı</h2>
     <p>Bu sitedeki indirmeler oyunların tam sürümünü içermez. Yalnızca Türkçe yama ve çeviri dosyaları paylaşılır; oyunu ayrıca satın almanız gerekir.</p>
@@ -97,7 +154,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>YAMALIK • Türkçe yama merkezi</span>
-    <span>Gayriresmî hayran çalışması</span>
+    <span><a href="kurulum.html">Kurulum</a> • <a href="hakkinda.html">Bilgi</a> • Gayriresmî hayran çalışması</span>
   </div>
 </footer>
 </body>

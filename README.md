@@ -81,11 +81,17 @@ yeterlidir.
 ### Yerel sunucu
 
 ```powershell
-python -m http.server 8765 --bind 127.0.0.1
+python sunucu.py          # http://127.0.0.1:8000
+python sunucu.py 8765     # başka port
 ```
 
-Ardından `http://127.0.0.1:8765/` adresini aç. JSON dosyaları `fetch` ile
+Ardından `http://127.0.0.1:8000/` adresini aç. JSON dosyaları `fetch` ile
 okunduğu için sayfaların `file://` yerine HTTP üzerinden açılması gerekir.
+
+`python -m http.server` yerine `sunucu.py` kullan: varsayılan sunucu `.git/`
+gibi gizli dosyaları ve klasör listelerini dışarı verir. `sunucu.py` bunları
+404 ile kapatır, bilinmeyen yollarda `404.html` sunar ve güvenlik başlıkları
+(`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) ekler.
 
 ## Yamaların barındırılması (GitHub Releases)
 
@@ -134,8 +140,20 @@ gh release upload <etiket> <yeni-dosya> --clobber
 
 ## Güvenlik yaklaşımı
 
+- Site tamamen statiktir: sunucu tarafı kod, veritabanı ve oturum yoktur.
+  Bu nedenle SQL enjeksiyonu yüzeyi bulunmaz; form verisi hiçbir sorguya
+  gitmez. Kullanıcı girdisi yalnızca arama kutusu ve URL parametreleridir.
 - JSON yalnızca veri olarak kullanılır; sayfalar `innerHTML` ile HTML basmaz,
   düğümleri `textContent` ile kurar.
+- Markdown bağlantıları (`[metin](adres)`) `SafeHref` / `safeHref` ile
+  doğrulanır: yalnızca `http`, `https`, `mailto` ve site içi göreli yollar
+  kabul edilir. `javascript:`, `data:`, `vbscript:` ve HTML entity ile
+  gizlenmiş şemalar (`java&#115;cript:`) reddedilir ve bağlantı düz metne
+  dönüşür.
+- Her sayfada `Content-Security-Policy` meta etiketi vardır:
+  `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`; betikler
+  yalnızca aynı kaynaktan yüklenir, satır içi betikler engellenir. (CSP meta
+  üzerinden verildiği için `frame-ancestors` kullanılmaz.)
 - Görsel yolları göreli adreslerle sınırlandırılır; `..`, ters bölü, tırnak ve
   dış URL'ler reddedilir. İndirme adresleri yalnızca `https://` veya yerel yol
   olabilir.
@@ -143,6 +161,17 @@ gh release upload <etiket> <yeni-dosya> --clobber
   slug kabul eder.
 - Reklam alanı boş bir yer tutucudur; site kendi başına üçüncü taraf betik
   yüklemez.
+- Yerel önizleme `sunucu.py` ile yapılır: gizli dosyalar (`.git`, `.env`) ve
+  klasör listeleri kapalıdır, yol kaçışları (`..`, `%2e%2e`) reddedilir.
+
+### Bilinen sınırlar
+
+- GitHub Pages özel HTTP başlığı göndermeye izin vermez. Bu yüzden
+  `X-Frame-Options` yalnızca yerel önizlemede etkilidir; production'da
+  tıklama hırsızlığına (clickjacking) karşı ek koruma için özel alan adı +
+  Cloudflare gibi bir katman gerekir.
+- `veriler/*.json` dosyaları istemci tarafından okunduğu için herkese açıktır;
+  içlerinde gizli bilgi tutulmamalıdır.
 
 ## Yamalar
 

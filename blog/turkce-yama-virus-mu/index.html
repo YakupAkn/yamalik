@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Türkçe yama virüs mü? Antivirüs uyarıları ve dosya güvenliği — Yamalık Blog</title>
+<meta name="description" content="Türkçe yama indirirken antivirüs uyarısı almak normal mi? Yama dosyalarının neden şüpheli göründüğünü, gerçek riski nasıl ayırt edeceğini ve SHA-256 ile doğrulamayı anlatıyoruz.">
+<link rel="canonical" href="https://yakupakn.github.io/yamalik/blog/turkce-yama-virus-mu/">
+<link rel="icon" href="../../varliklar/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../varliklar/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1b2838">
+<link rel="alternate" type="application/rss+xml" title="Yamalık Blog" href="../../feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yamalık">
+<meta property="og:title" content="Türkçe yama virüs mü? Antivirüs uyarıları ve dosya güvenliği — Yamalık Blog">
+<meta property="og:description" content="Türkçe yama indirirken antivirüs uyarısı almak normal mi? Yama dosyalarının neden şüpheli göründüğünü, gerçek riski nasıl ayırt edeceğini ve SHA-256 ile doğrulamayı anlatıyoruz.">
+<meta property="og:url" content="https://yakupakn.github.io/yamalik/blog/turkce-yama-virus-mu/">
+<meta property="og:image" content="https://yakupakn.github.io/yamalik/varliklar/og-gorsel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yakupakn.github.io/yamalik/varliklar/og-gorsel.png">
+<link rel="stylesheet" href="../../varliklar/stil.css">
+<script src="../../varliklar/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"WebPage","name":"Türkçe yama virüs mü? Antivirüs uyarıları ve dosya güvenliği — Yamalık Blog","description":"Türkçe yama indirirken antivirüs uyarısı almak normal mi? Yama dosyalarının neden şüpheli göründüğünü, gerçek riski nasıl ayırt edeceğini ve SHA-256 ile doğrulamayı anlatıyoruz.","url":"https://yakupakn.github.io/yamalik/blog/turkce-yama-virus-mu/","inLanguage":"tr"},{"@type":"BlogPosting","headline":"Türkçe yama virüs mü? Antivirüs uyarıları ve dosya güvenliği","url":"https://yakupakn.github.io/yamalik/blog/turkce-yama-virus-mu/","inLanguage":"tr","datePublished":"2026-12-07","dateModified":"2026-12-07","mainEntityOfPage":{"@type":"WebPage","@id":"https://yakupakn.github.io/yamalik/blog/turkce-yama-virus-mu/"},"author":{"@type":"Organization","name":"Yamalık"},"publisher":{"@type":"Organization","name":"Yamalık","url":"https://yakupakn.github.io/yamalik/"},"description":"Türkçe yama indirirken antivirüs uyarısı almak normal mi? Yama dosyalarının neden şüpheli göründüğünü, gerçek riski nasıl ayırt edeceğini ve SHA-256 ile doğrulamayı anlatıyoruz.","keywords":"güvenlik, antivirüs, virüs, SHA-256, rehber"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mağaza","item":"https://yakupakn.github.io/yamalik/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://yakupakn.github.io/yamalik/blog/"},{"@type":"ListItem","position":3,"name":"Türkçe yama virüs mü? Antivirüs uyarıları ve dosya güvenliği","item":"https://yakupakn.github.io/yamalik/blog/turkce-yama-virus-mu/"}]}]}</script>
+<meta name="google-site-verification" content="aUGy8xndsm2f-Alxin7zXQJHMY_0LHyKETZ3m4LlYTA" />
+</head>
+<body data-page="blog-yazi" data-kok="../../" data-yazi="turkce-yama-virus-mu">
+<a class="skip-link" href="#main">İçeriğe atla</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html">YAMA<span>LIK</span></a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="../../index.html">Mağaza</a>
+      <a href="../../yamalar.html">Yamalar</a>
+      <a href="../../blog/" aria-current="page">Blog</a>
+      <a href="../../ara.html">Arama</a>
+      <a href="../../hakkinda.html">Hakkında</a>
+      
+    </nav>
+    <form class="searchbox" action="../../ara.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Yama ara..." aria-label="Yama ara">
+      <button type="submit" aria-label="Ara">⌕</button>
+    </form>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <nav class="breadcrumb" aria-label="Sayfa yolu">
+    <a href="../../blog/">Blog</a>
+    <span class="sep">/</span>
+    <span>Türkçe yama virüs mü? Antivirüs uyarıları ve dosya güvenliği</span>
+  </nav>
+  <article class="blog-post" id="blog-root" data-statik="1">
+    <header class="blog-head">
+      <time class="blog-date" datetime="2026-12-07">2026-12-07</time>
+      <h1>Türkçe yama virüs mü? Antivirüs uyarıları ve dosya güvenliği</h1>
+      <div class="blog-tags"><span class="tag">güvenlik</span><span class="tag">antivirüs</span><span class="tag">virüs</span><span class="tag">SHA-256</span><span class="tag">rehber</span></div>
+    </header>
+    <div class="blog-content">
+<p>Türkçe yama arayan herkesin aklına gelen ilk soru şu: <strong>Bu dosya virüslü olabilir mi?</strong> Haklı bir soru. Oyun klasörüne yabancı bir dosya kopyalıyorsun ve çoğu zaman bu dosya bir <code>.exe</code> gibi çalıştırılabilir değil, doğrudan oyunun veri dosyasının yerine geçiyor. Yine de antivirüs programları bazen uyarı verir. Bu yazıda uyarının nereden geldiğini, hangi durumun gerçek risk taşıdığını ve indirdiğin paketi nasıl kendin doğrulayabileceğini adım adım anlatıyoruz.</p>
+<h2>Türkçe yama tam olarak ne yapar?</h2>
+<p>Bir oyunun metinleri genellikle <code>.assets</code>, <code>.pak</code>, <code>.res</code> veya <code>.csv</code> gibi veri dosyalarının içinde durur. Türkçe yama, bu dosyalardaki İngilizce metinlerin Türkçe karşılıklarıyla değiştirilmiş hâlini içerir. Yani yama çoğu zaman bir program değil, <strong>değiştirilmiş bir veri dosyasıdır</strong>. Yamalık&#39;taki paketlerin tamamı bu mantıkla hazırlanır: çalıştırılabilir dosya yok, kurulum sihirbazı yok, arka planda çalışan bir servis yok.</p>
+<h2>Antivirüs neden uyarı veriyor?</h2>
+<p>Antivirüsler iki şekilde karar verir: imza eşleştirme ve davranış analizi. İmza eşleştirme, daha önce görülmüş zararlı dosyaların parmak izini arar. Davranış analizi ise dosyanın ne yapmaya çalıştığına bakar. Yama dosyaları bu iki testte de yanlış pozitif üretebilir:</p>
+<ul>
+<li>Oyunun orijinal veri dosyası değiştirildiği için dosya imzası artık oyunun yayıncısına ait değildir.</li>
+<li>Sıkıştırılmış arşivler (zip, 7z) antivirüslerin sezgisel taramasında şüpheli görünebilir.</li>
+<li>Toplu çeviri dosyalarında çok sayıda kısa metin ve özel karakter bulunur; bu da bazı motorları yanıltır.</li>
+<li>Paket, oyunun kendi motorunu kullanan bir <code>.dll</code> içeriyorsa &quot;bilinmeyen yayıncı&quot; uyarısı çıkabilir.</li>
+</ul>
+<p class="not-kutusu">Önemli ayrım: <strong>Uyarı vermek virüslü olmak demek değildir.</strong> Ama uyarıyı görmezden gelmek de doğru değildir. Doğru yol, dosyayı kaynağından ve içeriğinden doğrulamaktır.</p>
+<h2>Gerçek riski nasıl ayırt edersin?</h2>
+<p>Bir yama paketini değerlendirirken şu üç soruyu sor:</p>
+<ul>
+<li><strong>Kaynak şeffaf mı?</strong> Dosyanın nereden geldiği, hangi sürüm için hazırlandığı ve neyi değiştirdiği yazıyor mu?</li>
+<li><strong>İçinde çalıştırılabilir dosya var mı?</strong> Sadece veri dosyası içeren bir paket, sadece oyun klasörüne dosya kopyalar; sistemde başka bir şey yapamaz.</li>
+<li><strong>Hash paylaşılıyor mu?</strong> SHA-256 değeri, indirdiğin dosyanın yayınlanan dosyayla birebir aynı olduğunu gösterir.</li>
+</ul>
+<p>Yamalık&#39;ta her indirme sayfasında dosya boyutu, sürüm ve <strong>SHA-256</strong> bilgisi bulunur. Hash&#39;i kopyalayıp kendi bilgisayarında hesaplayabilir, sonucu karşılaştırabilirsin. Bu, &quot;güven bana&quot; demenin değil, kanıt göstermenin yoludur.</p>
+<h2>SHA-256 doğrulaması nasıl yapılır?</h2>
+<p>Windows&#39;ta dosyanın hash&#39;ini hesaplamanın en kolay yolu PowerShell&#39;dir:</p>
+<ul>
+<li>İndirdiğin zip dosyasına sağ tıkla, &quot;Yol olarak kopyala&quot; seçeneğini kullan.</li>
+<li>PowerShell&#39;i aç ve şu komutu çalıştır: <code>Get-FileHash -Algorithm SHA256 &quot;dosya-yolu&quot;</code></li>
+<li>Çıkan değeri indirme sayfasındaki SHA-256 ile karşılaştır. Tek bir karakter farklıysa dosya ya bozulmuştur ya da değiştirilmiştir.</li>
+</ul>
+<p>Ayrıntılı anlatım için <a href="../../blog/sha256-ile-turkce-yama-dogrulama/">SHA-256 ile yama doğrulama rehberine</a> göz atabilirsin. İndirme sayfalarındaki hash paneli, dosyayı tarayıcıda seçip aynı karşılaştırmayı tek tıkla yapmanı da sağlıyor.</p>
+<h2>Yamalık&#39;ta hangi dosyalar var?</h2>
+<p>Yamalık yalnızca oyunun kendi veri dosyalarını ve görsellerini dağıtır. Örneğin <a href="../../oyun/mind-scanners/">Mind Scanners Türkçe yaması</a> <code>resources.assets</code> ve <code>level1</code> dosyalarını, <a href="../../oyun/scp-containment-breach/">SCP: Containment Breach yaması</a> ise metin ve belge görsellerini içerir. Hiçbir pakette oyunun kendisi, korsan yürütülebilir dosya veya sistemde kalıcı değişiklik yapan bir kurulum aracı yoktur.</p>
+<h2>Yine de şüphe ediyorsan ne yapmalısın?</h2>
+<ul>
+<li>Paketi <strong>VirusTotal</strong> gibi çok motorlu bir tarama sitesine yükle ve sonuçları dosya adıyla birlikte değerlendir.</li>
+<li>Şüpheli bulduğun yamayı ana sistemine değil, ayrı bir kullanıcı hesabında veya sanal makinede dene.</li>
+<li>Kurulumdan önce oyun klasörünün yedeğini al. Bu hem güvenlik hem de geri dönüş kolaylığı sağlar.</li>
+<li>Steam üzerinden &quot;Dosya bütünlüğünü doğrula&quot; yaparsan orijinal dosyalar geri gelir; yama temiz şekilde kaldırılmış olur.</li>
+</ul>
+<h2>Kısa özet</h2>
+<p>Türkçe yama, oyunun metin dosyalarını değiştiren bir veri paketidir. Antivirüs uyarıları çoğunlukla imza farkından kaynaklanan yanlış pozitiftir. Gerçek güvenlik, kaynağın şeffaflığı, paket içeriğinin bilinmesi ve SHA-256 doğrulamasıyla sağlanır. Bu üç adımı uyguladığında &quot;virüs mü?&quot; sorusu tahmine değil, doğrulanabilir bir sonuca dönüşür.</p>
+<p>Daha fazla soru için <a href="../../hakkinda.html#sss">Hakkında ve SSS</a> bölümüne, adım adım kurulum için <a href="../../kurulum.html">kurulum rehberine</a> bakabilirsin.</p>
+    </div>
+    <nav class="blog-ilgili" aria-label="İlgili yazılar">
+      <h2>İlgili yazılar</h2>
+      <ul>
+        <li><a href="../../blog/sha256-ile-turkce-yama-dogrulama/">İndirdiğin Türkçe yamanın bozulmadığını SHA-256 ile doğrula</a></li>
+        <li><a href="../../blog/windows-defender-turkce-yama-engeli/">Windows Defender Türkçe yamayı engelliyor: nedenleri ve çözümü</a></li>
+        <li><a href="../../blog/turkce-yama-neden-calismiyor/">Türkçe yama neden çalışmıyor? 9 yaygın sebep ve çözümü</a></li>
+      </ul>
+    </nav>
+    <p class="blog-back"><a href="../../blog/">← Tüm yazılar</a></p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>YAMALIK • Türkçe yama merkezi</span>
+    <span><a href="../../kurulum.html">Kurulum</a> • <a href="../../hakkinda.html">Bilgi</a> • Gayriresmî hayran çalışması</span>
+  </div>
+</footer>
+</body>
+</html>

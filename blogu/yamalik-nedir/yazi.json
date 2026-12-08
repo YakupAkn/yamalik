@@ -1,0 +1,33 @@
+{
+  "baslik": "Yamalık nedir? Türkçe yamalar nasıl hazırlanıyor?",
+  "tarih": "2026-12-08",
+  "ozet": "Yamalık'ın nasıl çalıştığını, yamaların hangi dosyaları değiştirdiğini, sürüm uyumluluğunu ve güvenlik yaklaşımını tek yazıda anlatıyoruz.",
+  "etiketler": ["Yamalık", "hakkında", "şeffaflık"],
+  "icerik": [
+    "Yamalık, oyunlar için elle hazırlanmış Türkçe yamaları tek yerde toplayan bağımsız bir arşivdir. Bu yazı, sitenin nasıl çalıştığını ve bir yamanın yayına nasıl hazırlandığını merak edenler için yazıldı.",
+    "## Yamalık ne yapar?",
+    "Yamalık yama üretmez; oyunların metin dosyalarını Türkçeye çevirir, çeviriyi oyunun beklediği formata yerleştirir ve paket olarak yayınlar. Yani ortaya çıkan şey bir program değil, **değiştirilmiş oyun verisidir**. Bu yüzden paketlerde kurulum sihirbazı, arka plan servisi veya sistemde kalıcı değişiklik yapan bir araç bulunmaz.",
+    "## Bir yama nasıl hazırlanır?",
+    "- Oyunun metin dosyaları çıkarılır ve okunabilir bir tabloya dönüştürülür.",
+    "- Metinler bağlamıyla birlikte Türkçeye çevrilir; arayüz, altyazı ve belgeler ayrı ayrı ele alınır.",
+    "- Çeviri, oyunun beklediği kodlama ve uzunluk sınırlarına göre yeniden paketlenir.",
+    "- Oyun içinde test edilir; kesik metin, bozuk karakter ve taşma kontrol edilir.",
+    "- Paket, sürüm numarası ve SHA-256 ile yayınlanır.",
+    "Bu süreç oyunun motoruna göre değişir. Örneğin [Mind Scanners](@/oyun/mind-scanners/) Unity tabanlı olduğu için `resources.assets` dosyası düzenlenir; [SCP: Containment Breach](@/oyun/scp-containment-breach/) ise metin ve belge görselleri ayrı paketler hâlinde dağıtılır.",
+    "## Sürüm uyumluluğu neden önemli?",
+    "Bir oyun güncellendiğinde dosya yapısı değişebilir. Eski yama yeni sürümde çalışmayabilir ya da oyunu açmaz hâle getirebilir. Bu yüzden her indirme sayfasında yamanın hangi oyun sürümüyle uyumlu olduğu yazar. Uyumsuz sürümde yama kurmadan önce güncel paketi kontrol et.",
+    "## Güvenlik yaklaşımı",
+    "- Paketler yalnızca oyunun kendi veri ve görsel dosyalarını içerir.",
+    "- Her paket için SHA-256 yayınlanır; indirme sayfasındaki panel ile tarayıcıda doğrulama yapılabilir.",
+    "- Kurulum adımları ve hedef klasörler açıkça yazılır; gizli işlem yoktur.",
+    "- Antivirüs uyarılarının neden çıktığı [ayrı bir yazıda](@/blog/turkce-yama-virus-mu/) anlatılır.",
+    "## Site nasıl çalışıyor?",
+    "Yamalık statik bir sitedir: sunucuda veritabanı veya kullanıcı hesabı yoktur. Oyun bilgileri `oyun.json`, blog yazıları `yazi.json` dosyalarından üretilir. Bu yapı sayfaların hızlı açılmasını ve içeriğin kolayca güncellenmesini sağlar. İndirme sayaçları GitHub Releases istatistiklerinden okunur; kişisel veri toplanmaz.",
+    "## Neden bazı oyunlar arşivde?",
+    "Bazı oyunların dil dosyaları çeviriye uygun değildir veya oyun güncellemesi yamayı kullanılamaz hâle getirmiştir. Bu tür çalışmalar silinmek yerine arşivde tutulur; böylece emeği kaybetmeden durumu şeffafça belirtmiş oluruz.",
+    "## Katkı ve geri bildirim",
+    "Bir hata gördüğünde, bir metin eksik kaldığında veya yeni bir oyun için yama önermek istediğinde [Hakkında sayfasındaki](@/hakkinda.html) iletişim bilgilerini kullanabilirsin. Geri bildirimler yeni sürümlerin önceliğini belirler.",
+    "## Özet",
+    "Yamalık, oyun verisini değiştiren Türkçe yama paketleri yayınlar. Süreç; metin çıkarma, çeviri, yeniden paketleme, test ve hash ile yayınlama adımlarından oluşur. Amaç, oyunu bozmadan metinleri Türkçeye çevirmek ve bunu doğrulanabilir şekilde sunmaktır."
+  ]
+}

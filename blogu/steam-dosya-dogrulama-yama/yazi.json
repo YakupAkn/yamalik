@@ -1,0 +1,32 @@
+{
+  "baslik": "Steam dosya bütünlüğünü doğrula Türkçe yamayı siler mi?",
+  "tarih": "2026-12-08",
+  "ozet": "Steam'de \"Dosya bütünlüğünü doğrula\" yaptığında Türkçe yama neden kaybolur, oyunu nasıl eski hâline döndürürsün ve yama kaybını nasıl önlersin?",
+  "etiketler": ["Steam", "doğrulama", "sorun giderme"],
+  "icerik": [
+    "Steam'de oyun bozulduğunda veya güncelleme sonrası bir şeyler ters gittiğinde ilk önerilen şey \"Dosya bütünlüğünü doğrula\"dır. Peki bu işlem Türkçe yamanı siler mi? Kısa cevap: **evet, çoğu zaman siler.** Uzun cevap ve çözümü burada.",
+    "## Steam doğrulaması ne yapar?",
+    "Steam, oyun klasöründeki dosyaları kendi sunucusundaki orijinal dosyalarla karşılaştırır. Eksik, bozuk veya **değiştirilmiş** dosyaları tespit eder ve orijinalleriyle değiştirir. Türkçe yama da tam olarak bunu yapar: orijinal dosyaları Türkçe sürümleriyle değiştirir. Yani doğrulama, yamayı \"bozuk dosya\" olarak görür.",
+    "## Hangi durumlarda doğrulama gerekir?",
+    "- Oyun açılmıyor veya çöküyor.",
+    "- Güncelleme yarım kaldı.",
+    "- Grafik veya ses dosyaları bozuldu.",
+    "- Oyunu tamamen temiz kuruluma döndürmek istiyorsun.",
+    "Eğer oyun sorunsuz çalışıyorsa doğrulama yapmana gerek yok. Gereksiz doğrulama, yamanı silmekten başka bir işe yaramaz.",
+    "## Yama silindikten sonra ne yapmalısın?",
+    "Doğrulama bittikten sonra oyun orijinal hâline döner ve metinler İngilizce olur. Yapman gereken basit: yama paketini yeniden uygula.",
+    "- İndirdiğin zip dosyasını silmediysen tekrar çıkar ve dosyaları yerine kopyala.",
+    "- Zip'i sildiysen aynı sürümü yeniden indir.",
+    "- Doğrulama öncesi yedeğini almışsan, doğrulama sonrası yedeği geri yüklemek yerine yamayı yeniden kur. Yedek, doğrulamanın yaptığı düzeltmeleri geri alabilir.",
+    "## Yama kaybını nasıl önlersin?",
+    "- Yamayı uyguladıktan sonra oyunun orijinal dosyalarının bir kopyasını ayrı bir klasörde sakla. Doğrulama sonrası yeniden kurulum daha hızlı olur.",
+    "- Yama zip dosyasını silme; bir klasörde dursun.",
+    "- Steam'de otomatik güncellemeyi \"yalnızca oyunu başlatınca güncelle\" olarak ayarla. Böylece arka planda sürpriz güncelleme yamayı bozmaz.",
+    "- Oyunun sürümünü not et. Güncelleme geldiğinde uyumlu yama sürümünü takip et.",
+    "> İpucu: Steam Cloud bazı oyunlarda ayar dosyalarını da eşitler. Yama bir ayar dosyasına dokunduysa bulut senkronizasyonu eski hâli geri getirebilir. Böyle bir durumda oyunun bulut senkronizasyonunu geçici olarak kapatıp yamayı yeniden uygula.",
+    "## Doğrulama sonrası oyun hâlâ bozuksa",
+    "Doğrulama yalnızca oyunun orijinal dosyalarını geri yükler. Bu işlemden sonra oyun hâlâ açılmıyorsa sorun dosyalarda değil, sürücü veya sistem tarafında olabilir. Ekran kartı sürücüsünü güncellemek, oyunun ayar dosyalarını sıfırlamak veya oyunu farklı bir sürücüye kurmak denenebilir.",
+    "## Özet",
+    "Steam dosya doğrulaması, değiştirilmiş tüm dosyaları orijinaliyle değiştirdiği için Türkçe yamayı siler. Bu bir hata değil, beklenen davranıştır. Çözüm, yama paketini yeniden uygulamaktır. Zip dosyasını ve orijinal dosya yedeğini saklarsan bu işlem birkaç dakika sürer."
+  ]
+}

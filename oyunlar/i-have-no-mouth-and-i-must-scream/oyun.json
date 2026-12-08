@@ -1,0 +1,58 @@
+{
+  "ad": "I Have No Mouth, and I Must Scream",
+  "etiket": "Steam • PC",
+  "kisa": "Harlan Ellison'ın kâbusundan uyarlanan klasik macera oyunu; metinler ve arayüz Türkçe.",
+  "gelistirici": "The Dreamers Guild",
+  "cikis": "1995",
+  "turler": ["Macera", "Psikolojik Korku", "Puanla ve Tıkla"],
+  "aciklama": [
+    "I Have No Mouth, and I Must Scream, Harlan Ellison'ın aynı adlı öyküsünden uyarlanan bir puanla ve tıkla macera oyunu. Süper bilgisayar AM, insanlığı yok ettikten sonra hayatta kalan beş kişiyi yüzyıllar boyunca kendi işkence bahçesinde tutsak eder. Gorrister, Benny, Ellen, Nimdok ve Ted; her biri kendi kişisel cehenneminde, AM'in kurguladığı bulmacalarla yüzleşir.",
+    "Oyun 1995'te The Dreamers Guild tarafından geliştirildi; Steam sürümü Nightdive Studios tarafından yenilenerek 2013'te yayımlandı. Öykünün yazarı Harlan Ellison senaryoya bizzat katkı verdi ve AM'i seslendirdi. Anlatısı, ahlaki seçimleri ve rahatsız edici atmosferiyle türün en önemli yapıtlarından biri kabul edilir.",
+    "Türkçe yama çalışması oyunun script dosyaları üzerinden yürütülüyor. Orijinal `SCRIPTS.RES` dosyasındaki string tablosu çıkarıldı ve çeviri tablosu hazırlandı; build aracı, uzunluk değişen çevirilerde tüm ofsetleri yeniden hesaplayarak dosyayı bozmadan üretiyor. Çeviri tamamlandığında kurulum paketi bu sayfadan indirilebilir olacak."
+  ],
+  "ozellikler": [
+    "String tablosu çevirisi",
+    "Diyaloglar",
+    "Arayüz ve eylem menüsü",
+    "Envanter açıklamaları",
+    "Beş ayrı senaryo hattı"
+  ],
+  "kurulum": [
+    "Oyunu tamamen kapat ve yama uygulanacak klasörün bir yedeğini al.",
+    "Türkçe yama paketini indir.",
+    "Zip içindeki dosyaları oyunun kurulu olduğu klasöre çıkar; var olan dosyaların üzerine yaz.",
+    "Oyunu aç ve metinlerin Türkçe göründüğünü kontrol et.",
+    "Steam üzerinden dosya doğrulaması yaparsan yama dosyaları geri alınır; paketi yeniden uygula."
+  ],
+  "notlar": [
+    "Çeviri çalışması sürüyor; bu sayfada henüz indirilebilir bir paket yok.",
+    "Orijinal `SCRIPTS.RES` içindeki 143 kayıtlık string tablosu çıkarıldı; üretilen dosya, tablo değiştirilmediğinde orijinalle bayt bayt aynı.",
+    "Diyalog metinleri string bölgesinden sonraki sıkıştırılmış veride duruyor; bu bölüm için ayrı bir çözümleme gerekiyor.",
+    "Arayüz yazılarının bir kısmı `SCREAM.RES` içinde görsel olarak gömülü; bunlar grafik düzenlemesi ister.",
+    "Oyunun DOS fontu tüm Türkçe karakterleri desteklemiyorsa çeviride ASCII karşılıklar kullanılabilir.",
+    "Yama gayriresmî bir hayran çalışmasıdır; oyunun hak sahipleriyle bağlantılı değildir."
+  ],
+  "istatistikler": [
+    { "deger": "143", "etiket": "string kaydı" },
+    { "deger": "5", "etiket": "oynanabilir karakter" },
+    { "deger": "1995", "etiket": "orijinal çıkış" }
+  ],
+  "surum": "0.1.0",
+  "uyumluluk": {
+    "surum": "SCREAM.RES tabanlı 1995 sürümü / 2013 Nightdive sürümü",
+    "platform": "PC (DOS kutusu / Steam)",
+    "uyari": "Çeviri henüz tamamlanmadı. Diyalog metinleri string tablosunun dışında, sıkıştırılmış veride durduğu için oyuna uygulanabilir bir paket yok."
+  },
+  "degisiklikler": [
+    {
+      "surum": "0.1.0",
+      "tarih": "2026-12-07",
+      "maddeler": [
+        "Oyun sayfası gerçek Steam görselleriyle eklendi.",
+        "`SCRIPTS.RES` string tablosu çıkarıldı; 143 kayıtlık çeviri tablosu oluşturuldu.",
+        "Build aracı ofsetleri otomatik hesaplayacak şekilde hazırlandı ve kimlik doğrulaması yapıldı."
+      ]
+    }
+  ],
+  "gizliYamalar": ["README.md"]
+}

@@ -1,0 +1,31 @@
+{
+  "baslik": "Türkçe yama neden çalışmıyor? 9 yaygın sebep ve çözümü",
+  "tarih": "2026-12-08",
+  "ozet": "Yamayı kurdun ama metinler hâlâ İngilizce, oyun açılmıyor veya karakterler bozuk mu? En sık görülen sorunları ve tek tek çözümlerini listeliyoruz.",
+  "etiketler": ["sorun giderme", "kurulum", "rehber"],
+  "icerik": [
+    "Türkçe yama kurdun, oyunu açtın ve hiçbir şey değişmemiş. Ya da oyun açılmıyor, harfler bozuk çıkıyor. Bu çok yaygın bir durum ve neredeyse her zaman basit bir sebebi var. Aşağıdaki listeyi sırayla kontrol et; büyük ihtimalle sorunu birkaç dakikada bulacaksın.",
+    "## 1. Oyun hâlâ açık",
+    "Yama dosyaları, oyun çalışırken kopyalandıysa Windows dosyayı kilitleyebilir veya oyun eski dosyayı bellekte tutmaya devam edebilir. Oyunu tamamen kapat, yamayı yeniden uygula ve sonra aç.",
+    "## 2. Yanlış klasöre kopyalandı",
+    "En sık yapılan hata budur. `Mind Scanners_Data` klasörüne kopyalanması gereken dosya, oyunun ana klasörüne atılır. İndirme sayfasındaki \"Kurulum Adımları\" bölümünde hedef klasör açıkça yazar. Dosya yapısını koru.",
+    "## 3. Dil ayarı değişmedi",
+    "Bazı oyunlarda yama dosyaları doğru kurulsa bile oyunun dil ayarı İngilizce kalır. **Ayarlar → Dil** menüsünden Türkçe seçmen gerekir. Bazı oyunlarda bu ayar başlatıcıda (launcher) bulunur.",
+    "## 4. Oyun sürümü uyumsuz",
+    "Yama belirli bir oyun sürümü için hazırlanır. Oyun güncellendiyse dosya yapısı değişmiş olabilir. İndirme sayfasındaki uyumluluk bilgisine bak; gerekirse yeni sürüme uygun paketi indir.",
+    "## 5. Steam doğrulaması yamayı sildi",
+    "Dosya bütünlüğünü doğruladıysan Steam, değiştirilmiş dosyaları orijinaliyle değiştirmiştir. Yama yeniden uygulanmalı. Ayrıntılar için [Steam doğrulama yazısına](@/blog/steam-dosya-dogrulama-yama/) bak.",
+    "## 6. Antivirüs dosyayı karantinaya aldı",
+    "Defender veya başka bir antivirüs, yama dosyasını sessizce karantinaya almış olabilir. Koruma geçmişini kontrol et. Ayrıntılı çözüm için [Defender rehberine](@/blog/windows-defender-turkce-yama-engeli/) göz at.",
+    "## 7. Zip eksik çıkarıldı",
+    "Bazı arşiv programları alt klasörleri atlar. Zip'i \"Tümünü ayıkla\" ile çıkar ve hedef klasördeki dosya sayısını kontrol et. Eksik dosya, yarım çalışan bir yama demektir.",
+    "## 8. Bozuk veya değiştirilmiş dosya",
+    "İndirme sırasında bozulan dosya, oyunu açmaz veya metinleri bozuk gösterir. SHA-256 değerini kontrol et: [doğrulama rehberi](@/blog/sha256-ile-turkce-yama-dogrulama/). Eşleşmiyorsa yeniden indir.",
+    "## 9. Yazı tipi (font) sorunu",
+    "Türkçe karakterler (ğ, ş, ı, İ) bazı eski oyunlarda desteklenmez. Bu durumda yama paketiyle gelen yazı tipi dosyasının da kurulması gerekir. Pakette font dosyası varsa onu da doğru klasöre kopyala.",
+    "## Hâlâ çalışmıyorsa",
+    "Şu bilgileri not al ve destek iste: oyunun sürümü, yama sürümü, oyunun kurulu olduğu klasör, hata mesajı veya ekran görüntüsü. Bu bilgilerle sorun genellikle tek seferde çözülür. [Hakkında sayfasındaki SSS](@/hakkinda.html#sss) de birçok soruya cevap veriyor.",
+    "## Özet",
+    "Yama çalışmıyorsa önce oyunun kapalı olduğundan, dosyaların doğru klasöre gittiğinden ve dil ayarının Türkçe olduğundan emin ol. Sonra sürüm uyumluluğunu, antivirüs karantinasını ve dosya bütünlüğünü kontrol et. Bu sıra, sorunların çoğunu ilk üç adımda çözer."
+  ]
+}

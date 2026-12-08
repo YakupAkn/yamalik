@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kurulum Rehberi — Türkçe Yama Nasıl Kurulur? | Yamalık</title>
+<meta name="description" content="Türkçe yama nasıl kurulur? Yedek alma, dosya kopyalama, Steam dosya doğrulaması ve yamayı geri alma adımları tek rehberde.">
+<link rel="canonical" href="https://yakupakn.github.io/yamalik/kurulum.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yamalık">
+<meta property="og:title" content="Kurulum Rehberi — Türkçe Yama Nasıl Kurulur? | Yamalık">
+<meta property="og:description" content="Türkçe yama nasıl kurulur? Yedek alma, dosya kopyalama, Steam dosya doğrulaması ve yamayı geri alma adımları tek rehberde.">
+<meta property="og:url" content="https://yakupakn.github.io/yamalik/kurulum.html">
+<meta property="og:image" content="https://yakupakn.github.io/yamalik/varliklar/og-gorsel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yakupakn.github.io/yamalik/varliklar/og-gorsel.png">
+<link rel="icon" href="varliklar/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="varliklar/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2838">
+<link rel="alternate" type="application/rss+xml" title="Yamalık Blog" href="feed.xml">
+<link rel="stylesheet" href="varliklar/stil.css">
+<script src="varliklar/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Türkçe yama nasıl kurulur?","description":"Yedek alma, yama dosyalarını kopyalama, doğrulama ve geri alma adımları.","inLanguage":"tr","step":[{"@type":"HowToStep","name":"Oyunu kapat","text":"Oyunu ve arka planda çalışan başlatıcısını tamamen kapat."},{"@type":"HowToStep","name":"Yedek al","text":"Yama uygulanacak klasörün bir kopyasını al."},{"@type":"HowToStep","name":"Yama paketini indir","text":"Oyunun sayfasından doğru sürüme ait paketi indir."},{"@type":"HowToStep","name":"Dosyaları çıkar","text":"Zip içindeki dosyaları oyunun kurulu olduğu klasöre kopyala ve üzerine yaz."},{"@type":"HowToStep","name":"Kontrol et","text":"Oyunu açıp metinlerin Türkçe göründüğünü doğrula."}]}</script>
+<meta name="google-site-verification" content="aUGy8xndsm2f-Alxin7zXQJHMY_0LHyKETZ3m4LlYTA" />
+</head>
+<body data-page="kurulum">
+<a class="skip-link" href="#main">İçeriğe atla</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">YAMA<span>LIK</span></a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="index.html">Mağaza</a>
+      <a href="yamalar.html">Yamalar</a>
+      <a href="blog/">Blog</a>
+      <a href="ara.html">Arama</a>
+      <a href="hakkinda.html">Hakkında</a>
+    </nav>
+    <form class="searchbox" action="ara.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Yama ara..." aria-label="Yama ara">
+      <button type="submit" aria-label="Ara">⌕</button>
+    </form>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="page-head">
+    <h1>Kurulum Rehberi</h1>
+    <p>Her oyunun kendi adımları vardır; ancak temel akış aynıdır. Aşağıdaki sıra, yamayı güvenle kurup gerekirse geri almanı sağlar.</p>
+  </div>
+
+  <section class="panel">
+    <h2>Kısa yol</h2>
+    <ol class="steps">
+      <li><strong>Oyunu kapat.</strong> Oyun ve Steam/launcher tamamen kapalı olsun; açık dosyaların üzerine yazılamaz.</li>
+      <li><strong>Yedek al.</strong> Yama uygulanacak klasörü (ör. <code>Data</code> veya <code>..._Data</code>) başka bir yere kopyala.</li>
+      <li><strong>Doğru paketi indir.</strong> Oyun sayfasındaki “Sürüm Uyumluluğu” bölümü hangi oyun sürümünün desteklendiğini gösterir.</li>
+      <li><strong>Dosyaları çıkar.</strong> Zip içeriğini oyun klasörüne kopyala; sorulduğunda “üzerine yaz” seç.</li>
+      <li><strong>Kontrol et.</strong> Oyunu aç, menü ve metinlerin Türkçe olduğunu doğrula. Gerekiyorsa ayarlardan dili seç.</li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>Yedek alma</h2>
+    <p>En önemli adım budur. Yama bir dosyanın üzerine yazar; yedek yoksa geri dönmek için oyunu yeniden indirmen gerekebilir. Klasörü sağ tık → <strong>Kopyala</strong>, sonra oyun klasörünün yanına <strong>Yapıştır</strong> ve adını <code>Data-yedek</code> gibi bir şey yap.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Windows’ta oyun klasörünü bulma</h2>
+    <p>Steam’de oyuna sağ tık → <strong>Özellikler</strong> → <strong>Yüklü Dosyalar</strong> → <strong>Gözat</strong>. Klasör açılır. Yama adımlarında geçen hedef klasör (ör. <code>Data</code>) bu klasörün içindedir.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Yamayı geri alma</h2>
+    <p>İki yol var:</p>
+    <ul>
+      <li><strong>Yedekten:</strong> Aldığın <code>Data-yedek</code> klasörünü tekrar oyun klasörüne kopyala ve üzerine yaz.</li>
+      <li><strong>Steam doğrulaması:</strong> Oyuna sağ tık → <strong>Özellikler</strong> → <strong>Yüklü Dosyalar</strong> → <strong>Dosya bütünlüğünü doğrula</strong>. Steam değiştirilen dosyaları orijinal hâline döndürür. Bu işlem yamayı da siler; yeniden kurmak istersen paketi tekrar uygula.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Türkçe karakterler bozuk</h2>
+    <p>Eski oyunların yazı tipi Türkçe harfleri (ş, ğ, ı, İ, ç, ö, ü) desteklemeyebilir. Böyle durumlarda yama paketindeki ASCII yedek sürümü kullan: harfler en yakın karşılıklarıyla yazılır. Hangi oyunda geçerli olduğu oyun sayfasındaki notlarda belirtilir.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Dosya doğrulama</h2>
+    <p>İndirme sayfasında paketin SHA-256 özeti yazar. İndirdiğin dosyayı seçerek tarayıcıda özeti hesaplatabilir, sunucudaki değerle karşılaştırabilirsin. Eşleşmiyorsa dosya eksik inmiştir; yeniden indir. Hesaplama senin bilgisayarında yapılır, dosya hiçbir yere yüklenmez.</p>
+    <p><a class="btn btn-ghost" href="yamalar.html">Yamalara göz at</a></p>
+  </section>
+
+  <section class="panel">
+    <h2>Hâlâ çalışmıyor mu?</h2>
+    <p>Şunları kontrol et: oyun sürümü yamanın desteklediği sürümle aynı mı, dosyalar doğru klasöre mi çıkarıldı, oyun kurulumdan sonra yeniden başlatıldı mı, antivirüs bir dosyayı sessizce engelledi mi. Sorun sürüyorsa oyun sayfasındaki notları oku; orada o oyuna özel ipuçları bulunur.</p>
+    <p><a class="btn btn-ghost" href="hakkinda.html#sss">Sık sorulan sorular</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>YAMALIK • Türkçe yama merkezi</span>
+    <span><a href="kurulum.html">Kurulum</a> • <a href="hakkinda.html">Bilgi</a> • Gayriresmî hayran çalışması</span>
+  </div>
+</footer>
+</body>
+</html>

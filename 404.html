@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sayfa bulunamadı — Yamalık</title>
+<meta name="description" content="Aradığın sayfa bulunamadı. Yamalık mağazasından oyun seçebilir veya yama arayabilirsin.">
+<meta name="robots" content="noindex, follow">
+<script>
+  // GitHub Pages serves this file for any missing path under /yamalik/,
+  // while local previews run from the site root. Detect the prefix once.
+  (function () {
+    var kok = location.pathname.indexOf('/yamalik/') === 0 ? '/yamalik/' : '/';
+    window.__YAMALIK_KOK = kok;
+    document.write(
+      '<link rel="stylesheet" href="' + kok + 'varliklar/stil.css">' +
+      '<script src="' + kok + 'varliklar/site.js" defer><\/script>'
+    );
+  })();
+</script>
+</head>
+<body data-page="404" data-kok="/yamalik/">
+<a class="skip-link" href="#main">İçeriğe atla</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/yamalik/index.html">YAMA<span>LIK</span></a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="/yamalik/index.html">Mağaza</a>
+      <a href="/yamalik/yamalar.html">Yamalar</a>
+      <a href="/yamalik/blog/">Blog</a>
+      <a href="/yamalik/ara.html">Arama</a>
+      <a href="/yamalik/hakkinda.html">Hakkında</a>
+    </nav>
+    <form class="searchbox" action="/yamalik/ara.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Yama ara..." aria-label="Yama ara">
+      <button type="submit" aria-label="Ara">⌕</button>
+    </form>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="notfound">
+    <p class="nf-code">404</p>
+    <h1>Bu sayfa bulunamadı</h1>
+    <p class="nf-desc">Adres değişmiş, silinmiş ya da hiç var olmamış olabilir. Aşağıdan arama yapabilir veya mağazaya dönebilirsin.</p>
+
+    <form class="search-input-row nf-search" action="/yamalik/ara.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Oyun, tür veya yama adı yaz..." aria-label="Yama ara" autocomplete="off">
+      <button class="btn btn-primary" type="submit">Ara</button>
+    </form>
+
+    <div class="nf-actions">
+      <a class="btn btn-primary" href="/yamalik/index.html">Mağazaya dön</a>
+      <a class="btn btn-ghost" href="/yamalik/yamalar.html">Tüm yamalar</a>
+      <a class="btn btn-ghost" href="/yamalik/kurulum.html">Kurulum rehberi</a>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>Popüler oyunlar</h2>
+    <div class="line"></div>
+  </div>
+  <div class="card-grid" id="nf-list">
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+  </div>
+</main>
+
+<script>
+  (function () {
+    var kok = window.__YAMALIK_KOK || '/';
+    document.body.dataset.kok = kok;
+    var prefix = '/yamalik/';
+    if (kok === prefix) return;
+    // Rewrite hard-coded production paths for local preview.
+    var nodes = document.querySelectorAll('[href^="/yamalik/"]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute('href', nodes[i].getAttribute('href').slice(prefix.length - 1));
+    }
+  })();
+</script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>YAMALIK • Türkçe yama merkezi</span>
+    <span>Gayriresmî hayran çalışması • <a href="/yamalik/hakkinda.html">Bilgi</a></span>
+  </div>
+</footer>
+</body>
+</html>

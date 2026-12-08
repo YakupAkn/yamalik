@@ -1,7 +1,14 @@
 {
     "surum":  1,
-    "guncelleme":  "2026-12-06 16:01",
+    "guncelleme":  "2026-12-08 13:02",
     "kayitlar":  [
+                     {
+                         "slug":  "i-have-no-mouth-and-i-must-scream",
+                         "ad":  "I Have No Mouth, and I Must Scream",
+                         "kisa":  "Harlan Ellison\u0027ın kâbusundan uyarlanan klasik macera oyunu; metinler ve arayüz Türkçe.",
+                         "kapak":  "oyunlar/i-have-no-mouth-and-i-must-scream/kapak.jpg",
+                         "metin":  "I Have No Mouth, and I Must Scream Harlan Ellison\u0027ın kâbusundan uyarlanan klasik macera oyunu; metinler ve arayüz Türkçe. The Dreamers Guild 0.1.0 Macera Psikolojik Korku Puanla ve Tıkla String tablosu çevirisi Diyaloglar Arayüz ve eylem menüsü Envanter açıklamaları Beş ayrı senaryo hattı "
+                     },
                      {
                          "slug":  "mind-scanners",
                          "ad":  "Mind Scanners",

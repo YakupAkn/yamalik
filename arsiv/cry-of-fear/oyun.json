@@ -1,0 +1,55 @@
+{
+  "ad": "Cry of Fear",
+  "etiket": "Steam • Ücretsiz",
+  "kisa": "Kâbus gibi bir şehirde hayatta kalmaya çalışırken menüler, diyaloglar ve notlar Türkçe.",
+  "gelistirici": "Team Psykskallar",
+  "cikis": "2012",
+  "turler": ["Korku", "Hayatta Kalma", "Birinci Şahıs"],
+  "aciklama": [
+    "Cry of Fear, terk edilmiş bir şehirde geçen psikolojik korku oyunu. Simon adında genç bir adamın kâbus gibi sokaklarda, karanlık binalarda ve yaratıklarla dolu koridorlarda hayatta kalma mücadelesini anlatıyor. Bulmacalar, notlar ve düşman tasarımıyla türün klasiklerinden biri sayılıyor.",
+    "Türkçe yama çalışması menü, arayüz, diyalog ve not metinlerini kapsayacak şekilde hazırlanıyor. Çeviri tamamlandığında kurulum paketi ve kaynak çeviri tablosu bu sayfadan indirilebilir olacak."
+  ],
+  "ozellikler": [
+    "Menü ve arayüz",
+    "Diyaloglar",
+    "Notlar ve belgeler",
+    "Kurulum paketi",
+    "Kaynak çeviri tablosu"
+  ],
+  "kurulum": [
+    "Oyunu tamamen kapat ve yama uygulanacak klasörün bir yedeğini al.",
+    "Cry-of-Fear-Turkce-Yama.zip paketini indir.",
+    "Zip içindeki dosyaları oyunun kurulu olduğu klasöre çıkar; var olan dosyaların üzerine yaz.",
+    "Oyunu aç ve metinlerin Türkçe göründüğünü kontrol et.",
+    "Steam üzerinden dosya doğrulaması yaparsan yama dosyaları geri alınır; zip'i yeniden uygula."
+  ],
+  "notlar": [
+    "Yama Cry of Fear 1.9 sürümü hedeflenerek hazırlanıyor.",
+    "Çeviri tamamlanana kadar bu sayfadaki indirme paketi taslaktır; oyuna kurulmaz.",
+    "Çeviri dosyaları hazır olduğunda paket aynı adla güncellenecek."
+  ],
+  "istatistikler": [
+    { "deger": "1.9", "etiket": "hedef sürüm" },
+    { "deger": "TR", "etiket": "menü ve diyalog" },
+    { "deger": "Ücretsiz", "etiket": "oyun" }
+  ],
+  "surum": "0.1.0",
+  "degisiklikler": [
+    {
+      "surum": "0.1.0",
+      "tarih": "2026-12-06",
+      "maddeler": [
+        "Cry of Fear oyun sayfası ve indirme sayfası iskeleti hazırlandı.",
+        "Kapak görseli ve indirme paketi yer tutucu olarak eklendi.",
+        "Çeviri çalışması sürüyor; metinler hazır olduğunda paket güncellenecek."
+      ]
+    }
+  ],
+  "oneCikanYama": "Cry-of-Fear-Turkce-Yama.zip",
+  "yamaAdlari": {
+    "Cry-of-Fear-Turkce-Yama.zip": "Türkçe Yama (taslak)"
+  },
+  "yamaAciklamalari": {
+    "Cry-of-Fear-Turkce-Yama.zip": "Çeviri hazırlanıyor; bu paket sayfa iskeleti içindir, oyuna kurulmaz."
+  }
+}
