@@ -35,6 +35,16 @@
     { "deger": "42 görsel", "etiket": "v2 • orijinal boyut" }
   ],
   "surum": "1.1.0",
+  "yamaKurulum": {
+    "SCP-CB-Turkce-Yama.zip": {
+      "hedef": "Data",
+      "kaynak": "Turkce/Data",
+      "haric": ["OKU-BENI.txt"]
+    },
+    "SCP_Turkce_Gorseller_v2.zip": {
+      "hedef": "GFX/items"
+    }
+  },
   "uyumluluk": {
     "platform": "Steam (PC, Windows)",
     "uyari": "Yama menü, altyazı ve belge dosyalarını değiştirir. Oyun güncellemesinden sonra dosyaların üzerine yazılması gerekebilir."

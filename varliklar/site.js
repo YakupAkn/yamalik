@@ -1090,34 +1090,38 @@
   }
 
   function resultCard(record) {
-    const card = el('article', 'game-card result-card');
-    const coverLink = el('a', 'card-cover');
-    coverLink.href = detailHref(record.slug);
+    const href = detailHref(record.slug);
+    const row = el('article', 'search-result');
+
+    const coverLink = el('a', 'search-result-cover');
+    coverLink.href = href;
+    coverLink.setAttribute('aria-hidden', 'true');
+    coverLink.tabIndex = -1;
     const cover = assetPath(record.kapak);
     if (cover) {
       const img = el('img');
       img.src = cover;
-      img.alt = record.ad + ' kapak görseli';
+      img.alt = '';
       img.loading = 'lazy';
       coverLink.appendChild(img);
     }
-    card.appendChild(coverLink);
+    row.appendChild(coverLink);
 
-    const body = el('div', 'card-body');
-    const title = el('h3', 'card-title');
+    const body = el('div', 'search-result-body');
+    const title = el('h3', 'search-result-title');
     const link = el('a', null, record.ad);
-    link.href = detailHref(record.slug);
+    link.href = href;
     title.appendChild(link);
     body.appendChild(title);
-    if (record.kisa) body.appendChild(el('p', 'card-desc', record.kisa));
 
-    const foot = el('div', 'card-foot');
-    const detail = el('a', 'btn btn-ghost btn-sm', 'Detay');
-    detail.href = detailHref(record.slug);
-    foot.appendChild(detail);
-    body.appendChild(foot);
-    card.appendChild(body);
-    return card;
+    const sub = el('p', 'search-result-sub', 'Türkçe yama');
+    if (record.kisa) {
+      sub.appendChild(el('span', 'search-result-desc', ' · ' + record.kisa));
+    }
+    body.appendChild(sub);
+
+    row.appendChild(body);
+    return row;
   }
 
   async function initSearch() {
@@ -1629,6 +1633,125 @@
     }
   }
 
+  function initHeaderSearch() {
+    const forms = document.querySelectorAll('.searchbox');
+    const mobile = window.matchMedia('(max-width: 460px)');
+    let records = null;
+    let loading = false;
+
+    async function loadRecords() {
+      if (records) return records;
+      if (!loading) {
+        loading = true;
+        try {
+          const data = await getJSON(INDEX_URL);
+          records = Array.isArray(data.kayitlar) ? data.kayitlar : [];
+        } catch (error) {
+          records = [];
+        }
+        loading = false;
+      }
+      return records;
+    }
+
+    forms.forEach(function (form) {
+      const input = form.querySelector('input[type="search"]');
+      const button = form.querySelector('button');
+      if (!input || !button) return;
+
+      const suggest = el('div', 'search-suggest');
+      suggest.setAttribute('role', 'listbox');
+      form.appendChild(suggest);
+      input.setAttribute('aria-autocomplete', 'list');
+      input.setAttribute('autocomplete', 'off');
+
+      function hideSuggest() {
+        clear(suggest);
+        suggest.classList.remove('visible');
+      }
+
+      function close() {
+        hideSuggest();
+        form.classList.remove('open');
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', 'Aramayı aç');
+      }
+
+      function open() {
+        form.classList.add('open');
+        button.setAttribute('aria-expanded', 'true');
+        button.setAttribute('aria-label', 'Ara');
+        input.focus();
+      }
+
+      function renderSuggest(term, matches) {
+        clear(suggest);
+        if (!matches.length) {
+          suggest.appendChild(el('p', 'search-suggest-empty', 'Sonuç bulunamadı.'));
+        } else {
+          matches.slice(0, 6).forEach(function (record) {
+            suggest.appendChild(resultCard(record));
+          });
+        }
+        const action = form.getAttribute('action') || 'ara.html';
+        const all = el('a', 'search-suggest-all', 'Tüm sonuçları gör');
+        all.href = action + (action.indexOf('?') === -1 ? '?' : '&') + 'q=' + encodeURIComponent(term);
+        suggest.appendChild(all);
+        suggest.classList.add('visible');
+      }
+
+      async function update() {
+        const term = input.value.trim();
+        if (!term) {
+          hideSuggest();
+          return;
+        }
+        const list = await loadRecords();
+        if (input.value.trim() !== term) return;
+        const needle = trLower(term);
+        const matches = list.filter(function (record) {
+          return trLower(record.metin).includes(needle) || trLower(record.ad).includes(needle);
+        });
+        renderSuggest(term, matches);
+      }
+
+      close();
+
+      button.addEventListener('click', function (event) {
+        if (!mobile.matches) return;
+        if (!form.classList.contains('open')) {
+          event.preventDefault();
+          open();
+          return;
+        }
+        if (!input.value.trim()) {
+          event.preventDefault();
+          close();
+        }
+      });
+
+      input.addEventListener('input', function () { update(); });
+      input.addEventListener('focus', function () {
+        if (input.value.trim()) update();
+      });
+      input.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') close();
+      });
+
+      document.addEventListener('click', function (event) {
+        if (!form.contains(event.target)) {
+          hideSuggest();
+          if (mobile.matches) close();
+        }
+      });
+
+      if (typeof mobile.addEventListener === 'function') {
+        mobile.addEventListener('change', close);
+      }
+    });
+  }
+
+  initHeaderSearch();
   const page = document.body.dataset.page;
   if (page === 'magaza') initStore();
   else if (page === 'yamalar') initPatches();

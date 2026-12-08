@@ -675,6 +675,153 @@ function Get-PostGraph($post, [string]$siteUrl) {
 }
 
 # ---------------------------------------------------------------------------
+# Yama paketi manifestleri (kurulum yardimcisi icin)
+# ---------------------------------------------------------------------------
+Add-Type -AssemblyName System.IO.Compression.FileSystem | Out-Null
+
+function Get-StreamSha256($akis) {
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $bayt = $sha.ComputeHash($akis)
+        $sb = New-Object System.Text.StringBuilder
+        foreach ($b in $bayt) { [void]$sb.Append($b.ToString('x2')) }
+        return $sb.ToString()
+    } finally {
+        $sha.Dispose()
+    }
+}
+
+function Get-ArsivManifestMetni([string]$zipYolu) {
+    $arsiv = [System.IO.Compression.ZipFile]::OpenRead($zipYolu)
+    try {
+        foreach ($girdi in $arsiv.Entries) {
+            if ($girdi.FullName -ieq 'manifest.json') {
+                $okuyucu = New-Object System.IO.StreamReader($girdi.Open(), [System.Text.Encoding]::UTF8)
+                try { return $okuyucu.ReadToEnd() } finally { $okuyucu.Dispose() }
+            }
+        }
+    } finally {
+        $arsiv.Dispose()
+    }
+    return $null
+}
+
+function Write-ArsivManifest([string]$zipYolu, [string]$json) {
+    $gecici = "$zipYolu.yeni"
+    if (Test-Path $gecici) { Remove-Item $gecici -Force }
+    $kaynak = [System.IO.Compression.ZipFile]::OpenRead($zipYolu)
+    try {
+        $hedef = [System.IO.Compression.ZipFile]::Open($gecici, [System.IO.Compression.ZipArchiveMode]::Create)
+        try {
+            foreach ($girdi in $kaynak.Entries) {
+                if ($girdi.FullName -ieq 'manifest.json') { continue }
+                $yeni = $hedef.CreateEntry($girdi.FullName, [System.IO.Compression.CompressionLevel]::Optimal)
+                $yeni.LastWriteTime = $girdi.LastWriteTime
+                $giris = $girdi.Open()
+                $cikis = $yeni.Open()
+                try { $giris.CopyTo($cikis) } finally { $cikis.Dispose(); $giris.Dispose() }
+            }
+            $m = $hedef.CreateEntry('manifest.json', [System.IO.Compression.CompressionLevel]::Optimal)
+            $yazici = New-Object System.IO.StreamWriter($m.Open(), (New-Object System.Text.UTF8Encoding($false)))
+            try { $yazici.Write($json) } finally { $yazici.Dispose() }
+        } finally {
+            $hedef.Dispose()
+        }
+    } finally {
+        $kaynak.Dispose()
+    }
+    Move-Item -LiteralPath $gecici -Destination $zipYolu -Force
+}
+
+function Sync-YamaManifestleri([string]$oyunlarDir, [string]$indirlerDir) {
+    if (-not (Test-Path $indirlerDir)) { return }
+    foreach ($dir in (Get-ChildItem $oyunlarDir -Directory | Sort-Object Name)) {
+        $metaPath = Join-Path $dir.FullName 'oyun.json'
+        if (-not (Test-Path $metaPath)) { continue }
+        try { $meta = Get-Content -Raw -Encoding UTF8 $metaPath | ConvertFrom-Json } catch { continue }
+        if (-not $meta.yamaKurulum) { continue }
+
+        foreach ($ozellik in $meta.yamaKurulum.PSObject.Properties) {
+            $dosyaAdi = $ozellik.Name
+            $ayar = $ozellik.Value
+            $zipYolu = Join-Path $indirlerDir $dosyaAdi
+            if (-not (Test-Path $zipYolu)) { continue }
+
+            $hedefKok = ([string]$ayar.hedef).Replace('\', '/').Trim('/')
+            $kaynakKok = ([string]$ayar.kaynak).Replace('\', '/').Trim('/')
+            $kaynakOn = if ($kaynakKok) { $kaynakKok + '/' } else { '' }
+            $haric = @()
+            if ($ayar.haric) { $haric = @($ayar.haric) }
+
+            $dosyalar = New-Object System.Collections.ArrayList
+            $arsiv = [System.IO.Compression.ZipFile]::OpenRead($zipYolu)
+            try {
+                foreach ($girdi in $arsiv.Entries) {
+                    if ($girdi.FullName.EndsWith('/')) { continue }
+                    $ad = $girdi.FullName.Replace('\', '/')
+                    if ($ad -ieq 'manifest.json') { continue }
+                    if ($haric -contains $ad) { continue }
+
+                    $ic = $ad
+                    if ($kaynakOn) {
+                        if (-not $ad.StartsWith($kaynakOn, [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+                        $ic = $ad.Substring($kaynakOn.Length)
+                    }
+                    $hedef = if ($hedefKok) { "$hedefKok/$ic" } else { $ic }
+
+                    $akis = $girdi.Open()
+                    try { $ozet = Get-StreamSha256 $akis } finally { $akis.Dispose() }
+
+                    [void]$dosyalar.Add([ordered]@{
+                        path   = $hedef
+                        inZip  = $ad
+                        sha256 = $ozet
+                        size   = [long]$girdi.Length
+                    })
+                }
+            } finally {
+                $arsiv.Dispose()
+            }
+
+            if ($dosyalar.Count -eq 0) {
+                Write-Host "MANIFEST SKIP $dosyaAdi : kurulacak dosya yok"
+                continue
+            }
+
+            $yamaAdi = $dosyaAdi
+            if ($meta.yamaAdlari -and $meta.yamaAdlari.PSObject.Properties[$dosyaAdi]) {
+                $yamaAdi = [string]$meta.yamaAdlari.($dosyaAdi)
+            }
+
+            $manifest = [ordered]@{
+                manifestVersion = 1
+                id              = "$($dir.Name)-$(Get-PatchSlug $dosyaAdi)"
+                gameId          = $dir.Name
+                game            = [string]$meta.ad
+                name            = $yamaAdi
+                version         = [string]$meta.surum
+                target          = $hedefKok
+                steamAppId      = $ayar.steamAppId
+                files           = @($dosyalar | Sort-Object { $_.path })
+            }
+            $json = $manifest | ConvertTo-Json -Depth 10
+
+            $mevcut = Get-ArsivManifestMetni $zipYolu
+            if ($mevcut -and $mevcut.Trim() -eq $json.Trim()) {
+                Write-Host "MANIFEST OK $dosyaAdi"
+                continue
+            }
+
+            Write-ArsivManifest $zipYolu $json
+            $yeniBoyut = (Get-Item -LiteralPath $zipYolu).Length
+            Write-Host "MANIFEST YAZILDI $dosyaAdi ($($dosyalar.Count) dosya, $yeniBoyut bayt)"
+        }
+    }
+}
+
+Sync-YamaManifestleri $gamesDir (Join-Path $root 'indirler')
+
+# ---------------------------------------------------------------------------
 # Pass 1: games
 # ---------------------------------------------------------------------------
 $games = New-Object System.Collections.ArrayList
@@ -761,7 +908,14 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
             # Aynı alan adından sunulan kopya varsa onu kullan: tarayıcı indirdiği
             # dosyayı okuyabildiği için "son indirileni doğrula" ek istek yapmadan çalışır.
             $yerelKopya = Join-Path $root "indirler/$($file.Name)"
-            $pathValue = if (Test-Path $yerelKopya) { "indirler/$($file.Name)" } elseif ($url) { $url } else { "oyunlar/$slug/yamalar/$($file.Name)" }
+            $yerelVar = Test-Path -LiteralPath $yerelKopya
+            # Yerel kopya varsa sayfa o kopyayi sunar; gosterilen hash ve boyut
+            # da sunulan dosyayla birebir ayni olmali.
+            if ($yerelVar) {
+                $sha = (Get-FileHash -LiteralPath $yerelKopya -Algorithm SHA256).Hash.ToLowerInvariant()
+            }
+            $bayt = if ($yerelVar) { [long](Get-Item -LiteralPath $yerelKopya).Length } else { [long]$file.Length }
+            $pathValue = if ($yerelVar) { "indirler/$($file.Name)" } elseif ($url) { $url } else { "oyunlar/$slug/yamalar/$($file.Name)" }
             $patchSlug = Get-PatchSlug $file.Name
 
             [void]$patches.Add([pscustomobject]@{
@@ -769,8 +923,8 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
                 slug        = $patchSlug
                 dosya       = $file.Name
                 yol         = $pathValue
-                boyut       = (Get-InvariantSize $file.Length)
-                bayt        = [long]$file.Length
+                boyut       = (Get-InvariantSize $bayt)
+                bayt        = $bayt
                 uzanti      = $file.Extension.TrimStart('.').ToLower()
                 aciklama    = $desc
                 harici      = [bool]$url

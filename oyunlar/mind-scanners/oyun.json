@@ -37,6 +37,12 @@
     { "deger": "4.252", "etiket": "Türkçe karakterli satır" }
   ],
   "surum": "1.0.0",
+  "yamaKurulum": {
+    "Mind-Scanners-Turkce-Yama.zip": {
+      "hedef": "Mind Scanners_Data",
+      "haric": ["OKU-BENI.txt"]
+    }
+  },
   "uyumluluk": {
     "surum": "Mind Scanners v1.0.4",
     "platform": "Steam (PC, Windows)",

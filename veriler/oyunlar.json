@@ -1,6 +1,6 @@
 {
     "surum":  2,
-    "guncelleme":  "2026-12-08 13:02",
+    "guncelleme":  "2026-12-08 19:59",
     "oyunlar":  [
                     {
                         "slug":  "i-have-no-mouth-and-i-must-scream",
@@ -167,12 +167,12 @@
                                             "slug":  "mind-scanners-turkce-yama",
                                             "dosya":  "Mind-Scanners-Turkce-Yama.zip",
                                             "yol":  "indirler/Mind-Scanners-Turkce-Yama.zip",
-                                            "boyut":  "1.9 MB",
-                                            "bayt":  2041446,
+                                            "boyut":  "2 MB",
+                                            "bayt":  2121448,
                                             "uzanti":  "zip",
                                             "aciklama":  "v1.0.4 uyumlu resources.assets + level1 kurulum paketi.",
                                             "harici":  true,
-                                            "sha256":  "db7218608abae8ca2163cf1cc54443079be0286ea062c049a80384bdd7302646",
+                                            "sha256":  "e8ad2b8e3bdc3fd4365e11daf8636871bf606417ebdf24234b6f5fd9a6a01335",
                                             "dogrulama":  "",
                                             "dogrulamaT":  "",
                                             "sayfa":  "indir/mind-scanners/mind-scanners-turkce-yama/"
@@ -279,11 +279,11 @@
                                             "dosya":  "SCP-CB-Turkce-Yama.zip",
                                             "yol":  "indirler/SCP-CB-Turkce-Yama.zip",
                                             "boyut":  "97 KB",
-                                            "bayt":  99132,
+                                            "bayt":  99757,
                                             "uzanti":  "zip",
                                             "aciklama":  "Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri; Türkçe + ASCII sürüm.",
                                             "harici":  true,
-                                            "sha256":  "a46c2937c8bed4551c409eb1cd4ee247257b72473b5da0e0f421a3f6b990c209",
+                                            "sha256":  "1c0cf53357287381b129c54cdb5e893147e72bdad591ac0bb98514399925d45a",
                                             "dogrulama":  "",
                                             "dogrulamaT":  "",
                                             "sayfa":  "indir/scp-containment-breach/scp-cb-turkce-yama/"
@@ -294,11 +294,11 @@
                                             "dosya":  "SCP_Turkce_Gorseller_v2.zip",
                                             "yol":  "indirler/SCP_Turkce_Gorseller_v2.zip",
                                             "boyut":  "5.3 MB",
-                                            "bayt":  5587324,
+                                            "bayt":  5589984,
                                             "uzanti":  "zip",
                                             "aciklama":  "Orijinal çözünürlükte 42 belge görseli; dosya adları oyuna hazır.",
                                             "harici":  true,
-                                            "sha256":  "f5620acc59a9bea65d7bbfc2bf9c876e11312b716d7887c1fb8ae3b7a08ffd42",
+                                            "sha256":  "faf72674378e9d9e4a9b98432d8141f223c9850877b48aa8eb5234a011a01a6f",
                                             "dogrulama":  "",
                                             "dogrulamaT":  "",
                                             "sayfa":  "indir/scp-containment-breach/scp-turkce-gorseller-v2/"
