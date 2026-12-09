@@ -46,3 +46,17 @@ Yapılan iş: Proje yapısı, statik sayfalar, üretim betikleri ve JavaScript'i
 ### Test durumu
 
 Proje incelendi; henüz kontrol betiği yok (Adım 02'de eklenecek).
+
+## Adım 02 — Playwright kontrol betiği
+
+Yapılan iş: `tests/kontrol.py` eklendi. Ana sayfa, yama listesi, tüm oyun
+detayları, tüm indirme sayfaları ve blog sayfalarını açıyor; konsol/sayfa
+hatalarını, kırık iç bağlantıları ve görselleri, 360/768/1440 px yatay
+taşmayı kontrol ediyor. İndirme adresi ve SHA-256 değerleri
+`tests/baslangic-indirmeler.json` dosyasına kaydedilip her koşuda
+karşılaştırılıyor.
+
+Değişen dosyalar: `tests/kontrol.py`, `tests/baslangic-indirmeler.json`,
+`ILERLEME.md`.
+
+Test sonucu: 27 sayfa, 3 genişlikte geçti; sorun yok.

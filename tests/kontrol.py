@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Yamalık site kontrol betiği.
+
+Kullanım:
+    python tests/kontrol.py                 # tüm kontroller
+    python tests/kontrol.py --shots once    # ekran görüntülerini al
+    python tests/kontrol.py --update-baseline
+
+Kontroller:
+  * ana sayfa, yama listesi, tüm oyun detayları ve indirme sayfaları açılıyor
+  * konsol hatası / sayfa hatası yok
+  * kırık iç bağlantı ve görsel yok
+  * 360, 768, 1440 px genişlikte yatay taşma yok
+  * indirme adresleri ve SHA-256 değerleri başlangıç kaydıyla aynı
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "http://127.0.0.1:8765"
+BASELINE = Path(__file__).resolve().parent / "baslangic-indirmeler.json"
+VIEWPORTS = [360, 768, 1440]
+SKIP_LINK_PREFIXES = ("mailto:", "tel:", "javascript:", "data:")
+
+
+def start_server():
+    proc = subprocess.Popen(
+        [sys.executable, str(ROOT / "sunucu.py"), "8765"],
+        cwd=str(ROOT),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    for _ in range(60):
+        try:
+            urllib.request.urlopen(BASE + "/", timeout=1).read(1)
+            return proc
+        except Exception:
+            time.sleep(0.15)
+    proc.terminate()
+    raise RuntimeError("Yerel sunucu başlamadı")
+
+
+def pages():
+    result = ["/", "/yamalar.html"]
+    for base in ("oyun", "indir", "blog"):
+        for index in sorted((ROOT / base).rglob("index.html")):
+            rel = index.parent.relative_to(ROOT).as_posix()
+            result.append("/" + rel + "/")
+    for name in ("ara.html", "hakkinda.html", "kurulum.html", "destek.html"):
+        if (ROOT / name).is_file():
+            result.append("/" + name)
+    return result
+
+
+def load_patch_index():
+    data = json.loads((ROOT / "veriler" / "oyunlar.json").read_text(encoding="utf-8"))
+    rows = []
+    for game in data.get("oyunlar", []):
+        for patch in game.get("yamalar", []):
+            rows.append(
+                {
+                    "oyun": game["slug"],
+                    "paket": patch.get("slug", ""),
+                    "dosya": patch.get("dosya", ""),
+                    "yol": patch.get("yol", ""),
+                    "sha256": patch.get("sha256", ""),
+                    "sayfa": patch.get("sayfa", ""),
+                }
+            )
+    return sorted(rows, key=lambda item: (item["oyun"], item["paket"]))
+
+
+def check_baseline(update=False):
+    current = load_patch_index()
+    if update or not BASELINE.exists():
+        BASELINE.write_text(json.dumps(current, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("İndirme başlangıç kaydı yazıldı:", BASELINE)
+        return []
+    expected = json.loads(BASELINE.read_text(encoding="utf-8"))
+    problems = []
+    exp = {(row["oyun"], row["paket"]): row for row in expected}
+    cur = {(row["oyun"], row["paket"]): row for row in current}
+    for key in sorted(set(exp) | set(cur)):
+        if key not in exp:
+            problems.append("Yeni indirme kaydı: %s / %s" % key)
+        elif key not in cur:
+            problems.append("Kaybolan indirme kaydı: %s / %s" % key)
+        else:
+            for field in ("dosya", "yol", "sha256", "sayfa"):
+                if exp[key][field] != cur[key][field]:
+                    problems.append(
+                        "Değişen indirme %s/%s %s: %r -> %r"
+                        % (key[0], key[1], field, exp[key][field], cur[key][field])
+                    )
+    return problems
+
+
+def resolve_links(base_url, html):
+    hrefs = re.findall(r'(?:href|src)="([^"]+)"', html)
+    uniq = []
+    for value in hrefs:
+        value = value.strip()
+        if not value or value.startswith("#") or value.startswith(SKIP_LINK_PREFIXES):
+            continue
+        if re.match(r"^[a-z][a-z0-9+.-]*:", value, re.I):
+            continue
+        full = urllib.parse.urljoin(base_url, value)
+        if full.startswith(BASE) and full not in uniq:
+            uniq.append(full)
+    return uniq
+
+
+def url_ok(url):
+    req = urllib.request.Request(url, method="HEAD")
+    try:
+        with urllib.request.urlopen(req, timeout=5) as response:
+            return response.status < 400
+    except urllib.error.HTTPError as error:
+        return error.code < 400
+    except Exception:
+        return False
+
+
+def run(shots=None, update_baseline=False):
+    problems = []
+    base_problems = check_baseline(update=update_baseline)
+    problems.extend(base_problems)
+    if shots:
+        (ROOT / shots).mkdir(parents=True, exist_ok=True)
+
+    server = start_server()
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page()
+            for path in pages():
+                url = BASE + path
+                console_errors = []
+                page.close()
+                page = browser.new_page()
+                page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+                page.on("pageerror", lambda exc: console_errors.append(str(exc)))
+                response = page.goto(url, wait_until="networkidle")
+                if response is None or response.status >= 400:
+                    problems.append("%s açılmadı (HTTP %s)" % (path, response.status if response else "-"))
+                page.wait_for_timeout(250)
+                html = page.content()
+                for link in resolve_links(url, html):
+                    if not url_ok(link):
+                        problems.append("%s kırık bağlantı: %s" % (path, link))
+                bad_images = page.evaluate(
+                    """() => Array.from(document.images)
+                        .filter(img => img.getAttribute('src') && img.complete && img.naturalWidth === 0)
+                        .map(img => img.currentSrc || img.src)"""
+                )
+                for image in bad_images:
+                    problems.append("%s kırık görsel: %s" % (path, image))
+                # Bekleme sonrası konsol hataları
+                for message in console_errors:
+                    problems.append("%s konsol hatası: %s" % (path, message))
+                if shots:
+                    name = "ana" if path == "/" else path.strip("/").replace("/", "-")
+                    page.screenshot(path=str(ROOT / shots / (name + ".png")), full_page=True)
+
+            # Yatay taşma kontrolü
+            for width in VIEWPORTS:
+                page.set_viewport_size({"width": width, "height": 900})
+                for path in pages():
+                    page.goto(BASE + path, wait_until="networkidle")
+                    page.wait_for_timeout(150)
+                    overflow = page.evaluate(
+                        "() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - document.documentElement.clientWidth"
+                    )
+                    if overflow > 1:
+                        problems.append("%s %spx yatay taşma: %spx" % (path, width, overflow))
+            browser.close()
+    finally:
+        server.terminate()
+        try:
+            server.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            server.kill()
+
+    if problems:
+        print("\nSORUNLAR (%d):" % len(problems))
+        for item in problems:
+            print(" -", item)
+        return 1
+    print("Tüm kontroller geçti (%d sayfa, %s px)." % (len(pages()), ", ".join(map(str, VIEWPORTS))))
+    return 0
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--shots", help="ekran görüntülerini bu klasöre yaz")
+    parser.add_argument("--update-baseline", action="store_true")
+    args = parser.parse_args()
+    raise SystemExit(run(args.shots, args.update_baseline))
