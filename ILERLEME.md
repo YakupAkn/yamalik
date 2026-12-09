@@ -82,3 +82,16 @@ Değişen dosyalar: `varliklar/stil.css`, `ILERLEME.md`.
 Test sonucu: Kontrol betiği geçti. 27 sayfanın tam sayfa ekran görüntüsü
 `tests/ekran/adim04/` altına alındı; `tests/ekran/once/` ile piksel
 karşılaştırmasında hiçbir fark yok (0 piksel).
+
+## Adım 05 — Media query ve buton kurallarını birleştir
+
+Yapılan iş: Üç ayrı yerde duran `@media (max-width: 960px / 760px / 460px)`
+blokları tek "Responsive" bölümünde birleştirildi; indirme sayfasına ait 960
+ve 460 px kuralları da aynı bloklara taşındı. `prefers-reduced-motion` bloğu
+responsive bölümün sonuna alındı. Dağınık duran `.btn-lg` kuralı `.btn-sm`
+yanına taşındı; böylece tüm buton boyutları tek yerde.
+
+Değişen dosyalar: `varliklar/stil.css`, `ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti. `tests/ekran/adim05/` görüntüleri
+`tests/ekran/adim04/` ile piksel karşılaştırmasında farksız (0 piksel).
