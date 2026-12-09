@@ -69,3 +69,16 @@ Yapılan iş: 27 sayfanın tam sayfa ekran görüntüsü
 Değişen dosyalar: `tests/ekran/once/*.png`, `ILERLEME.md`.
 
 Test sonucu: Kontrol betiği geçti; görüntüler alındı.
+
+## Adım 04 — Renkleri CSS değişkenlerine taşı
+
+Yapılan iş: `varliklar/stil.css` içindeki tüm ham renk değerleri (`:root`
+dışında) CSS değişkenlerine dönüştürüldü. Mevcut temel değişkenler korundu;
+yüzey, metin, kenarlık, saydamlık ve gölge için yeni belirteçler eklendi.
+Görünüm birebir aynı kaldı.
+
+Değişen dosyalar: `varliklar/stil.css`, `ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti. 27 sayfanın tam sayfa ekran görüntüsü
+`tests/ekran/adim04/` altına alındı; `tests/ekran/once/` ile piksel
+karşılaştırmasında hiçbir fark yok (0 piksel).
