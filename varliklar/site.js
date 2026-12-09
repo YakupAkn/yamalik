@@ -734,6 +734,7 @@
     const rows = [
       ['Desteklenen oyun sürümü', info.surum],
       ['Test edilen platform', info.platform],
+      ['Yama sürümü', game.surum ? 'v' + game.surum : ''],
       ['Son kontrol', info.kontrol]
     ];
     rows.forEach(function (row) {
@@ -987,6 +988,8 @@
     const compat = compatibilityPanel(game);
     if (compat) main.appendChild(compat);
 
+    main.appendChild(turkceDestekPanel(game));
+
     if (Array.isArray(games) && games.length > 1) {
       const related = relatedSection(games, game);
       if (related) main.appendChild(related);
@@ -1090,7 +1093,10 @@
   }
 
   function resultCard(record) {
-    const href = detailHref(record.slug);
+    const tip = record.tur || 'oyun';
+    const href = tip === 'oyun'
+      ? detailHref(record.slug)
+      : kok() + safeHref(record.href);
     const row = el('article', 'search-result');
 
     const coverLink = el('a', 'search-result-cover');
@@ -1105,7 +1111,7 @@
       img.loading = 'lazy';
       coverLink.appendChild(img);
     }
-    row.appendChild(coverLink);
+    if (cover) row.appendChild(coverLink);
 
     const body = el('div', 'search-result-body');
     const title = el('h3', 'search-result-title');
@@ -1114,7 +1120,8 @@
     title.appendChild(link);
     body.appendChild(title);
 
-    const sub = el('p', 'search-result-sub', 'Türkçe yama');
+    const label = tip === 'blog' ? 'Blog yazısı' : (tip === 'destek' ? 'Destek' : 'Türkçe yama');
+    const sub = el('p', 'search-result-sub', label);
     if (record.kisa) {
       sub.appendChild(el('span', 'search-result-desc', ' · ' + record.kisa));
     }
@@ -1122,6 +1129,154 @@
 
     row.appendChild(body);
     return row;
+  }
+
+  function destekOf(game) {
+    const d = game.destek || {};
+    const hasFan = d.fanYama !== undefined
+      ? !!d.fanYama
+      : (Array.isArray(game.yamalar) && game.yamalar.length > 0);
+    return {
+      arayuz: d.arayuz || 'İngilizce',
+      altyazi: d.altyazi || 'İngilizce',
+      dublaj: d.dublaj || 'İngilizce',
+      fanYama: hasFan,
+      fanArayuz: d.fanArayuz !== undefined ? !!d.fanArayuz : hasFan,
+      fanAltyazi: d.fanAltyazi !== undefined ? !!d.fanAltyazi : hasFan,
+      fanDublaj: d.fanDublaj !== undefined ? !!d.fanDublaj : false
+    };
+  }
+
+  function platformsOf(game) {
+    if (Array.isArray(game.platformlar) && game.platformlar.length) {
+      return game.platformlar.map(function (item) { return String(item); });
+    }
+    const label = trLower(game.etiket || '');
+    const list = [];
+    if (/pc|windows|steam/.test(label)) list.push('PC');
+    if (/playstation|ps[45]/.test(label)) list.push('PlayStation');
+    if (/xbox/.test(label)) list.push('Xbox');
+    if (/switch|nintendo/.test(label)) list.push('Switch');
+    return list;
+  }
+
+  function dilEtiket(value) {
+    const text = String(value || 'İngilizce');
+    const cls = trLower(text).indexOf('türk') !== -1 ? 'tr' : (text ? 'en' : 'yok');
+    return el('span', 'dil-etiket ' + cls, text);
+  }
+
+  function platformCell(game, platform) {
+    const has = platformsOf(game).indexOf(platform) !== -1;
+    return el('i', has ? 'destek-var' : 'destek-yok', has ? '✓' : '–');
+  }
+
+  function fanCell(game) {
+    const d = destekOf(game);
+    const wrap = el('div');
+    wrap.appendChild(el('span', 'fan-durum ' + (d.fanYama ? 'var' : 'yok'), d.fanYama ? 'Var' : 'Yok'));
+    if (d.fanYama) {
+      const list = el('div', 'fan-kapsam');
+      [['Arayüz', d.fanArayuz], ['Altyazı', d.fanAltyazi], ['Dublaj', d.fanDublaj]].forEach(function (row) {
+        list.appendChild(el('i', row[1] ? 'on' : '', row[0]));
+      });
+      wrap.appendChild(list);
+    }
+    return wrap;
+  }
+
+  async function initDestek() {
+    const list = document.getElementById('destek-liste');
+    if (!list) return;
+    const form = document.getElementById('destek-arama-form');
+    const input = document.getElementById('destek-arama');
+    const meta = document.getElementById('destek-meta');
+    const empty = document.getElementById('destek-bos');
+    const chips = Array.prototype.slice.call(document.querySelectorAll('.destek-filtre button'));
+    const items = Array.prototype.slice.call(list.querySelectorAll('details'));
+    const total = items.length;
+    let kategori = 'tum';
+
+    function apply() {
+      const term = trLower(input ? input.value.trim() : '');
+      let shown = 0;
+      items.forEach(function (item) {
+        const metin = trLower(item.getAttribute('data-arama') || item.textContent);
+        const kat = item.getAttribute('data-kategori') || '';
+        const okKategori = kategori === 'tum' || kat === kategori;
+        const okTerm = !term || metin.indexOf(term) !== -1;
+        const ok = okKategori && okTerm;
+        item.hidden = !ok;
+        if (!ok) item.open = false;
+        if (ok) shown++;
+      });
+
+      chips.forEach(function (chip) {
+        chip.classList.toggle('aktif', chip.getAttribute('data-filtre') === kategori);
+      });
+      if (meta) meta.textContent = shown + ' / ' + total + ' soru';
+      if (empty) empty.hidden = shown > 0;
+      list.hidden = shown === 0;
+
+      if (form) {
+        const url = new URL(window.location.href);
+        if (input && input.value.trim()) url.searchParams.set('q', input.value.trim());
+        else url.searchParams.delete('q');
+        window.history.replaceState(null, '', url);
+      }
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        kategori = chip.getAttribute('data-filtre') || 'tum';
+        apply();
+      });
+    });
+
+    if (input) {
+      const initial = new URLSearchParams(window.location.search).get('q') || '';
+      if (initial) input.value = initial;
+      input.addEventListener('input', apply);
+    }
+    if (form) {
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        apply();
+      });
+    }
+    apply();
+  }
+
+  function turkceDestekPanel(game) {
+    const d = destekOf(game);
+    const panel = el('section', 'panel');
+    panel.appendChild(el('h2', null, 'Türkçe Destek Durumu'));
+    const list = el('dl', 'info-list');
+    [['Arayüz', d.arayuz], ['Altyazı', d.altyazi], ['Dublaj', d.dublaj]].forEach(function (row) {
+      const line = el('div');
+      line.appendChild(el('dt', null, row[0]));
+      const dd = el('dd');
+      dd.appendChild(dilEtiket(row[1]));
+      line.appendChild(dd);
+      list.appendChild(line);
+    });
+    const fanLine = el('div');
+    fanLine.appendChild(el('dt', null, 'Fan yama'));
+    const fanDd = el('dd');
+    fanDd.appendChild(el('span', 'fan-durum ' + (d.fanYama ? 'var' : 'yok'), d.fanYama ? 'Var' : 'Yok'));
+    fanLine.appendChild(fanDd);
+    list.appendChild(fanLine);
+    panel.appendChild(list);
+    if (d.fanYama) {
+      const scope = el('p', 'compat-warn');
+      const items = [];
+      if (d.fanArayuz) items.push('arayüz');
+      if (d.fanAltyazi) items.push('altyazı');
+      if (d.fanDublaj) items.push('dublaj');
+      scope.textContent = 'Yama kapsamı: ' + (items.length ? items.join(', ') : 'belirtilmedi') + '.';
+      panel.appendChild(scope);
+    }
+    return panel;
   }
 
   async function initSearch() {
@@ -1143,25 +1298,32 @@
 
     const initial = new URLSearchParams(window.location.search).get('q') || '';
     input.value = initial;
+    const chips = Array.prototype.slice.call(document.querySelectorAll('#search-tipleri button'));
+    let tip = 'tum';
 
     function run(updateUrl) {
       const term = trLower(input.value.trim());
       const matches = records.filter(function (record) {
+        const tur = record.tur || 'oyun';
+        if (tip !== 'tum' && tur !== tip) return false;
         if (!term) return true;
         return trLower(record.metin).includes(term) || trLower(record.ad).includes(term);
       });
 
+      chips.forEach(function (chip) {
+        chip.classList.toggle('aktif', chip.getAttribute('data-tip') === tip);
+      });
       clear(list);
       matches.forEach(function (record) { list.appendChild(resultCard(record)); });
 
       if (meta) {
         if (!records.length) meta.textContent = 'Arama dizininde kayıt yok.';
-        else if (!term) meta.textContent = matches.length + ' oyun listeleniyor. Aramak için yazmaya başla.';
+        else if (!term) meta.textContent = matches.length + ' kayıt listeleniyor. Aramak için yazmaya başla.';
         else meta.textContent = matches.length + ' sonuç: “' + input.value.trim() + '”';
       }
 
       if (!matches.length) {
-        showState(list, 'Sonuç bulunamadı', 'Farklı bir oyun adı, tür veya yama adı dene.');
+        showState(list, 'Sonuç bulunamadı', 'Farklı bir oyun adı, tür, blog başlığı veya destek sorusu dene.');
       }
 
       if (updateUrl) {
@@ -1171,6 +1333,13 @@
         window.history.replaceState(null, '', url);
       }
     }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        tip = chip.getAttribute('data-tip') || 'tum';
+        run(true);
+      });
+    });
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
@@ -1751,6 +1920,22 @@
     });
   }
 
+  function injectDestekNav() {
+    document.querySelectorAll('.main-nav').forEach(function (nav) {
+      if (nav.querySelector('a[href*="destek.html"]')) return;
+      const link = el('a', null, 'Destek');
+      link.href = kok() + 'destek.html';
+      let before = null;
+      nav.querySelectorAll('a').forEach(function (item) {
+        if (before) return;
+        const href = item.getAttribute('href') || '';
+        if (/ara\.html|hakkinda\.html/.test(href)) before = item;
+      });
+      nav.insertBefore(link, before);
+    });
+  }
+
+  injectDestekNav();
   initHeaderSearch();
   const page = document.body.dataset.page;
   if (page === 'magaza') initStore();
@@ -1760,5 +1945,6 @@
   else if (page === 'blog') initBlogList();
   else if (page === 'blog-yazi') initBlogPost();
   else if (page === 'ara') initSearch();
+  else if (page === 'destek') initDestek();
   else if (page === '404') init404();
 })();

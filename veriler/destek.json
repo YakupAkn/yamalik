@@ -1,0 +1,114 @@
+{
+  "surum": 1,
+  "guncelleme": "2026-12-09",
+  "kategoriler": [
+    { "id": "kurulum", "ad": "Kurulum" },
+    { "id": "sorun", "ad": "Sorun Giderme" },
+    { "id": "guvenlik", "ad": "Güvenlik" },
+    { "id": "iletisim", "ad": "İletişim" }
+  ],
+  "sorular": [
+    {
+      "id": "yama-nasil-kurulur",
+      "kategori": "kurulum",
+      "soru": "Türkçe yama nasıl kurulur?",
+      "cevap": "Oyunu tamamen kapat, indirme sayfasından yama paketini indir ve Yamalık Kurulum Yardımcısı ile aç. Yardımcı oyun klasörünü bulur, değiştirilecek dosyaların yedeğini alır ve kurulumu tek tuşla tamamlar. Adım adım anlatım için [kurulum rehberine](@/kurulum.html) göz atabilirsin. Kurulum sırasında oyunun açık olmaması en önemli kuraldır."
+    },
+    {
+      "id": "oyun-klasoru-bulma",
+      "kategori": "kurulum",
+      "soru": "Oyun klasörünü nasıl bulurum?",
+      "cevap": "Steam'de oyuna sağ tıkla, Yönet → Yerel dosyalara göz at yolunu izle. Klasör genellikle `steamapps/common/<oyun adı>` altındadır. Epic Games ve GOG da benzer bir yapı kullanır. Kurulum Yardımcısı'ndaki \"Steam'de bul\" düğmesi, oyun adına göre `steamapps/common` klasörünü tarayıp doğru yolu önerir."
+    },
+    {
+      "id": "yama-kurulum-yardimcisi",
+      "kategori": "kurulum",
+      "soru": "Yamalık Kurulum Yardımcısı nedir, neden gerekli?",
+      "cevap": "Kurulum Yardımcısı, yama paketini doğru oyun klasörüne güvenli biçimde çıkaran tek dosyalık bir araçtır. Python, .NET ya da başka bir kurulum gerektirmez. Yama dosyalarını senin adına kopyalar, önce yedek alır ve bir sorun olursa değişiklikleri geri alır. İstersen paketi elle de çıkarabilirsin; fakat doğru hedef klasörü seçmek senin sorumluluğunda olur."
+    },
+    {
+      "id": "yama-kaldirma",
+      "kategori": "kurulum",
+      "soru": "Yamayı nasıl kaldırırım?",
+      "cevap": "Kurulum öncesi alınan yedeği geri yükleyebilir veya Steam'de oyuna sağ tıklayıp Özellikler → Yüklü Dosyalar → Dosya bütünlüğünü doğrula seçeneğini kullanabilirsin. Doğrulama, değiştirilen dosyaları orijinal hâline döndürür. Kurulum Yardımcısı ile kurduysan \"Geri al\" özelliği de yedeği otomatik olarak geri yükler."
+    },
+    {
+      "id": "harici-disk",
+      "kategori": "kurulum",
+      "soru": "Oyunum harici diskte kurulu, sorun olur mu?",
+      "cevap": "Diskin dosya sistemi NTFS olduğu sürece sorun yaşamazsın. ExFAT veya ReFS biçimli disklerde dosya izinleri ve büyük/küçük harf davranışı farklı olabileceği için yamayı kurmadan önce diski NTFS olarak biçimlendirmen önerilir. Biçimlendirme verileri sileceği için önce yedek almayı unutma."
+    },
+    {
+      "id": "yonetici-izni",
+      "kategori": "kurulum",
+      "soru": "Kurulum yönetici izni istiyor, güvenli mi?",
+      "cevap": "Yönetici izni yalnızca oyunun kurulu olduğu klasöre yazmak için istenir. Yardımcı sistem geneline servis kurmaz, kayıt defterini değiştirmez ve arka planda çalışmaya devam etmez. İzin penceresinde gösterilen hedef klasörün oyununun klasörü olduğunu kontrol edebilirsin."
+    },
+    {
+      "id": "metinler-ingilizce",
+      "kategori": "sorun",
+      "soru": "Yamayı kurdum ama metinler hâlâ İngilizce",
+      "cevap": "Önce oyunun tamamen kapalı olduğundan ve kurulumun doğru klasöre yapıldığından emin ol. Oyunu yama kurulmadan önce açtıysan dosyalar bellekte kalmış olabilir; oyunu kapatıp yeniden başlat. Ardından oyun sürümünün yamanın desteklediği sürümle aynı olup olmadığını kontrol et. Steam doğrulaması yaptıysan oyun orijinal dosyalara dönmüş olabilir; yamayı yeniden kur."
+    },
+    {
+      "id": "oyun-acilmiyor",
+      "kategori": "sorun",
+      "soru": "Oyun yamadan sonra açılmıyor",
+      "cevap": "En yaygın sebep sürüm uyumsuzluğudur. Oyun güncellendiyse eski yama dosya yapısıyla eşleşmeyebilir. Oyunu dosya bütünlüğü doğrulamasıyla eski hâline getir, ardından güncel yama sürümünü indir. Kurulum Yardımcısı ile kurulum yaptıysan \"Geri al\" seçeneğini kullanarak son değişiklikleri tek adımda geri alabilirsin."
+    },
+    {
+      "id": "bozuk-karakter",
+      "kategori": "sorun",
+      "soru": "Türkçe karakterler bozuk görünüyor",
+      "cevap": "Bazı eski oyunların yazı tipi Türkçe karakterleri (ş, ğ, ı, İ) desteklemez. Bu durumda paketteki ASCII yedek sürümü kullanılır; harfler en yakın karşılıklarıyla yazılır. Hangi oyunda hangi yöntemin geçerli olduğu oyun sayfasındaki notlarda belirtilir. Oyunun dil ayarının da Türkçe olduğundan emin ol."
+    },
+    {
+      "id": "guncelleme-sonrasi",
+      "kategori": "sorun",
+      "soru": "Oyun güncellendi, yama çalışmıyor",
+      "cevap": "Oyun güncellemeleri metin ve veri dosyalarını değiştirebilir; bu da yamanın uyumunu bozar. Oyunu güncelledikten sonra yama sayfasındaki sürüm notlarını kontrol et. Yeni sürüm henüz yayınlanmadıysa oyunu eski sürüme döndürmen veya güncellemeyi bekleyip yamayı yeniden kurman gerekir."
+    },
+    {
+      "id": "dogrulama-yama-siler",
+      "kategori": "sorun",
+      "soru": "Dosya doğrulaması yaptım, yama silindi",
+      "cevap": "Bu beklenen bir davranıştır. Steam, Epic ve GOG istemcileri doğrulama sırasında değiştirilmiş dosyaları orijinal sürümleriyle değiştirir. Yama dosyaları da bu yüzden kaldırılır. Doğrulama bittikten sonra yamayı yeniden kurman yeterlidir; kayıt dosyaların etkilenmez."
+    },
+    {
+      "id": "kayit-dosyasi",
+      "kategori": "sorun",
+      "soru": "Yama kayıt dosyalarımı bozar mı?",
+      "cevap": "Hayır. Yamalar yalnızca oyunun metin, arayüz ve görsel dosyalarını değiştirir; kayıt dosyalarına dokunmaz. Yine de büyük bir değişiklik öncesinde kayıt klasörünü yedeklemek iyi bir alışkanlıktır. Kayıt konumu oyuna göre değişir; genellikle Belgeler veya oyunun kendi klasörü altındadır."
+    },
+    {
+      "id": "virus-uyarisi",
+      "kategori": "guvenlik",
+      "soru": "Yamalar virüslü mü?",
+      "cevap": "Yama paketleri yalnızca metin, arayüz ve görsel dosyaları içerir; çalıştırılabilir program eklenmez. Yine de her indirmeyi kendi bilgisayarında taramanı öneririz. İndirme sayfasındaki SHA-256 özeti ve dosya doğrulama aracıyla indirdiğin dosyanın sunucudaki kayıtla birebir aynı olduğunu kontrol edebilirsin."
+    },
+    {
+      "id": "defender-engeli",
+      "kategori": "guvenlik",
+      "soru": "Windows Defender yamayı siliyor",
+      "cevap": "Oyun dosyalarını değiştiren araçlar bazen imza tabanlı antivirüs yazılımları tarafından yanlış pozitif olarak işaretlenebilir. Dosyayı indirme sayfasındaki SHA-256 ile doğruladıktan sonra Defender'da özel istisna ekleyebilirsin. Emin değilsen dosyayı çalıştırma ve [virüs ve güvenlik yazısını](@/blog/turkce-yama-virus-mu/) oku."
+    },
+    {
+      "id": "sha256-dogrulama",
+      "kategori": "guvenlik",
+      "soru": "SHA-256 doğrulaması nedir, nasıl yapılır?",
+      "cevap": "SHA-256, bir dosyanın içeriğinden üretilen benzersiz bir parmak izidir. İndirdiğin dosyanın özeti ile sitede yayınlanan özet aynıysa dosya değiştirilmemiş veya bozulmamıştır. İndirme sayfasındaki \"Dosya Doğrulama\" panelinde dosyayı seçebilir ya da son indirdiğin dosyayı tek tuşla doğrulayabilirsin. Hesaplama tarayıcında yapılır; dosya hiçbir yere yüklenmez."
+    },
+    {
+      "id": "hata-bildirimi",
+      "kategori": "iletisim",
+      "soru": "Hata bildirirken hangi bilgileri eklemeliyim?",
+      "cevap": "Oyun adı ve sürümü, yama sürümü, işletim sistemi, oyunun kurulu olduğu platform (Steam, Epic, GOG), sorunun ne zaman başladığı ve hata mesajının ekran görüntüsü en çok işe yarayan bilgilerdir. Mümkünse sorunu yeniden üretme adımlarını da yaz. Kişisel bilgilerini veya hesap parolanı paylaşma."
+    },
+    {
+      "id": "yama-onerisi",
+      "kategori": "iletisim",
+      "soru": "Yeni bir oyun için yama önerebilir miyim?",
+      "cevap": "Elbette. [Hakkında sayfasındaki](@/hakkinda.html) iletişim bilgilerini kullanarak oyun adını ve neden Türkçe yama istediğini yazabilirsin. Oyunun dosya yapısının çeviriye uygun olup olmadığını birlikte değerlendiririz. Her oyun için yama hazırlanamasa da öneriler öncelik listesini belirlememize yardımcı olur."
+    }
+  ]
+}

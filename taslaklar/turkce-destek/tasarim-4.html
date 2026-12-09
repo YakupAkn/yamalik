@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasarım 4 — Oyun Detayı | Türkçe Destek Veritabanı</title>
+<style>
+  :root {
+    --bg: #0c0f0c;
+    --panel: #131813;
+    --line: #273027;
+    --text: #e2e8df;
+    --muted: #96a394;
+    --lime: #b9e34a;
+    --lime-soft: #e6ffa6;
+    --lime-dark: #23300c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 14px/1.6 "Segoe UI", system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+  a { color: var(--lime); text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  .top { display: flex; align-items: center; gap: 14px; min-height: 58px; }
+  .mark { font-weight: 900; letter-spacing: .12em; font-size: 14px; }
+  .mark span { color: var(--lime); }
+  .top .label { font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; border-radius: 99px; }
+  .top .spacer { flex: 1; }
+  .top .back { color: var(--muted); font-size: 12px; }
+
+  .hero { position: relative; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px) saturate(.8) brightness(.35);
+    transform: scale(1.15);
+  }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,15,12,.5), var(--bg)); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 30px; align-items: end; padding-top: 48px; padding-bottom: 40px; }
+  .poster { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; border: 1px solid #3a473a; box-shadow: 0 24px 60px rgba(0, 0, 0, .55); background: #1b241b; }
+  .hero-info h1 { margin: 0 0 6px; font-size: clamp(30px, 4.5vw, 52px); line-height: 1.04; letter-spacing: -.04em; }
+  .hero-info .meta { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .hero-info .meta b { color: #cfd8cb; font-weight: 600; }
+  .quick { display: flex; flex-wrap: wrap; gap: 7px; }
+  .q { font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); background: rgba(19, 24, 19, .75); }
+  .q.on { color: var(--lime-soft); border-color: #536b1f; background: var(--lime-dark); }
+  .q.off { color: #b9a795; border-color: #4b3d2c; background: #221c13; }
+
+  .body { padding: 34px 0 44px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
+
+  .section-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .support-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 28px; }
+  .support {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 15px;
+  }
+  .support .icon { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; font-size: 15px; margin-bottom: 12px; background: #1d251d; color: var(--muted); }
+  .support.on .icon { background: var(--lime-dark); color: var(--lime); }
+  .support h3 { margin: 0 0 2px; font-size: 13.5px; color: #fff; }
+  .support p { margin: 0; font-size: 11px; color: var(--muted); }
+  .support.on p { color: var(--lime-soft); }
+
+  .patch-card { background: linear-gradient(135deg, #182212, #111711); border: 1px solid #35451f; border-radius: 10px; padding: 20px; margin-bottom: 22px; }
+  .patch-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .patch-top h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+  .patch-top .badge { font-size: 10.5px; font-weight: 800; background: var(--lime); color: #142000; padding: 3px 9px; border-radius: 99px; }
+  .patch-card > p { margin: 0 0 16px; color: #b9c7b6; }
+  .patch-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .fact { background: rgba(0, 0, 0, .22); border: 1px solid #2c3a20; border-radius: 6px; padding: 9px 11px; }
+  .fact span { display: block; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .fact b { font-size: 13px; color: #eaf3e4; }
+  .patch-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 18px; border-radius: 5px; font-size: 13px; font-weight: 800; border: 1px solid transparent; cursor: pointer; }
+  .btn.primary { background: var(--lime); color: #142000; }
+  .btn.primary:hover { filter: brightness(1.1); }
+  .btn.ghost { background: transparent; border-color: #3b4a3b; color: #cbd6c8; }
+  .btn.ghost:hover { border-color: var(--lime); color: #fff; }
+
+  .steps { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .steps h3 { margin: 0 0 12px; font-size: 15px; }
+  .step { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #1d241d; }
+  .step:first-of-type { border-top: 0; }
+  .step .no { flex: 0 0 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #202a20; border: 1px solid #334133; color: var(--lime-soft); font-size: 11px; font-weight: 800; }
+  .step p { margin: 0; color: #b9c7b6; font-size: 12.5px; }
+
+  aside .side-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  aside h3 { margin: 0 0 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 12.5px; }
+  .row span { color: var(--muted); }
+  .row b { color: #dce5d9; font-weight: 600; text-align: right; }
+  .platforms { display: flex; flex-wrap: wrap; gap: 5px; }
+  .platforms span { border: 1px solid var(--line); background: #1a211a; color: #b9c7b6; font-size: 11px; padding: 3px 8px; border-radius: 4px; }
+  .related { display: flex; flex-direction: column; gap: 8px; }
+  .related a { display: flex; align-items: center; gap: 9px; padding: 5px; border-radius: 5px; color: #dce5d9; font-size: 12px; }
+  .related a:hover { background: #1c231c; }
+  .related img { width: 52px; aspect-ratio: 16/10; object-fit: cover; border-radius: 3px; }
+
+  .design-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 16px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .design-nav a { padding: 4px 9px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+  .design-nav a.active { background: var(--lime); border-color: var(--lime); color: #142000; font-weight: 800; }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 190px minmax(0, 1fr); }
+    .body { grid-template-columns: 1fr; }
+    .support-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 18px; }
+    .poster { width: 170px; aspect-ratio: 16/10; }
+    .patch-facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="mark">TÜRKÇE<span>DESTEK</span></div>
+  <span class="label">Tasarım 4 · Oyun Detayı</span>
+  <div class="spacer"></div>
+  <a class="back" href="index.html">← Tüm tasarımlar</a>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="wrap">
+    <img class="poster" id="poster" src="" alt="">
+    <div class="hero-info">
+      <h1 id="ad"></h1>
+      <p class="meta" id="meta"></p>
+      <div class="quick" id="quick"></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap body">
+  <div>
+    <h2 class="section-title">Türkçe destek durumu</h2>
+    <div class="support-grid" id="destekler"></div>
+
+    <h2 class="section-title">Fan yama</h2>
+    <section class="patch-card" id="yama"></section>
+
+    <h2 class="section-title">Kurulum</h2>
+    <section class="steps">
+      <h3>Yama nasıl kurulur?</h3>
+      <div class="step"><span class="no">1</span><p>Oyunu bir kez açıp kapat; oyun klasörünün oluştuğundan emin ol.</p></div>
+      <div class="step"><span class="no">2</span><p>Yama arşivini oyun klasörüne çıkar. Mevcut dosyaların yedeğini almayı unutma.</p></div>
+      <div class="step"><span class="no">3</span><p>Kurulum betiğini yönetici olarak çalıştır ve yama sürümünün oyun sürümüyle uyumlu olduğunu kontrol et.</p></div>
+      <div class="step"><span class="no">4</span><p>Oyunu aç, dil ayarından Türkçe’yi seç. Türkçe karakterler bozuksa font dosyasını değiştir.</p></div>
+    </section>
+  </div>
+
+  <aside>
+    <div class="side-card">
+      <h3>Oyun bilgileri</h3>
+      <div class="row"><span>Geliştirici</span><b id="s-gelistirici"></b></div>
+      <div class="row"><span>Çıkış yılı</span><b id="s-yil"></b></div>
+      <div class="row"><span>Tür</span><b id="s-tur"></b></div>
+      <div class="row"><span>Platformlar</span><b id="s-platform"></b></div>
+    </div>
+    <div class="side-card">
+      <h3>Yama bilgisi</h3>
+      <div class="row"><span>Sürüm</span><b id="s-surum"></b></div>
+      <div class="row"><span>Kaynak</span><b id="s-kaynak"></b></div>
+      <div class="row"><span>Uyumluluk</span><b id="s-uyum"></b></div>
+    </div>
+    <div class="side-card">
+      <h3>Benzer oyunlar</h3>
+      <div class="related" id="benzer"></div>
+    </div>
+  </aside>
+
+  <nav class="design-nav" style="grid-column:1/-1">
+    <span>Tasarımlar:</span>
+    <a href="tasarim-1.html">1 · Koyu Katalog</a>
+    <a href="tasarim-2.html">2 · Kart Galerisi</a>
+    <a href="tasarim-3.html">3 · Karşılaştırma Tablosu</a>
+    <a href="tasarim-4.html" class="active">4 · Oyun Detayı</a>
+    <a href="tasarim-5.html">5 · Kompakt Keşif</a>
+    <a href="index.html">Tüm tasarımlar</a>
+  </nav>
+</main>
+
+<script src="ornek-veri.js"></script>
+<script>
+(function () {
+  const oyun = TD_VERI.oyunlar[0];
+  document.title = 'Tasarım 4 — ' + oyun.ad + ' | Türkçe Destek Veritabanı';
+  document.getElementById('hero-bg').style.backgroundImage = 'url("' + oyun.kapak + '")';
+  document.getElementById('poster').src = oyun.kapak;
+  document.getElementById('poster').alt = oyun.ad + ' kapak';
+  document.getElementById('ad').textContent = oyun.ad;
+  document.getElementById('meta').innerHTML = '<b>' + oyun.gelistirici + '</b> · ' + oyun.yil + ' · ' + oyun.tur;
+
+  const destekler = [
+    { ad: 'Arayüz', deger: oyun.resmi.arayuz, aciklama: oyun.resmi.arayuz ? 'Resmî Türkçe arayüz var' : 'Resmî Türkçe arayüz yok' },
+    { ad: 'Altyazı', deger: oyun.resmi.altyazi, aciklama: oyun.resmi.altyazi ? 'Resmî Türkçe altyazı var' : 'Resmî Türkçe altyazı yok' },
+    { ad: 'Dublaj', deger: oyun.resmi.dublaj, aciklama: oyun.resmi.dublaj ? 'Türkçe seslendirme var' : 'Türkçe seslendirme yok' },
+    { ad: 'Fan Yama', deger: oyun.fan.durum === 'tam', aciklama: oyun.fan.durum === 'tam' ? 'Türkçe fan yama mevcut' : 'Fan yama bulunmuyor' }
+  ];
+  document.getElementById('destekler').innerHTML = destekler.map(function (d) {
+    return '<div class="support ' + (d.deger ? 'on' : '') + '">' +
+      '<div class="icon">' + (d.deger ? '✓' : '✕') + '</div>' +
+      '<h3>' + d.ad + '</h3><p>' + d.aciklama + '</p></div>';
+  }).join('');
+
+  document.getElementById('quick').innerHTML =
+    '<span class="q ' + (oyun.resmi.arayuz || oyun.resmi.altyazi ? 'on' : 'off') + '">' + (oyun.resmi.arayuz || oyun.resmi.altyazi ? 'Resmî Türkçe' : 'Resmî Türkçe yok') + '</span>' +
+    '<span class="q on">Fan yama: v' + oyun.fan.surum + '</span>' +
+    '<span class="q">' + oyun.platformlar.join(' · ') + '</span>';
+
+  document.getElementById('yama').innerHTML =
+    '<div class="patch-top"><h2>Türkçe Yama</h2><span class="badge">TAM ÇEVİRİ</span></div>' +
+    '<p>Metinler, arayüz ve diyaloglar Türkçe. Kurulum öncesi oyun sürümünü kontrol et.</p>' +
+    '<div class="patch-facts">' +
+      '<div class="fact"><span>Sürüm</span><b>v' + oyun.fan.surum + '</b></div>' +
+      '<div class="fact"><span>Uyumluluk</span><b>' + oyun.fan.uyum + '</b></div>' +
+      '<div class="fact"><span>Kaynak</span><b>' + oyun.fan.kaynak + '</b></div>' +
+    '</div>' +
+    '<div class="patch-actions"><a class="btn primary" href="#">Yamayı indir</a><a class="btn ghost" href="#">Değişiklik günlüğü</a></div>';
+
+  document.getElementById('s-gelistirici').textContent = oyun.gelistirici;
+  document.getElementById('s-yil').textContent = oyun.yil;
+  document.getElementById('s-tur').textContent = oyun.tur;
+  document.getElementById('s-platform').textContent = oyun.platformlar.join(', ');
+  document.getElementById('s-surum').textContent = 'v' + oyun.fan.surum;
+  document.getElementById('s-kaynak').textContent = oyun.fan.kaynak;
+  document.getElementById('s-uyum').textContent = oyun.fan.uyum;
+
+  document.getElementById('benzer').innerHTML = TD_VERI.oyunlar.slice(1, 4).map(function (o) {
+    return '<a href="#"><img src="' + o.kapak + '" alt=""><span>' + o.ad + '</span></a>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

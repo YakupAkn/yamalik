@@ -1,58 +1,109 @@
 {
-  "ad": "I Have No Mouth, and I Must Scream",
-  "etiket": "Steam • PC",
-  "kisa": "Harlan Ellison'ın kâbusundan uyarlanan klasik macera oyunu; metinler ve arayüz Türkçe.",
-  "gelistirici": "The Dreamers Guild",
-  "cikis": "1995",
-  "turler": ["Macera", "Psikolojik Korku", "Puanla ve Tıkla"],
-  "aciklama": [
-    "I Have No Mouth, and I Must Scream, Harlan Ellison'ın aynı adlı öyküsünden uyarlanan bir puanla ve tıkla macera oyunu. Süper bilgisayar AM, insanlığı yok ettikten sonra hayatta kalan beş kişiyi yüzyıllar boyunca kendi işkence bahçesinde tutsak eder. Gorrister, Benny, Ellen, Nimdok ve Ted; her biri kendi kişisel cehenneminde, AM'in kurguladığı bulmacalarla yüzleşir.",
-    "Oyun 1995'te The Dreamers Guild tarafından geliştirildi; Steam sürümü Nightdive Studios tarafından yenilenerek 2013'te yayımlandı. Öykünün yazarı Harlan Ellison senaryoya bizzat katkı verdi ve AM'i seslendirdi. Anlatısı, ahlaki seçimleri ve rahatsız edici atmosferiyle türün en önemli yapıtlarından biri kabul edilir.",
-    "Türkçe yama çalışması oyunun script dosyaları üzerinden yürütülüyor. Orijinal `SCRIPTS.RES` dosyasındaki string tablosu çıkarıldı ve çeviri tablosu hazırlandı; build aracı, uzunluk değişen çevirilerde tüm ofsetleri yeniden hesaplayarak dosyayı bozmadan üretiyor. Çeviri tamamlandığında kurulum paketi bu sayfadan indirilebilir olacak."
-  ],
-  "ozellikler": [
-    "String tablosu çevirisi",
-    "Diyaloglar",
-    "Arayüz ve eylem menüsü",
-    "Envanter açıklamaları",
-    "Beş ayrı senaryo hattı"
-  ],
-  "kurulum": [
-    "Oyunu tamamen kapat ve yama uygulanacak klasörün bir yedeğini al.",
-    "Türkçe yama paketini indir.",
-    "Zip içindeki dosyaları oyunun kurulu olduğu klasöre çıkar; var olan dosyaların üzerine yaz.",
-    "Oyunu aç ve metinlerin Türkçe göründüğünü kontrol et.",
-    "Steam üzerinden dosya doğrulaması yaparsan yama dosyaları geri alınır; paketi yeniden uygula."
-  ],
-  "notlar": [
-    "Çeviri çalışması sürüyor; bu sayfada henüz indirilebilir bir paket yok.",
-    "Orijinal `SCRIPTS.RES` içindeki 143 kayıtlık string tablosu çıkarıldı; üretilen dosya, tablo değiştirilmediğinde orijinalle bayt bayt aynı.",
-    "Diyalog metinleri string bölgesinden sonraki sıkıştırılmış veride duruyor; bu bölüm için ayrı bir çözümleme gerekiyor.",
-    "Arayüz yazılarının bir kısmı `SCREAM.RES` içinde görsel olarak gömülü; bunlar grafik düzenlemesi ister.",
-    "Oyunun DOS fontu tüm Türkçe karakterleri desteklemiyorsa çeviride ASCII karşılıklar kullanılabilir.",
-    "Yama gayriresmî bir hayran çalışmasıdır; oyunun hak sahipleriyle bağlantılı değildir."
-  ],
-  "istatistikler": [
-    { "deger": "143", "etiket": "string kaydı" },
-    { "deger": "5", "etiket": "oynanabilir karakter" },
-    { "deger": "1995", "etiket": "orijinal çıkış" }
-  ],
-  "surum": "0.1.0",
-  "uyumluluk": {
-    "surum": "SCREAM.RES tabanlı 1995 sürümü / 2013 Nightdive sürümü",
-    "platform": "PC (DOS kutusu / Steam)",
-    "uyari": "Çeviri henüz tamamlanmadı. Diyalog metinleri string tablosunun dışında, sıkıştırılmış veride durduğu için oyuna uygulanabilir bir paket yok."
-  },
-  "degisiklikler": [
-    {
-      "surum": "0.1.0",
-      "tarih": "2026-12-07",
-      "maddeler": [
-        "Oyun sayfası gerçek Steam görselleriyle eklendi.",
-        "`SCRIPTS.RES` string tablosu çıkarıldı; 143 kayıtlık çeviri tablosu oluşturuldu.",
-        "Build aracı ofsetleri otomatik hesaplayacak şekilde hazırlandı ve kimlik doğrulaması yapıldı."
-      ]
+    "ad": "I Have No Mouth, and I Must Scream",
+    "etiket": "Steam • PC",
+    "kisa": "Harlan Ellison'ın kâbusundan uyarlanan klasik macera oyunu; menüler, diyaloglar ve krediler tamamen Türkçe.",
+    "gelistirici": "The Dreamers Guild",
+    "cikis": "1995",
+    "turler": [
+        "Macera",
+        "Psikolojik Korku",
+        "Puanla ve Tıkla"
+    ],
+    "aciklama": [
+        "I Have No Mouth, and I Must Scream, Harlan Ellison'ın aynı adlı öyküsünden uyarlanan bir puanla ve tıkla macera oyunu. Süper bilgisayar AM, insanlığı yok ettikten sonra hayatta kalan beş kişiyi yüzyıllar boyunca kendi işkence bahçesinde tutsak eder. Gorrister, Benny, Ellen, Nimdok ve Ted; her biri kendi kişisel cehenneminde, AM'in kurguladığı bulmacalarla yüzleşir.",
+        "Oyun 1995'te The Dreamers Guild tarafından geliştirildi; Steam sürümü Nightdive Studios tarafından yenilenerek 2013'te yayımlandı. Öykünün yazarı Harlan Ellison senaryoya bizzat katkı verdi ve AM'i seslendirdi. Anlatısı, ahlaki seçimleri ve rahatsız edici atmosferiyle türün en önemli yapıtlarından biri kabul edilir.",
+        "Türkçe yama, oyunun metin ve font verisini taşıyan kaynak dosyalar üzerinden yürütüldü. Diyalog ve envanter metinlerini barındıran `SCRIPTS.RES` yeniden inşa edildi; menüler, kaydet/yükle ekranları ve krediler `resources.assets`, `level3`, `level4` ve `level5` içinde yerinde yamalandı. Oyunun kendi bitmap fontları Türkçe karakterleri çizemediği için `SCREAM.RES` içindeki yedi fonta piksel düzeyinde ı, İ, ğ, Ğ, ş, Ş glifleri eklendi; ASCII karşılık kullanılmadı, harfler gerçek glif olarak çiziliyor."
+    ],
+    "ozellikler": [
+        "4.570 diyalog satırı çevirisi",
+        "Menü, kaydet/yükle ve duraklatma ekranları",
+        "Yedi bitmap fonta gerçek Türkçe glifler",
+        "Kredi ekranında Türkçe sürüm bilgisi",
+        "Beş ayrı senaryo hattı"
+    ],
+    "kurulum": [
+        "Oyunu tamamen kapat.",
+        "İndirdiğin `IHNMAIMS-Turkce-Yama.zip` paketini Yamalık kurulum yardımcısına sürükle ya da \"Dosya seç…\" ile aç.",
+        "Aracın gösterdiği özeti kontrol et ve \"Kur\" düğmesine bas; yedek otomatik alınır.",
+        "Oyunu aç ve metinlerin Türkçe göründüğünü doğrula.",
+        "Steam üzerinden dosya doğrulaması yaparsan yama dosyaları geri alınır; paketi yeniden uygula."
+    ],
+    "notlar": [
+        "Kurulum paketi Yamalık manifest v1 biçimindedir; altı dosya (`SCREAM.RES`, `SCRIPTS.RES`, `resources.assets`, `level3`, `level4`, `level5`) tek pakette gelir.",
+        "Orijinal `SCRIPTS.RES` boyutu 493.597 bayttır; yamalı sürüm 481.039 bayttır. Kurulum yardımcısı geri alma için orijinali yedekler.",
+        "Fontlar `SCREAM.RES` içindeki bitmap'lere satır başına bant eklenerek genişletildi; mevcut 162 glifin pikselleri birebir korunur.",
+        "Gömülü video içeren açılış sinematiği İngilizce kalır; o bölüm metin değil görüntü katmanıdır.",
+        "Yama gayriresmî bir hayran çalışmasıdır; oyunun hak sahipleriyle bağlantılı değildir."
+    ],
+    "istatistikler": [
+        {
+            "deger": "4.570",
+            "etiket": "çevrilen diyalog satırı"
+        },
+        {
+            "deger": "7",
+            "etiket": "Türkçeleştirilen font"
+        },
+        {
+            "deger": "6",
+            "etiket": "paketlenen oyun dosyası"
+        },
+        {
+            "deger": "1995",
+            "etiket": "orijinal çıkış"
+        }
+    ],
+    "surum": "1.0.0",
+    "yamaKurulum": {
+        "IHNMAIMS-Turkce-Yama.zip": {
+            "hedef": "",
+            "kaynak": "Turkce",
+            "haric": [
+                "OKU-BENI.txt"
+            ]
+        }
+    },
+    "oneCikanYama": "IHNMAIMS-Turkce-Yama.zip",
+    "hariciYamalar": {
+        "IHNMAIMS-Turkce-Yama.zip": {
+            "sha256": "e71c8ada9873faebc832246ab4539834e72227147a9e17c9165912a5414eb6e6"
+        }
+    },
+    "yamaAdlari": {
+        "IHNMAIMS-Turkce-Yama.zip": "Türkçe Yama (v1.0.0)"
+    },
+    "uyumluluk": {
+        "surum": "2013 Nightdive (Steam) sürümü",
+        "platform": "PC (Steam, Windows)",
+        "uyari": "Yama Steam'deki 2013 Nightdive sürümü için hazırlandı. Steam oyunu güncellerse dosyaların üzerine yazılması gerekebilir.",
+        "kontrol": ""
+    },
+    "degisiklikler": [
+        {
+            "surum": "1.0.0",
+            "tarih": "2026-12-09",
+            "maddeler": [
+                "4.570 diyalog satırı Türkçeye çevrildi ve `SCRIPTS.RES` yeniden inşa edildi.",
+                "Ana menü, ayarlar, kaydet/yükle ve duraklatma metinleri Türkçeleştirildi.",
+                "Kredi ekranına \"Türkçe Sürüm — Yamalık / Yakup Akın\" satırı eklendi.",
+                "`SCREAM.RES` içindeki yedi bitmap fonta ı, İ, ğ, Ğ, ş, Ş glifleri piksel düzeyinde eklendi; ASCII katlama kullanılmadı.",
+                "Yamalık manifest v1 uyumlu tek ZIP kurulum paketi hazırlandı ve uçtan uca test edildi."
+            ]
+        }
+    ],
+    "gizliYamalar": [
+        "README.md"
+    ],
+    "platformlar": [
+        "PC"
+    ],
+    "destek": {
+        "arayuz": "Türkçe",
+        "altyazi": "Türkçe",
+        "dublaj": "İngilizce",
+        "fanYama": true,
+        "fanArayuz": true,
+        "fanAltyazi": true,
+        "fanDublaj": false
     }
-  ],
-  "gizliYamalar": ["README.md"]
 }

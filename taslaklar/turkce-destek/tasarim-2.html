@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasarım 2 — Kart Galerisi | Türkçe Destek Veritabanı</title>
+<style>
+  :root {
+    --bg: #0b141c;
+    --card: #13212d;
+    --line: #243a4a;
+    --text: #d9e6f0;
+    --muted: #8ea4b5;
+    --cyan: #4fd1c5;
+    --cyan-soft: #a8f0e8;
+    --gold: #f0c66b;
+    --rose: #e88c95;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 14px/1.55 "Segoe UI", system-ui, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1000px 500px at 85% -20%, rgba(79, 209, 197, .13), transparent 65%),
+      radial-gradient(800px 400px at 0% 20%, rgba(240, 198, 107, .06), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+
+  .top { display: flex; align-items: center; gap: 14px; padding: 22px 0; }
+  .logo { font-weight: 900; letter-spacing: .02em; font-size: 20px; }
+  .logo em { color: var(--cyan); font-style: normal; }
+  .top .pill { font-size: 11px; color: var(--cyan-soft); border: 1px solid #2b5a58; background: #102b2a; padding: 3px 9px; border-radius: 99px; }
+  .top .spacer { flex: 1; }
+  .top .stat { color: var(--muted); font-size: 12px; }
+
+  .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 18px 0 26px; border-bottom: 1px solid var(--line); }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -.03em; }
+  .hero h1 span { color: var(--cyan); }
+  .hero p { margin: 0; color: var(--muted); max-width: 560px; }
+  .hero .count { font-size: 42px; font-weight: 800; color: #fff; line-height: 1; text-align: right; }
+  .hero .count small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-top: 5px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 20px 0 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .chip:hover { color: #fff; border-color: #3b6178; }
+  .chip.active { background: var(--cyan); border-color: var(--cyan); color: #05201e; font-weight: 800; }
+  .toolbar input {
+    margin-left: auto;
+    background: #0d1a24;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    color: #fff;
+    padding: 8px 15px;
+    font-size: 13px;
+    outline: none;
+    width: 260px;
+  }
+  .toolbar input:focus { border-color: var(--cyan); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; padding-bottom: 46px; }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: #3d7186; box-shadow: 0 18px 40px rgba(0, 0, 0, .42); }
+
+  .cover { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #1a2c3a; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+  .card:hover .cover img { transform: scale(1.05); }
+  .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(11, 20, 28, .92)); }
+  .cover .year { position: absolute; top: 10px; left: 10px; background: rgba(5, 13, 18, .7); border: 1px solid rgba(255, 255, 255, .14); color: #dceaf3; font-size: 10.5px; padding: 2px 7px; border-radius: 99px; backdrop-filter: blur(4px); }
+
+  .card-body { position: relative; z-index: 1; margin-top: -42px; padding: 0 15px 15px; display: flex; flex-direction: column; flex: 1; }
+  .card-body h3 { margin: 0 0 2px; font-size: 17px; color: #fff; line-height: 1.25; }
+  .card-body .dev { margin: 0 0 10px; color: var(--muted); font-size: 11.5px; }
+
+  .langs { display: flex; gap: 5px; margin-bottom: 11px; }
+  .lang {
+    flex: 1;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: 4px 2px;
+    border-radius: 4px;
+    border: 1px solid #2a3f4e;
+    color: #748e9f;
+    background: #0f1c25;
+  }
+  .lang.on { color: #06201d; background: var(--cyan); border-color: var(--cyan); }
+  .lang.half { color: var(--gold); border-color: #5c4a22; background: #2a2413; }
+
+  .card-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+  .fan {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .fan.tam { color: #b8f5cf; background: #123425; border: 1px solid #245c42; }
+  .fan.kismi { color: #f7e1a6; background: #382f12; border: 1px solid #64531f; }
+  .fan.yok { color: #93a8b8; background: #15242f; border: 1px solid #2a3f4e; }
+  .fan.devam { color: #c4d8ff; background: #17263f; border: 1px solid #2f4b7a; }
+  .card-foot .plat { margin-left: auto; color: var(--muted); font-size: 10.5px; }
+
+  .empty { grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
+
+  .design-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 18px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .design-nav a { padding: 4px 9px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+  .design-nav a.active { color: #05201e; background: var(--cyan); border-color: var(--cyan); font-weight: 700; }
+
+  @media (max-width: 620px) {
+    .hero { flex-direction: column; align-items: flex-start; }
+    .hero .count { text-align: left; font-size: 30px; }
+    .toolbar input { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div class="logo">Türkçe<em>Destek</em></div>
+    <span class="pill">Tasarım 2 · Kart Galerisi</span>
+    <div class="spacer"></div>
+    <span class="stat">Son güncelleme: 08.12.2026</span>
+  </div>
+
+  <section class="hero">
+    <div>
+      <h1>Oyunların <span>Türkçe</span> hâli.</h1>
+      <p>Resmî arayüz, altyazı, dublaj ve fan yama durumunu görsel kartlarla keşfet.</p>
+    </div>
+    <div class="count" id="sayi"></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="chips" id="cipler">
+      <button class="chip active" data-filtre="tum">Tümü</button>
+      <button class="chip" data-filtre="resmi">Resmî Türkçe</button>
+      <button class="chip" data-filtre="fan">Fan Yama</button>
+      <button class="chip" data-filtre="yok">Destek Yok</button>
+      <button class="chip" data-filtre="dublaj">Dublaj</button>
+    </div>
+    <input type="search" id="arama" placeholder="Oyun ara…">
+  </div>
+
+  <section class="grid" id="grid"></section>
+
+  <nav class="design-nav">
+    <span>Tasarımlar:</span>
+    <a href="tasarim-1.html">1 · Koyu Katalog</a>
+    <a href="tasarim-2.html" class="active">2 · Kart Galerisi</a>
+    <a href="tasarim-3.html">3 · Karşılaştırma Tablosu</a>
+    <a href="tasarim-4.html">4 · Oyun Detayı</a>
+    <a href="tasarim-5.html">5 · Kompakt Keşif</a>
+    <a href="index.html">Tüm tasarımlar</a>
+  </nav>
+</main>
+
+<script src="ornek-veri.js"></script>
+<script>
+(function () {
+  const grid = document.getElementById('grid');
+  const arama = document.getElementById('arama');
+  let filtre = 'tum';
+
+  const etiket = { tam: 'Fan yama var', kismi: 'Kısmi yama', yok: 'Fan yama yok', devam: 'Çeviri devam ediyor' };
+
+  function dil(ad, deger) {
+    const sinif = deger ? 'on' : 'half';
+    return '<span class="lang ' + (deger ? 'on' : '') + '">' + ad + '</span>';
+  }
+
+  function ciz() {
+    const q = arama.value.trim().toLocaleLowerCase('tr-TR');
+    const oyunlar = TD_VERI.oyunlar.filter(function (o) {
+      if (q && !(o.ad + ' ' + o.tur + ' ' + o.gelistirici).toLocaleLowerCase('tr-TR').includes(q)) return false;
+      if (filtre === 'resmi') return o.resmi.arayuz || o.resmi.altyazi || o.resmi.dublaj;
+      if (filtre === 'fan') return o.fan.durum === 'tam' || o.fan.durum === 'kismi';
+      if (filtre === 'yok') return !o.resmi.arayuz && !o.resmi.altyazi && !o.resmi.dublaj && o.fan.durum === 'yok';
+      if (filtre === 'dublaj') return o.resmi.dublaj;
+      return true;
+    });
+
+    document.getElementById('sayi').innerHTML = oyunlar.length + '<small>oyun listeleniyor</small>';
+
+    if (!oyunlar.length) {
+      grid.innerHTML = '<div class="empty">Bu filtreyle eşleşen oyun bulunamadı.</div>';
+      return;
+    }
+
+    grid.innerHTML = oyunlar.map(function (o) {
+      const d = o.fan.durum;
+      return (
+        '<article class="card">' +
+          '<a class="cover" href="#">' +
+            '<img src="' + o.kapak + '" alt="' + o.ad + '">' +
+            '<span class="year">' + o.yil + '</span>' +
+          '</a>' +
+          '<div class="card-body">' +
+            '<h3><a href="#">' + o.ad + '</a></h3>' +
+            '<p class="dev">' + o.gelistirici + ' · ' + o.tur + '</p>' +
+            '<div class="langs">' +
+              dil('Arayüz', o.resmi.arayuz) +
+              dil('Altyazı', o.resmi.altyazi) +
+              dil('Dublaj', o.resmi.dublaj) +
+            '</div>' +
+            '<div class="card-foot">' +
+              '<span class="fan ' + d + '">' + etiket[d] + (o.fan.surum ? ' · v' + o.fan.surum : '') + '</span>' +
+              '<span class="plat">' + o.platformlar.join(' · ') + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      filtre = chip.dataset.filtre;
+      ciz();
+    });
+  });
+  arama.addEventListener('input', ciz);
+  ciz();
+})();
+</script>
+</body>
+</html>

@@ -151,6 +151,22 @@ function Get-GameFaqGraph($game) {
     return [ordered]@{ '@type' = 'FAQPage'; 'mainEntity' = @($items) }
 }
 
+function Get-DestekFaqGraph($sorular) {
+    $items = New-Object System.Collections.ArrayList
+    foreach ($soru in @($sorular)) {
+        if (-not $soru.soru) { continue }
+        $cevap = [string]$soru.cevap
+        $cevap = [regex]::Replace($cevap, '\[([^\]]+)\]\([^)]+\)', '$1')
+        $cevap = $cevap.Replace('`', '')
+        [void]$items.Add([ordered]@{
+            '@type'          = 'Question'
+            'name'           = [string]$soru.soru
+            'acceptedAnswer' = [ordered]@{ '@type' = 'Answer'; 'text' = $cevap }
+        })
+    }
+    return [ordered]@{ '@type' = 'FAQPage'; 'mainEntity' = @($items) }
+}
+
 function Get-GameDetailHtml($game, [string]$kok) {
     $sb = New-Object System.Text.StringBuilder
     $slug = Html ([string]$game.slug)
@@ -527,6 +543,7 @@ function Get-Header([string]$kok, [string]$current, [string]$anchor) {
     $items = @(
         @{ k = 'magaza';   t = 'Mağaza';   h = 'index.html' },
         @{ k = 'yamalar';  t = 'Yamalar';  h = 'yamalar.html' },
+        @{ k = 'destek';   t = 'Destek';   h = 'destek.html' },
         @{ k = 'blog';     t = 'Blog';     h = 'blog/' },
         @{ k = 'ara';      t = 'Arama';    h = 'ara.html' },
         @{ k = 'hakkinda'; t = 'Hakkında'; h = 'hakkinda.html' }
@@ -948,6 +965,8 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
         slug          = $slug
         ad            = [string]$meta.ad
         etiket        = if ($meta.etiket) { [string]$meta.etiket } else { 'PC' }
+        platformlar   = @($meta.platformlar)
+        destek        = $meta.destek
         kisa          = if ($meta.kisa) { [string]$meta.kisa } else { '' }
         gelistirici   = if ($meta.gelistirici) { [string]$meta.gelistirici } else { '' }
         cikis         = if ($meta.cikis) { [string]$meta.cikis } else { '' }
@@ -979,6 +998,7 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
 
     [void]$search.Add([pscustomobject]@{
         slug  = $slug
+        tur   = 'oyun'
         ad    = $game.ad
         kisa  = $game.kisa
         kapak = $cover
@@ -1026,6 +1046,63 @@ if (Test-Path $blogDir) {
     }
 }
 $posts = @($posts | Sort-Object -Property tarih -Descending)
+
+# ---------------------------------------------------------------------------
+# Pass 3: destek SSS + blog kayıtlarını arama dizinine ekle
+# ---------------------------------------------------------------------------
+$destekPath = Join-Path $dataDir 'destek.json'
+$destekData = $null
+$destekSorular = @()
+if (Test-Path $destekPath) {
+    try {
+        $destekData = Get-Content -Raw -Encoding UTF8 $destekPath | ConvertFrom-Json
+        $destekSorular = @($destekData.sorular)
+    } catch {
+        Write-Host "SKIP destek.json : okunamadi"
+    }
+}
+
+$destekKategoriAd = @{}
+if ($destekData) {
+    foreach ($kategori in @($destekData.kategoriler)) {
+        if ($kategori.id) { $destekKategoriAd[[string]$kategori.id] = [string]$kategori.ad }
+    }
+}
+
+foreach ($post in $posts) {
+    $postText = @(
+        $post.baslik,
+        $post.ozet,
+        ($post.etiketler -join ' '),
+        (@($post.icerik) -join ' ')
+    ) -join ' '
+    [void]$search.Add([pscustomobject]@{
+        slug  = 'blog/' + $post.slug
+        tur   = 'blog'
+        ad    = $post.baslik
+        kisa  = $post.ozet
+        kapak = $post.kapak
+        metin = $postText
+        href  = 'blog/' + $post.slug + '/'
+    })
+}
+
+foreach ($soru in $destekSorular) {
+    $kategoriAd = ''
+    if ($soru.kategori -and $destekKategoriAd.ContainsKey([string]$soru.kategori)) {
+        $kategoriAd = $destekKategoriAd[[string]$soru.kategori]
+    }
+    $soruText = @($soru.soru, $soru.cevap, $kategoriAd) -join ' '
+    [void]$search.Add([pscustomobject]@{
+        slug  = 'destek/' + $soru.id
+        tur   = 'destek'
+        ad    = $soru.soru
+        kisa  = $kategoriAd
+        kapak = ''
+        metin = $soruText
+        href  = 'destek.html#soru-' + $soru.id
+    })
+}
 
 # ---------------------------------------------------------------------------
 # Write data files
@@ -1359,6 +1436,84 @@ foreach ($post in $posts) {
 }
 
 # ---------------------------------------------------------------------------
+# Destek / yardım merkezi
+# ---------------------------------------------------------------------------
+if ($destekData) {
+    $destekKok = ''
+    $destekTitle = 'Türkçe Yama Kurulum Rehberleri ve Desteği — Yamalık'
+    $destekDesc = 'Türkçe yama kurulumu, sorun giderme, güvenlik ve dosya doğrulama hakkında sık sorulan sorular. Sorununu ara, çözümü bul.'
+    $destekCanonical = "$siteUrl/destek.html"
+    $destekJsonLd = Get-JsonLd $destekTitle $destekDesc $destekCanonical '' (Get-DestekFaqGraph $destekSorular)
+
+    $destekKategoriSayi = @{}
+    foreach ($soru in $destekSorular) {
+        if ($soru.kategori) {
+            $key = [string]$soru.kategori
+            if (-not $destekKategoriSayi.ContainsKey($key)) { $destekKategoriSayi[$key] = 0 }
+            $destekKategoriSayi[$key] = $destekKategoriSayi[$key] + 1
+        }
+    }
+
+    $db = New-Object System.Text.StringBuilder
+    [void]$db.AppendLine('<main class="wrap destek-page" id="main">')
+    [void]$db.AppendLine('  <section class="destek-hero">')
+    [void]$db.AppendLine('    <span class="destek-eyebrow">Yardım merkezi</span>')
+    [void]$db.AppendLine('    <h1>Türkçe Yama Kurulum Rehberleri ve <em>Desteği</em></h1>')
+    [void]$db.AppendLine('    <p class="destek-lead">Kurulumda takıldığın adımı, oyunun açılmamasını veya dosya doğrulamasını buradan ara. En sık sorulan soruların çözümleri tek yerde.</p>')
+    [void]$db.AppendLine('    <form class="destek-arama" id="destek-arama-form" role="search" action="destek.html" method="get">')
+    [void]$db.AppendLine('      <label class="sr-only" for="destek-arama">Sorunu ara</label>')
+    [void]$db.AppendLine('      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>')
+    [void]$db.AppendLine('      <input id="destek-arama" name="q" type="search" placeholder="Sorunu buraya yaz" maxlength="200" autocomplete="off">')
+    [void]$db.AppendLine('      <button type="submit">Ara</button>')
+    [void]$db.AppendLine('    </form>')
+    [void]$db.AppendLine('    <p class="destek-alt-link">Aradığını bulamadın mı? <a href="blog/">Rehber yazılarına</a> veya <a href="kurulum.html">kurulum sayfasına</a> göz at.</p>')
+    [void]$db.AppendLine('  </section>')
+    [void]$db.AppendLine('  <section class="destek-sss" aria-labelledby="sss-baslik">')
+    [void]$db.AppendLine('    <div class="destek-sss-head">')
+    [void]$db.AppendLine('      <h2 id="sss-baslik">Sıkça Sorulan Sorular</h2>')
+    [void]$db.AppendLine('      <span class="destek-meta" id="destek-meta">' + @($destekSorular).Count + ' soru</span>')
+    [void]$db.AppendLine('    </div>')
+    [void]$db.AppendLine('    <div class="destek-filtre" id="destek-filtre" role="group" aria-label="Konuya göre filtrele">')
+    [void]$db.AppendLine('      <button type="button" data-filtre="tum" class="aktif">Tümü <span>' + @($destekSorular).Count + '</span></button>')
+    foreach ($kategori in @($destekData.kategoriler)) {
+        if (-not $kategori.id) { continue }
+        $kid = [string]$kategori.id
+        if ($kid -notmatch '^[a-z0-9-]+$') { continue }
+        $sayi = 0
+        if ($destekKategoriSayi.ContainsKey($kid)) { $sayi = $destekKategoriSayi[$kid] }
+        [void]$db.AppendLine('      <button type="button" data-filtre="' + $kid + '">' + (Html ([string]$kategori.ad)) + ' <span>' + $sayi + '</span></button>')
+    }
+    [void]$db.AppendLine('    </div>')
+    [void]$db.AppendLine('    <div class="destek-liste" id="destek-liste">')
+
+    foreach ($soru in $destekSorular) {
+        $sid = [string]$soru.id
+        if ($sid -notmatch '^[a-z0-9-]+$') { continue }
+        $kategoriAd = 'Genel'
+        $kategoriId = ''
+        if ($soru.kategori -and $destekKategoriAd.ContainsKey([string]$soru.kategori)) {
+            $kategoriId = [string]$soru.kategori
+            $kategoriAd = $destekKategoriAd[$kategoriId]
+        }
+        $aramaMetni = ((Html ([string]$soru.soru)) + ' ' + (Html ([string]$soru.cevap)) + ' ' + (Html $kategoriAd))
+        [void]$db.AppendLine('      <details id="soru-' + $sid + '" data-kategori="' + (Html $kategoriId) + '" data-arama="' + $aramaMetni + '">')
+        [void]$db.AppendLine('        <summary><span class="soru-kategori">' + (Html $kategoriAd) + '</span><span class="soru-metin">' + (Html ([string]$soru.soru)) + '</span></summary>')
+        [void]$db.AppendLine('        <p>' + (Convert-Inline ([string]$soru.cevap) $destekKok) + '</p>')
+        [void]$db.AppendLine('      </details>')
+    }
+
+    [void]$db.AppendLine('    </div>')
+    [void]$db.AppendLine('    <div class="destek-bos" id="destek-bos" hidden><b>Aramanla eşleşen soru yok.</b><br>Farklı bir kelime dene veya konu filtresini "Tümü" yap.</div>')
+    [void]$db.AppendLine('  </section>')
+    [void]$db.AppendLine('  <p class="destek-not">Bu sayfadaki çözümler işe yaramadıysa oyunun adını, sürümünü ve yama sürümünü not alıp <a href="hakkinda.html">Hakkında</a> sayfasındaki iletişim bilgilerini kullanabilirsin.</p>')
+    [void]$db.AppendLine('</main>')
+
+    $destekContent = (Get-Header $destekKok 'destek' '#main') + "`n" + $db.ToString() + "`n" + (Get-Footer $destekKok)
+    $destekTokens = Get-Tokens $destekKok 'destek' (Html $destekTitle) (Html $destekDesc) $destekCanonical '' $destekJsonLd ''
+    New-Page $destekTokens (Join-Path $root 'destek.html') $destekContent
+}
+
+# ---------------------------------------------------------------------------
 # RSS feed (blog)
 # ---------------------------------------------------------------------------
 function Get-Rfc822([string]$date) {
@@ -1401,7 +1556,7 @@ Write-Utf8NoBom (Join-Path $root 'feed.xml') $feed.ToString()
 # ---------------------------------------------------------------------------
 $urls = New-Object System.Collections.ArrayList
 [void]$urls.Add([pscustomobject]@{ loc = "$siteUrl/"; mod = (Get-Date).ToString('yyyy-MM-dd') })
-foreach ($page in @('yamalar.html', 'hakkinda.html', 'kurulum.html', 'blog/')) {
+foreach ($page in @('yamalar.html', 'destek.html', 'hakkinda.html', 'kurulum.html', 'blog/')) {
     [void]$urls.Add([pscustomobject]@{ loc = "$siteUrl/$page"; mod = (Get-Date).ToString('yyyy-MM-dd') })
 }
 foreach ($game in $games) {

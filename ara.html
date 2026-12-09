@@ -51,7 +51,7 @@
 <main class="wrap" id="main">
   <div class="page-head">
     <h1>Yama Ara</h1>
-    <p>Oyun adı, tür, geliştirici veya yama adına göre ara. Dizin, oyun klasörlerinden üretilen <code>veriler/arama.json</code> dosyasından okunur.</p>
+    <p>Oyun adı, tür, geliştirici, yama adı, blog başlığı veya destek sorusuna göre ara. Dizin, oyun ve blog klasörleriyle <code>veriler/destek.json</code> dosyasından üretilen <code>veriler/arama.json</code> dosyasından okunur.</p>
   </div>
 
   <div class="search-panel">
@@ -63,6 +63,12 @@
       </div>
     </form>
     <p class="result-meta" id="result-meta">Dizin yükleniyor…</p>
+    <div class="search-tipleri" id="search-tipleri" role="group" aria-label="Sonuç türü">
+      <button type="button" data-tip="tum" class="aktif">Tümü</button>
+      <button type="button" data-tip="oyun">Oyunlar</button>
+      <button type="button" data-tip="blog">Blog</button>
+      <button type="button" data-tip="destek">Destek</button>
+    </div>
   </div>
 
   <div class="section-head">

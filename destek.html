@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Türkçe Yama Kurulum Rehberleri ve Desteği — Yamalık</title>
+<meta name="description" content="Türkçe yama kurulumu, sorun giderme, güvenlik ve dosya doğrulama hakkında sık sorulan sorular. Sorununu ara, çözümü bul.">
+<link rel="canonical" href="https://yakupakn.github.io/yamalik/destek.html">
+<link rel="icon" href="varliklar/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="varliklar/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2838">
+<link rel="alternate" type="application/rss+xml" title="Yamalık Blog" href="feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yamalık">
+<meta property="og:title" content="Türkçe Yama Kurulum Rehberleri ve Desteği — Yamalık">
+<meta property="og:description" content="Türkçe yama kurulumu, sorun giderme, güvenlik ve dosya doğrulama hakkında sık sorulan sorular. Sorununu ara, çözümü bul.">
+<meta property="og:url" content="https://yakupakn.github.io/yamalik/destek.html">
+<meta property="og:image" content="https://yakupakn.github.io/yamalik/varliklar/og-gorsel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yakupakn.github.io/yamalik/varliklar/og-gorsel.png">
+<link rel="stylesheet" href="varliklar/stil.css">
+<script src="varliklar/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"WebPage","name":"Türkçe Yama Kurulum Rehberleri ve Desteği — Yamalık","description":"Türkçe yama kurulumu, sorun giderme, güvenlik ve dosya doğrulama hakkında sık sorulan sorular. Sorununu ara, çözümü bul.","url":"https://yakupakn.github.io/yamalik/destek.html","inLanguage":"tr"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Türkçe yama nasıl kurulur?","acceptedAnswer":{"@type":"Answer","text":"Oyunu tamamen kapat, indirme sayfasından yama paketini indir ve Yamalık Kurulum Yardımcısı ile aç. Yardımcı oyun klasörünü bulur, değiştirilecek dosyaların yedeğini alır ve kurulumu tek tuşla tamamlar. Adım adım anlatım için kurulum rehberine göz atabilirsin. Kurulum sırasında oyunun açık olmaması en önemli kuraldır."}},{"@type":"Question","name":"Oyun klasörünü nasıl bulurum?","acceptedAnswer":{"@type":"Answer","text":"Steam\u0027de oyuna sağ tıkla, Yönet → Yerel dosyalara göz at yolunu izle. Klasör genellikle steamapps/common/\u003coyun adı\u003e altındadır. Epic Games ve GOG da benzer bir yapı kullanır. Kurulum Yardımcısı\u0027ndaki \"Steam\u0027de bul\" düğmesi, oyun adına göre steamapps/common klasörünü tarayıp doğru yolu önerir."}},{"@type":"Question","name":"Yamalık Kurulum Yardımcısı nedir, neden gerekli?","acceptedAnswer":{"@type":"Answer","text":"Kurulum Yardımcısı, yama paketini doğru oyun klasörüne güvenli biçimde çıkaran tek dosyalık bir araçtır. Python, .NET ya da başka bir kurulum gerektirmez. Yama dosyalarını senin adına kopyalar, önce yedek alır ve bir sorun olursa değişiklikleri geri alır. İstersen paketi elle de çıkarabilirsin; fakat doğru hedef klasörü seçmek senin sorumluluğunda olur."}},{"@type":"Question","name":"Yamayı nasıl kaldırırım?","acceptedAnswer":{"@type":"Answer","text":"Kurulum öncesi alınan yedeği geri yükleyebilir veya Steam\u0027de oyuna sağ tıklayıp Özellikler → Yüklü Dosyalar → Dosya bütünlüğünü doğrula seçeneğini kullanabilirsin. Doğrulama, değiştirilen dosyaları orijinal hâline döndürür. Kurulum Yardımcısı ile kurduysan \"Geri al\" özelliği de yedeği otomatik olarak geri yükler."}},{"@type":"Question","name":"Oyunum harici diskte kurulu, sorun olur mu?","acceptedAnswer":{"@type":"Answer","text":"Diskin dosya sistemi NTFS olduğu sürece sorun yaşamazsın. ExFAT veya ReFS biçimli disklerde dosya izinleri ve büyük/küçük harf davranışı farklı olabileceği için yamayı kurmadan önce diski NTFS olarak biçimlendirmen önerilir. Biçimlendirme verileri sileceği için önce yedek almayı unutma."}},{"@type":"Question","name":"Kurulum yönetici izni istiyor, güvenli mi?","acceptedAnswer":{"@type":"Answer","text":"Yönetici izni yalnızca oyunun kurulu olduğu klasöre yazmak için istenir. Yardımcı sistem geneline servis kurmaz, kayıt defterini değiştirmez ve arka planda çalışmaya devam etmez. İzin penceresinde gösterilen hedef klasörün oyununun klasörü olduğunu kontrol edebilirsin."}},{"@type":"Question","name":"Yamayı kurdum ama metinler hâlâ İngilizce","acceptedAnswer":{"@type":"Answer","text":"Önce oyunun tamamen kapalı olduğundan ve kurulumun doğru klasöre yapıldığından emin ol. Oyunu yama kurulmadan önce açtıysan dosyalar bellekte kalmış olabilir; oyunu kapatıp yeniden başlat. Ardından oyun sürümünün yamanın desteklediği sürümle aynı olup olmadığını kontrol et. Steam doğrulaması yaptıysan oyun orijinal dosyalara dönmüş olabilir; yamayı yeniden kur."}},{"@type":"Question","name":"Oyun yamadan sonra açılmıyor","acceptedAnswer":{"@type":"Answer","text":"En yaygın sebep sürüm uyumsuzluğudur. Oyun güncellendiyse eski yama dosya yapısıyla eşleşmeyebilir. Oyunu dosya bütünlüğü doğrulamasıyla eski hâline getir, ardından güncel yama sürümünü indir. Kurulum Yardımcısı ile kurulum yaptıysan \"Geri al\" seçeneğini kullanarak son değişiklikleri tek adımda geri alabilirsin."}},{"@type":"Question","name":"Türkçe karakterler bozuk görünüyor","acceptedAnswer":{"@type":"Answer","text":"Bazı eski oyunların yazı tipi Türkçe karakterleri (ş, ğ, ı, İ) desteklemez. Bu durumda paketteki ASCII yedek sürümü kullanılır; harfler en yakın karşılıklarıyla yazılır. Hangi oyunda hangi yöntemin geçerli olduğu oyun sayfasındaki notlarda belirtilir. Oyunun dil ayarının da Türkçe olduğundan emin ol."}},{"@type":"Question","name":"Oyun güncellendi, yama çalışmıyor","acceptedAnswer":{"@type":"Answer","text":"Oyun güncellemeleri metin ve veri dosyalarını değiştirebilir; bu da yamanın uyumunu bozar. Oyunu güncelledikten sonra yama sayfasındaki sürüm notlarını kontrol et. Yeni sürüm henüz yayınlanmadıysa oyunu eski sürüme döndürmen veya güncellemeyi bekleyip yamayı yeniden kurman gerekir."}},{"@type":"Question","name":"Dosya doğrulaması yaptım, yama silindi","acceptedAnswer":{"@type":"Answer","text":"Bu beklenen bir davranıştır. Steam, Epic ve GOG istemcileri doğrulama sırasında değiştirilmiş dosyaları orijinal sürümleriyle değiştirir. Yama dosyaları da bu yüzden kaldırılır. Doğrulama bittikten sonra yamayı yeniden kurman yeterlidir; kayıt dosyaların etkilenmez."}},{"@type":"Question","name":"Yama kayıt dosyalarımı bozar mı?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Yamalar yalnızca oyunun metin, arayüz ve görsel dosyalarını değiştirir; kayıt dosyalarına dokunmaz. Yine de büyük bir değişiklik öncesinde kayıt klasörünü yedeklemek iyi bir alışkanlıktır. Kayıt konumu oyuna göre değişir; genellikle Belgeler veya oyunun kendi klasörü altındadır."}},{"@type":"Question","name":"Yamalar virüslü mü?","acceptedAnswer":{"@type":"Answer","text":"Yama paketleri yalnızca metin, arayüz ve görsel dosyaları içerir; çalıştırılabilir program eklenmez. Yine de her indirmeyi kendi bilgisayarında taramanı öneririz. İndirme sayfasındaki SHA-256 özeti ve dosya doğrulama aracıyla indirdiğin dosyanın sunucudaki kayıtla birebir aynı olduğunu kontrol edebilirsin."}},{"@type":"Question","name":"Windows Defender yamayı siliyor","acceptedAnswer":{"@type":"Answer","text":"Oyun dosyalarını değiştiren araçlar bazen imza tabanlı antivirüs yazılımları tarafından yanlış pozitif olarak işaretlenebilir. Dosyayı indirme sayfasındaki SHA-256 ile doğruladıktan sonra Defender\u0027da özel istisna ekleyebilirsin. Emin değilsen dosyayı çalıştırma ve virüs ve güvenlik yazısını oku."}},{"@type":"Question","name":"SHA-256 doğrulaması nedir, nasıl yapılır?","acceptedAnswer":{"@type":"Answer","text":"SHA-256, bir dosyanın içeriğinden üretilen benzersiz bir parmak izidir. İndirdiğin dosyanın özeti ile sitede yayınlanan özet aynıysa dosya değiştirilmemiş veya bozulmamıştır. İndirme sayfasındaki \"Dosya Doğrulama\" panelinde dosyayı seçebilir ya da son indirdiğin dosyayı tek tuşla doğrulayabilirsin. Hesaplama tarayıcında yapılır; dosya hiçbir yere yüklenmez."}},{"@type":"Question","name":"Hata bildirirken hangi bilgileri eklemeliyim?","acceptedAnswer":{"@type":"Answer","text":"Oyun adı ve sürümü, yama sürümü, işletim sistemi, oyunun kurulu olduğu platform (Steam, Epic, GOG), sorunun ne zaman başladığı ve hata mesajının ekran görüntüsü en çok işe yarayan bilgilerdir. Mümkünse sorunu yeniden üretme adımlarını da yaz. Kişisel bilgilerini veya hesap parolanı paylaşma."}},{"@type":"Question","name":"Yeni bir oyun için yama önerebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Elbette. Hakkında sayfasındaki iletişim bilgilerini kullanarak oyun adını ve neden Türkçe yama istediğini yazabilirsin. Oyunun dosya yapısının çeviriye uygun olup olmadığını birlikte değerlendiririz. Her oyun için yama hazırlanamasa da öneriler öncelik listesini belirlememize yardımcı olur."}}]}]}</script>
+<meta name="google-site-verification" content="aUGy8xndsm2f-Alxin7zXQJHMY_0LHyKETZ3m4LlYTA" />
+</head>
+<body data-page="destek" data-kok="">
+<a class="skip-link" href="#main">İçeriğe atla</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">YAMA<span>LIK</span></a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="index.html">Mağaza</a>
+      <a href="yamalar.html">Yamalar</a>
+      <a href="destek.html" aria-current="page">Destek</a>
+      <a href="blog/">Blog</a>
+      <a href="ara.html">Arama</a>
+      <a href="hakkinda.html">Hakkında</a>
+      
+    </nav>
+    <form class="searchbox" action="ara.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Yama ara..." aria-label="Yama ara">
+      <button type="submit" aria-label="Ara">⌕</button>
+    </form>
+  </div>
+</header>
+<main class="wrap destek-page" id="main">
+  <section class="destek-hero">
+    <span class="destek-eyebrow">Yardım merkezi</span>
+    <h1>Türkçe Yama Kurulum Rehberleri ve <em>Desteği</em></h1>
+    <p class="destek-lead">Kurulumda takıldığın adımı, oyunun açılmamasını veya dosya doğrulamasını buradan ara. En sık sorulan soruların çözümleri tek yerde.</p>
+    <form class="destek-arama" id="destek-arama-form" role="search" action="destek.html" method="get">
+      <label class="sr-only" for="destek-arama">Sorunu ara</label>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      <input id="destek-arama" name="q" type="search" placeholder="Sorunu buraya yaz" maxlength="200" autocomplete="off">
+      <button type="submit">Ara</button>
+    </form>
+    <p class="destek-alt-link">Aradığını bulamadın mı? <a href="blog/">Rehber yazılarına</a> veya <a href="kurulum.html">kurulum sayfasına</a> göz at.</p>
+  </section>
+  <section class="destek-sss" aria-labelledby="sss-baslik">
+    <div class="destek-sss-head">
+      <h2 id="sss-baslik">Sıkça Sorulan Sorular</h2>
+      <span class="destek-meta" id="destek-meta">17 soru</span>
+    </div>
+    <div class="destek-filtre" id="destek-filtre" role="group" aria-label="Konuya göre filtrele">
+      <button type="button" data-filtre="tum" class="aktif">Tümü <span>17</span></button>
+      <button type="button" data-filtre="kurulum">Kurulum <span>6</span></button>
+      <button type="button" data-filtre="sorun">Sorun Giderme <span>6</span></button>
+      <button type="button" data-filtre="guvenlik">Güvenlik <span>3</span></button>
+      <button type="button" data-filtre="iletisim">İletişim <span>2</span></button>
+    </div>
+    <div class="destek-liste" id="destek-liste">
+      <details id="soru-yama-nasil-kurulur" data-kategori="kurulum" data-arama="Türkçe yama nasıl kurulur? Oyunu tamamen kapat, indirme sayfasından yama paketini indir ve Yamalık Kurulum Yardımcısı ile aç. Yardımcı oyun klasörünü bulur, değiştirilecek dosyaların yedeğini alır ve kurulumu tek tuşla tamamlar. Adım adım anlatım için [kurulum rehberine](@/kurulum.html) göz atabilirsin. Kurulum sırasında oyunun açık olmaması en önemli kuraldır. Kurulum">
+        <summary><span class="soru-kategori">Kurulum</span><span class="soru-metin">Türkçe yama nasıl kurulur?</span></summary>
+        <p>Oyunu tamamen kapat, indirme sayfasından yama paketini indir ve Yamalık Kurulum Yardımcısı ile aç. Yardımcı oyun klasörünü bulur, değiştirilecek dosyaların yedeğini alır ve kurulumu tek tuşla tamamlar. Adım adım anlatım için <a href="kurulum.html">kurulum rehberine</a> göz atabilirsin. Kurulum sırasında oyunun açık olmaması en önemli kuraldır.</p>
+      </details>
+      <details id="soru-oyun-klasoru-bulma" data-kategori="kurulum" data-arama="Oyun klasörünü nasıl bulurum? Steam&#39;de oyuna sağ tıkla, Yönet → Yerel dosyalara göz at yolunu izle. Klasör genellikle `steamapps/common/&lt;oyun adı&gt;` altındadır. Epic Games ve GOG da benzer bir yapı kullanır. Kurulum Yardımcısı&#39;ndaki &quot;Steam&#39;de bul&quot; düğmesi, oyun adına göre `steamapps/common` klasörünü tarayıp doğru yolu önerir. Kurulum">
+        <summary><span class="soru-kategori">Kurulum</span><span class="soru-metin">Oyun klasörünü nasıl bulurum?</span></summary>
+        <p>Steam&#39;de oyuna sağ tıkla, Yönet → Yerel dosyalara göz at yolunu izle. Klasör genellikle <code>steamapps/common/&lt;oyun adı&gt;</code> altındadır. Epic Games ve GOG da benzer bir yapı kullanır. Kurulum Yardımcısı&#39;ndaki &quot;Steam&#39;de bul&quot; düğmesi, oyun adına göre <code>steamapps/common</code> klasörünü tarayıp doğru yolu önerir.</p>
+      </details>
+      <details id="soru-yama-kurulum-yardimcisi" data-kategori="kurulum" data-arama="Yamalık Kurulum Yardımcısı nedir, neden gerekli? Kurulum Yardımcısı, yama paketini doğru oyun klasörüne güvenli biçimde çıkaran tek dosyalık bir araçtır. Python, .NET ya da başka bir kurulum gerektirmez. Yama dosyalarını senin adına kopyalar, önce yedek alır ve bir sorun olursa değişiklikleri geri alır. İstersen paketi elle de çıkarabilirsin; fakat doğru hedef klasörü seçmek senin sorumluluğunda olur. Kurulum">
+        <summary><span class="soru-kategori">Kurulum</span><span class="soru-metin">Yamalık Kurulum Yardımcısı nedir, neden gerekli?</span></summary>
+        <p>Kurulum Yardımcısı, yama paketini doğru oyun klasörüne güvenli biçimde çıkaran tek dosyalık bir araçtır. Python, .NET ya da başka bir kurulum gerektirmez. Yama dosyalarını senin adına kopyalar, önce yedek alır ve bir sorun olursa değişiklikleri geri alır. İstersen paketi elle de çıkarabilirsin; fakat doğru hedef klasörü seçmek senin sorumluluğunda olur.</p>
+      </details>
+      <details id="soru-yama-kaldirma" data-kategori="kurulum" data-arama="Yamayı nasıl kaldırırım? Kurulum öncesi alınan yedeği geri yükleyebilir veya Steam&#39;de oyuna sağ tıklayıp Özellikler → Yüklü Dosyalar → Dosya bütünlüğünü doğrula seçeneğini kullanabilirsin. Doğrulama, değiştirilen dosyaları orijinal hâline döndürür. Kurulum Yardımcısı ile kurduysan &quot;Geri al&quot; özelliği de yedeği otomatik olarak geri yükler. Kurulum">
+        <summary><span class="soru-kategori">Kurulum</span><span class="soru-metin">Yamayı nasıl kaldırırım?</span></summary>
+        <p>Kurulum öncesi alınan yedeği geri yükleyebilir veya Steam&#39;de oyuna sağ tıklayıp Özellikler → Yüklü Dosyalar → Dosya bütünlüğünü doğrula seçeneğini kullanabilirsin. Doğrulama, değiştirilen dosyaları orijinal hâline döndürür. Kurulum Yardımcısı ile kurduysan &quot;Geri al&quot; özelliği de yedeği otomatik olarak geri yükler.</p>
+      </details>
+      <details id="soru-harici-disk" data-kategori="kurulum" data-arama="Oyunum harici diskte kurulu, sorun olur mu? Diskin dosya sistemi NTFS olduğu sürece sorun yaşamazsın. ExFAT veya ReFS biçimli disklerde dosya izinleri ve büyük/küçük harf davranışı farklı olabileceği için yamayı kurmadan önce diski NTFS olarak biçimlendirmen önerilir. Biçimlendirme verileri sileceği için önce yedek almayı unutma. Kurulum">
+        <summary><span class="soru-kategori">Kurulum</span><span class="soru-metin">Oyunum harici diskte kurulu, sorun olur mu?</span></summary>
+        <p>Diskin dosya sistemi NTFS olduğu sürece sorun yaşamazsın. ExFAT veya ReFS biçimli disklerde dosya izinleri ve büyük/küçük harf davranışı farklı olabileceği için yamayı kurmadan önce diski NTFS olarak biçimlendirmen önerilir. Biçimlendirme verileri sileceği için önce yedek almayı unutma.</p>
+      </details>
+      <details id="soru-yonetici-izni" data-kategori="kurulum" data-arama="Kurulum yönetici izni istiyor, güvenli mi? Yönetici izni yalnızca oyunun kurulu olduğu klasöre yazmak için istenir. Yardımcı sistem geneline servis kurmaz, kayıt defterini değiştirmez ve arka planda çalışmaya devam etmez. İzin penceresinde gösterilen hedef klasörün oyununun klasörü olduğunu kontrol edebilirsin. Kurulum">
+        <summary><span class="soru-kategori">Kurulum</span><span class="soru-metin">Kurulum yönetici izni istiyor, güvenli mi?</span></summary>
+        <p>Yönetici izni yalnızca oyunun kurulu olduğu klasöre yazmak için istenir. Yardımcı sistem geneline servis kurmaz, kayıt defterini değiştirmez ve arka planda çalışmaya devam etmez. İzin penceresinde gösterilen hedef klasörün oyununun klasörü olduğunu kontrol edebilirsin.</p>
+      </details>
+      <details id="soru-metinler-ingilizce" data-kategori="sorun" data-arama="Yamayı kurdum ama metinler hâlâ İngilizce Önce oyunun tamamen kapalı olduğundan ve kurulumun doğru klasöre yapıldığından emin ol. Oyunu yama kurulmadan önce açtıysan dosyalar bellekte kalmış olabilir; oyunu kapatıp yeniden başlat. Ardından oyun sürümünün yamanın desteklediği sürümle aynı olup olmadığını kontrol et. Steam doğrulaması yaptıysan oyun orijinal dosyalara dönmüş olabilir; yamayı yeniden kur. Sorun Giderme">
+        <summary><span class="soru-kategori">Sorun Giderme</span><span class="soru-metin">Yamayı kurdum ama metinler hâlâ İngilizce</span></summary>
+        <p>Önce oyunun tamamen kapalı olduğundan ve kurulumun doğru klasöre yapıldığından emin ol. Oyunu yama kurulmadan önce açtıysan dosyalar bellekte kalmış olabilir; oyunu kapatıp yeniden başlat. Ardından oyun sürümünün yamanın desteklediği sürümle aynı olup olmadığını kontrol et. Steam doğrulaması yaptıysan oyun orijinal dosyalara dönmüş olabilir; yamayı yeniden kur.</p>
+      </details>
+      <details id="soru-oyun-acilmiyor" data-kategori="sorun" data-arama="Oyun yamadan sonra açılmıyor En yaygın sebep sürüm uyumsuzluğudur. Oyun güncellendiyse eski yama dosya yapısıyla eşleşmeyebilir. Oyunu dosya bütünlüğü doğrulamasıyla eski hâline getir, ardından güncel yama sürümünü indir. Kurulum Yardımcısı ile kurulum yaptıysan &quot;Geri al&quot; seçeneğini kullanarak son değişiklikleri tek adımda geri alabilirsin. Sorun Giderme">
+        <summary><span class="soru-kategori">Sorun Giderme</span><span class="soru-metin">Oyun yamadan sonra açılmıyor</span></summary>
+        <p>En yaygın sebep sürüm uyumsuzluğudur. Oyun güncellendiyse eski yama dosya yapısıyla eşleşmeyebilir. Oyunu dosya bütünlüğü doğrulamasıyla eski hâline getir, ardından güncel yama sürümünü indir. Kurulum Yardımcısı ile kurulum yaptıysan &quot;Geri al&quot; seçeneğini kullanarak son değişiklikleri tek adımda geri alabilirsin.</p>
+      </details>
+      <details id="soru-bozuk-karakter" data-kategori="sorun" data-arama="Türkçe karakterler bozuk görünüyor Bazı eski oyunların yazı tipi Türkçe karakterleri (ş, ğ, ı, İ) desteklemez. Bu durumda paketteki ASCII yedek sürümü kullanılır; harfler en yakın karşılıklarıyla yazılır. Hangi oyunda hangi yöntemin geçerli olduğu oyun sayfasındaki notlarda belirtilir. Oyunun dil ayarının da Türkçe olduğundan emin ol. Sorun Giderme">
+        <summary><span class="soru-kategori">Sorun Giderme</span><span class="soru-metin">Türkçe karakterler bozuk görünüyor</span></summary>
+        <p>Bazı eski oyunların yazı tipi Türkçe karakterleri (ş, ğ, ı, İ) desteklemez. Bu durumda paketteki ASCII yedek sürümü kullanılır; harfler en yakın karşılıklarıyla yazılır. Hangi oyunda hangi yöntemin geçerli olduğu oyun sayfasındaki notlarda belirtilir. Oyunun dil ayarının da Türkçe olduğundan emin ol.</p>
+      </details>
+      <details id="soru-guncelleme-sonrasi" data-kategori="sorun" data-arama="Oyun güncellendi, yama çalışmıyor Oyun güncellemeleri metin ve veri dosyalarını değiştirebilir; bu da yamanın uyumunu bozar. Oyunu güncelledikten sonra yama sayfasındaki sürüm notlarını kontrol et. Yeni sürüm henüz yayınlanmadıysa oyunu eski sürüme döndürmen veya güncellemeyi bekleyip yamayı yeniden kurman gerekir. Sorun Giderme">
+        <summary><span class="soru-kategori">Sorun Giderme</span><span class="soru-metin">Oyun güncellendi, yama çalışmıyor</span></summary>
+        <p>Oyun güncellemeleri metin ve veri dosyalarını değiştirebilir; bu da yamanın uyumunu bozar. Oyunu güncelledikten sonra yama sayfasındaki sürüm notlarını kontrol et. Yeni sürüm henüz yayınlanmadıysa oyunu eski sürüme döndürmen veya güncellemeyi bekleyip yamayı yeniden kurman gerekir.</p>
+      </details>
+      <details id="soru-dogrulama-yama-siler" data-kategori="sorun" data-arama="Dosya doğrulaması yaptım, yama silindi Bu beklenen bir davranıştır. Steam, Epic ve GOG istemcileri doğrulama sırasında değiştirilmiş dosyaları orijinal sürümleriyle değiştirir. Yama dosyaları da bu yüzden kaldırılır. Doğrulama bittikten sonra yamayı yeniden kurman yeterlidir; kayıt dosyaların etkilenmez. Sorun Giderme">
+        <summary><span class="soru-kategori">Sorun Giderme</span><span class="soru-metin">Dosya doğrulaması yaptım, yama silindi</span></summary>
+        <p>Bu beklenen bir davranıştır. Steam, Epic ve GOG istemcileri doğrulama sırasında değiştirilmiş dosyaları orijinal sürümleriyle değiştirir. Yama dosyaları da bu yüzden kaldırılır. Doğrulama bittikten sonra yamayı yeniden kurman yeterlidir; kayıt dosyaların etkilenmez.</p>
+      </details>
+      <details id="soru-kayit-dosyasi" data-kategori="sorun" data-arama="Yama kayıt dosyalarımı bozar mı? Hayır. Yamalar yalnızca oyunun metin, arayüz ve görsel dosyalarını değiştirir; kayıt dosyalarına dokunmaz. Yine de büyük bir değişiklik öncesinde kayıt klasörünü yedeklemek iyi bir alışkanlıktır. Kayıt konumu oyuna göre değişir; genellikle Belgeler veya oyunun kendi klasörü altındadır. Sorun Giderme">
+        <summary><span class="soru-kategori">Sorun Giderme</span><span class="soru-metin">Yama kayıt dosyalarımı bozar mı?</span></summary>
+        <p>Hayır. Yamalar yalnızca oyunun metin, arayüz ve görsel dosyalarını değiştirir; kayıt dosyalarına dokunmaz. Yine de büyük bir değişiklik öncesinde kayıt klasörünü yedeklemek iyi bir alışkanlıktır. Kayıt konumu oyuna göre değişir; genellikle Belgeler veya oyunun kendi klasörü altındadır.</p>
+      </details>
+      <details id="soru-virus-uyarisi" data-kategori="guvenlik" data-arama="Yamalar virüslü mü? Yama paketleri yalnızca metin, arayüz ve görsel dosyaları içerir; çalıştırılabilir program eklenmez. Yine de her indirmeyi kendi bilgisayarında taramanı öneririz. İndirme sayfasındaki SHA-256 özeti ve dosya doğrulama aracıyla indirdiğin dosyanın sunucudaki kayıtla birebir aynı olduğunu kontrol edebilirsin. Güvenlik">
+        <summary><span class="soru-kategori">Güvenlik</span><span class="soru-metin">Yamalar virüslü mü?</span></summary>
+        <p>Yama paketleri yalnızca metin, arayüz ve görsel dosyaları içerir; çalıştırılabilir program eklenmez. Yine de her indirmeyi kendi bilgisayarında taramanı öneririz. İndirme sayfasındaki SHA-256 özeti ve dosya doğrulama aracıyla indirdiğin dosyanın sunucudaki kayıtla birebir aynı olduğunu kontrol edebilirsin.</p>
+      </details>
+      <details id="soru-defender-engeli" data-kategori="guvenlik" data-arama="Windows Defender yamayı siliyor Oyun dosyalarını değiştiren araçlar bazen imza tabanlı antivirüs yazılımları tarafından yanlış pozitif olarak işaretlenebilir. Dosyayı indirme sayfasındaki SHA-256 ile doğruladıktan sonra Defender&#39;da özel istisna ekleyebilirsin. Emin değilsen dosyayı çalıştırma ve [virüs ve güvenlik yazısını](@/blog/turkce-yama-virus-mu/) oku. Güvenlik">
+        <summary><span class="soru-kategori">Güvenlik</span><span class="soru-metin">Windows Defender yamayı siliyor</span></summary>
+        <p>Oyun dosyalarını değiştiren araçlar bazen imza tabanlı antivirüs yazılımları tarafından yanlış pozitif olarak işaretlenebilir. Dosyayı indirme sayfasındaki SHA-256 ile doğruladıktan sonra Defender&#39;da özel istisna ekleyebilirsin. Emin değilsen dosyayı çalıştırma ve <a href="blog/turkce-yama-virus-mu/">virüs ve güvenlik yazısını</a> oku.</p>
+      </details>
+      <details id="soru-sha256-dogrulama" data-kategori="guvenlik" data-arama="SHA-256 doğrulaması nedir, nasıl yapılır? SHA-256, bir dosyanın içeriğinden üretilen benzersiz bir parmak izidir. İndirdiğin dosyanın özeti ile sitede yayınlanan özet aynıysa dosya değiştirilmemiş veya bozulmamıştır. İndirme sayfasındaki &quot;Dosya Doğrulama&quot; panelinde dosyayı seçebilir ya da son indirdiğin dosyayı tek tuşla doğrulayabilirsin. Hesaplama tarayıcında yapılır; dosya hiçbir yere yüklenmez. Güvenlik">
+        <summary><span class="soru-kategori">Güvenlik</span><span class="soru-metin">SHA-256 doğrulaması nedir, nasıl yapılır?</span></summary>
+        <p>SHA-256, bir dosyanın içeriğinden üretilen benzersiz bir parmak izidir. İndirdiğin dosyanın özeti ile sitede yayınlanan özet aynıysa dosya değiştirilmemiş veya bozulmamıştır. İndirme sayfasındaki &quot;Dosya Doğrulama&quot; panelinde dosyayı seçebilir ya da son indirdiğin dosyayı tek tuşla doğrulayabilirsin. Hesaplama tarayıcında yapılır; dosya hiçbir yere yüklenmez.</p>
+      </details>
+      <details id="soru-hata-bildirimi" data-kategori="iletisim" data-arama="Hata bildirirken hangi bilgileri eklemeliyim? Oyun adı ve sürümü, yama sürümü, işletim sistemi, oyunun kurulu olduğu platform (Steam, Epic, GOG), sorunun ne zaman başladığı ve hata mesajının ekran görüntüsü en çok işe yarayan bilgilerdir. Mümkünse sorunu yeniden üretme adımlarını da yaz. Kişisel bilgilerini veya hesap parolanı paylaşma. İletişim">
+        <summary><span class="soru-kategori">İletişim</span><span class="soru-metin">Hata bildirirken hangi bilgileri eklemeliyim?</span></summary>
+        <p>Oyun adı ve sürümü, yama sürümü, işletim sistemi, oyunun kurulu olduğu platform (Steam, Epic, GOG), sorunun ne zaman başladığı ve hata mesajının ekran görüntüsü en çok işe yarayan bilgilerdir. Mümkünse sorunu yeniden üretme adımlarını da yaz. Kişisel bilgilerini veya hesap parolanı paylaşma.</p>
+      </details>
+      <details id="soru-yama-onerisi" data-kategori="iletisim" data-arama="Yeni bir oyun için yama önerebilir miyim? Elbette. [Hakkında sayfasındaki](@/hakkinda.html) iletişim bilgilerini kullanarak oyun adını ve neden Türkçe yama istediğini yazabilirsin. Oyunun dosya yapısının çeviriye uygun olup olmadığını birlikte değerlendiririz. Her oyun için yama hazırlanamasa da öneriler öncelik listesini belirlememize yardımcı olur. İletişim">
+        <summary><span class="soru-kategori">İletişim</span><span class="soru-metin">Yeni bir oyun için yama önerebilir miyim?</span></summary>
+        <p>Elbette. <a href="hakkinda.html">Hakkında sayfasındaki</a> iletişim bilgilerini kullanarak oyun adını ve neden Türkçe yama istediğini yazabilirsin. Oyunun dosya yapısının çeviriye uygun olup olmadığını birlikte değerlendiririz. Her oyun için yama hazırlanamasa da öneriler öncelik listesini belirlememize yardımcı olur.</p>
+      </details>
+    </div>
+    <div class="destek-bos" id="destek-bos" hidden><b>Aramanla eşleşen soru yok.</b><br>Farklı bir kelime dene veya konu filtresini "Tümü" yap.</div>
+  </section>
+  <p class="destek-not">Bu sayfadaki çözümler işe yaramadıysa oyunun adını, sürümünü ve yama sürümünü not alıp <a href="hakkinda.html">Hakkında</a> sayfasındaki iletişim bilgilerini kullanabilirsin.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>YAMALIK • Türkçe yama merkezi</span>
+    <span><a href="kurulum.html">Kurulum</a> • <a href="hakkinda.html">Bilgi</a> • Gayriresmî hayran çalışması</span>
+  </div>
+</footer>
+</body>
+</html>

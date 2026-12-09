@@ -1,91 +1,119 @@
 {
-  "ad": "SCP: Containment Breach",
-  "etiket": "Steam • PC",
-  "kisa": "Tesisin karanlık koridorlarında hayatta kalmaya çalışırken menüler, altyazılar ve belgeler artık Türkçe.",
-  "gelistirici": "Joonas \"Regalis\" Rikkonen",
-  "cikis": "2012",
-  "turler": ["Korku", "Hayatta Kalma", "Birinci Şahıs"],
-  "aciklama": [
-    "SCP: Containment Breach, SCP Vakfı evreninde geçen bir hayatta kalma korku oyunu. Tesiste çıkan bir ihlalin ortasında kalıyorsun; kapılar, anahtarlar ve peşindeki SCP'lerle uğraşırken bir yandan da kayıtları okuyarak çıkışı arıyorsun.",
-    "Bu Türkçe yama; menüleri, ayarları, altyazıları, eşya adlarını, ölüm mesajlarını ve SCP-294 içecek metinlerini kapsıyor. Metin paketinde Türkçe karakterli sürümün yanında bir de ASCII yedek sürüm bulunuyor. Belgeler v2 paketiyle orijinal çözünürlüğe döndü; 42 oyun içi belge görseli eksiksiz görünüyor."
-  ],
-  "ozellikler": [
-    "Menü ve ayarlar",
-    "Altyazılar",
-    "Eşya adları",
-    "Ölüm mesajları",
-    "SCP-294 içecekleri",
-    "ASCII yedek sürüm",
-    "42 oyun içi belge"
-  ],
-  "kurulum": [
-    "Oyunu tamamen kapat ve `Data` klasörünün bir yedeğini al.",
-    "Metin yamasını indir. `Turkce\\Data` içindeki 5 INI dosyasını oyunun `Data` klasörüne çıkar ve var olan dosyaların üzerine yaz.",
-    "Harfler bozuk görünürse aynı işlemi `ASCII_Yedek\\Data` içindeki dosyalarla yap.",
-    "Belgeler (v2) paketini indir, içindeki görselleri `GFX\\items` klasörüne çıkar. Dosya adları oyuna hazırdır; ek işlem gerekmez.",
-    "Oyunu aç ve Ayarlar menüsünden dili Türkçe yap."
-  ],
-  "notlar": [
-    "v2 belge paketindeki dosya adları oyuna hazırdır; `_tr` eki yoktur.",
-    "Metin paketi 5 Türkçe ve 5 ASCII olmak üzere 10 INI dosyası içerir; ayrıntılar `OKU-BENI.txt` dosyasında.",
-    "Yama gayriresmî bir hayran çalışmasıdır; oyun güncellemelerinden sonra dosyaların üzerine yazılması gerekebilir."
-  ],
-  "istatistikler": [
-    { "deger": "10 INI", "etiket": "5 Türkçe + 5 ASCII" },
-    { "deger": "42 görsel", "etiket": "v2 • orijinal boyut" }
-  ],
-  "surum": "1.1.0",
-  "yamaKurulum": {
-    "SCP-CB-Turkce-Yama.zip": {
-      "hedef": "Data",
-      "kaynak": "Turkce/Data",
-      "haric": ["OKU-BENI.txt"]
+    "ad": "SCP: Containment Breach",
+    "etiket": "Steam • PC",
+    "kisa": "Tesisin karanlık koridorlarında hayatta kalmaya çalışırken menüler, altyazılar ve belgeler artık Türkçe.",
+    "gelistirici": "Joonas \"Regalis\" Rikkonen",
+    "cikis": "2012",
+    "turler": [
+        "Korku",
+        "Hayatta Kalma",
+        "Birinci Şahıs"
+    ],
+    "aciklama": [
+        "SCP: Containment Breach, SCP Vakfı evreninde geçen bir hayatta kalma korku oyunu. Tesiste çıkan bir ihlalin ortasında kalıyorsun; kapılar, anahtarlar ve peşindeki SCP'lerle uğraşırken bir yandan da kayıtları okuyarak çıkışı arıyorsun.",
+        "Bu Türkçe yama; menüleri, ayarları, altyazıları, eşya adlarını, ölüm mesajlarını ve SCP-294 içecek metinlerini kapsıyor. Metin paketinde Türkçe karakterli sürümün yanında bir de ASCII yedek sürüm bulunuyor. Belgeler v2 paketiyle orijinal çözünürlüğe döndü; 42 oyun içi belge görseli eksiksiz görünüyor."
+    ],
+    "ozellikler": [
+        "Menü ve ayarlar",
+        "Altyazılar",
+        "Eşya adları",
+        "Ölüm mesajları",
+        "SCP-294 içecekleri",
+        "ASCII yedek sürüm",
+        "42 oyun içi belge"
+    ],
+    "kurulum": [
+        "Oyunu tamamen kapat ve `Data` klasörünün bir yedeğini al.",
+        "Metin yamasını indir. `Turkce\\Data` içindeki 5 INI dosyasını oyunun `Data` klasörüne çıkar ve var olan dosyaların üzerine yaz.",
+        "Harfler bozuk görünürse aynı işlemi `ASCII_Yedek\\Data` içindeki dosyalarla yap.",
+        "Belgeler (v2) paketini indir, içindeki görselleri `GFX\\items` klasörüne çıkar. Dosya adları oyuna hazırdır; ek işlem gerekmez.",
+        "Oyunu aç ve Ayarlar menüsünden dili Türkçe yap."
+    ],
+    "notlar": [
+        "v2 belge paketindeki dosya adları oyuna hazırdır; `_tr` eki yoktur.",
+        "Metin paketi 5 Türkçe ve 5 ASCII olmak üzere 10 INI dosyası içerir; ayrıntılar `OKU-BENI.txt` dosyasında.",
+        "Yama gayriresmî bir hayran çalışmasıdır; oyun güncellemelerinden sonra dosyaların üzerine yazılması gerekebilir."
+    ],
+    "istatistikler": [
+        {
+            "deger": "10 INI",
+            "etiket": "5 Türkçe + 5 ASCII"
+        },
+        {
+            "deger": "42 görsel",
+            "etiket": "v2 • orijinal boyut"
+        }
+    ],
+    "surum": "1.1.0",
+    "yamaKurulum": {
+        "SCP-CB-Turkce-Yama.zip": {
+            "hedef": "Data",
+            "kaynak": "Turkce/Data",
+            "haric": [
+                "OKU-BENI.txt"
+            ]
+        },
+        "SCP_Turkce_Gorseller_v2.zip": {
+            "hedef": "GFX/items"
+        }
     },
-    "SCP_Turkce_Gorseller_v2.zip": {
-      "hedef": "GFX/items"
-    }
-  },
-  "uyumluluk": {
-    "platform": "Steam (PC, Windows)",
-    "uyari": "Yama menü, altyazı ve belge dosyalarını değiştirir. Oyun güncellemesinden sonra dosyaların üzerine yazılması gerekebilir."
-  },
-  "degisiklikler": [
-    {
-      "surum": "1.1.0",
-      "tarih": "2026-12-06",
-      "maddeler": [
-        "Belgeler v2 paketi orijinal çözünürlükle yenilendi; görsellerin tamamı görünüyor.",
-        "Belge dosyalarındaki `_tr` eki kaldırıldı; kurulumda yeniden adlandırma gerekmiyor.",
-        "Metin paketinin ASCII yedek sürümü ve kurulum notları netleştirildi."
-      ]
+    "uyumluluk": {
+        "platform": "Steam (PC, Windows)",
+        "uyari": "Yama menü, altyazı ve belge dosyalarını değiştirir. Oyun güncellemesinden sonra dosyaların üzerine yazılması gerekebilir.",
+        "kontrol": "",
+        "surum": "SCP: Containment Breach 1.6.4"
     },
-    {
-      "surum": "1.0.0",
-      "tarih": "2026-12-05",
-      "maddeler": [
-        "Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri Türkçeye çevrildi.",
-        "42 oyun içi belge görseli Türkçeye çevrildi."
-      ]
-    }
-  ],
-  "oneCikanYama": "SCP-CB-Turkce-Yama.zip",
-  "gizliYamalar": ["SCP_Turkce_Belgeler_Yama.zip"],
-  "hariciYamalar": {
-    "SCP-CB-Turkce-Yama.zip": {
-      "url": "https://github.com/YakupAkn/yamalik/releases/download/scp-cb-v1.1.0/SCP-CB-Turkce-Yama.zip",
-      "sha256": "a46c2937c8bed4551c409eb1cd4ee247257b72473b5da0e0f421a3f6b990c209"
+    "degisiklikler": [
+        {
+            "surum": "1.1.0",
+            "tarih": "2026-12-06",
+            "maddeler": [
+                "Belgeler v2 paketi orijinal çözünürlükle yenilendi; görsellerin tamamı görünüyor.",
+                "Belge dosyalarındaki `_tr` eki kaldırıldı; kurulumda yeniden adlandırma gerekmiyor.",
+                "Metin paketinin ASCII yedek sürümü ve kurulum notları netleştirildi."
+            ]
+        },
+        {
+            "surum": "1.0.0",
+            "tarih": "2026-12-05",
+            "maddeler": [
+                "Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri Türkçeye çevrildi.",
+                "42 oyun içi belge görseli Türkçeye çevrildi."
+            ]
+        }
+    ],
+    "oneCikanYama": "SCP-CB-Turkce-Yama.zip",
+    "gizliYamalar": [
+        "SCP_Turkce_Belgeler_Yama.zip"
+    ],
+    "hariciYamalar": {
+        "SCP-CB-Turkce-Yama.zip": {
+            "url": "https://github.com/YakupAkn/yamalik/releases/download/scp-cb-v1.1.0/SCP-CB-Turkce-Yama.zip",
+            "sha256": "a46c2937c8bed4551c409eb1cd4ee247257b72473b5da0e0f421a3f6b990c209"
+        },
+        "SCP_Turkce_Gorseller_v2.zip": {
+            "url": "https://github.com/YakupAkn/yamalik/releases/download/scp-cb-v1.1.0/SCP_Turkce_Gorseller_v2.zip",
+            "sha256": "f5620acc59a9bea65d7bbfc2bf9c876e11312b716d7887c1fb8ae3b7a08ffd42"
+        }
     },
-    "SCP_Turkce_Gorseller_v2.zip": {
-      "url": "https://github.com/YakupAkn/yamalik/releases/download/scp-cb-v1.1.0/SCP_Turkce_Gorseller_v2.zip",
-      "sha256": "f5620acc59a9bea65d7bbfc2bf9c876e11312b716d7887c1fb8ae3b7a08ffd42"
+    "yamaAdlari": {
+        "SCP-CB-Turkce-Yama.zip": "Metinler",
+        "SCP_Turkce_Gorseller_v2.zip": "Belgeler (v2)"
+    },
+    "yamaAciklamalari": {
+        "SCP-CB-Turkce-Yama.zip": "Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri; Türkçe + ASCII sürüm.",
+        "SCP_Turkce_Gorseller_v2.zip": "Orijinal çözünürlükte 42 belge görseli; dosya adları oyuna hazır."
+    },
+    "platformlar": [
+        "PC"
+    ],
+    "destek": {
+        "arayuz": "?ngilizce",
+        "altyazi": "?ngilizce",
+        "dublaj": "?ngilizce",
+        "fanYama": true,
+        "fanArayuz": true,
+        "fanAltyazi": true,
+        "fanDublaj": false
     }
-  },
-  "yamaAdlari": {
-    "SCP-CB-Turkce-Yama.zip": "Metinler",
-    "SCP_Turkce_Gorseller_v2.zip": "Belgeler (v2)"
-  },
-  "yamaAciklamalari": {
-    "SCP-CB-Turkce-Yama.zip": "Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri; Türkçe + ASCII sürüm.",
-    "SCP_Turkce_Gorseller_v2.zip": "Orijinal çözünürlükte 42 belge görseli; dosya adları oyuna hazır."
-  }
 }

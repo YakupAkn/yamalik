@@ -1,0 +1,298 @@
+/* Destek / yardım merkezi — koyu mor tema */
+
+body[data-page="destek"] {
+  background:
+    radial-gradient(900px 520px at 50% -80px, #4b2a7a 0%, rgba(75, 42, 122, 0) 62%),
+    radial-gradient(720px 420px at 100% 10%, rgba(102, 192, 244, .08), transparent 60%),
+    linear-gradient(180deg, #1a1230 0%, #140f26 42%, #100b1e 100%);
+  color: #e9e4f4;
+}
+
+body[data-page="destek"] .site-header {
+  background: rgba(20, 15, 38, .9);
+  border-bottom-color: #2c2246;
+}
+
+body[data-page="destek"] .site-footer {
+  border-top-color: #2c2246;
+  color: #9c92b5;
+}
+
+.destek-page { padding-bottom: 64px; }
+
+.destek-hero {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 64px 0 28px;
+  text-align: center;
+}
+
+.destek-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  border: 1px solid #4a3a6b;
+  border-radius: 99px;
+  background: rgba(143, 123, 255, .1);
+  color: #c4b5ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.destek-hero h1 {
+  margin: 0 auto 16px;
+  max-width: 780px;
+  font-size: clamp(30px, 4.6vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  color: #fff;
+}
+
+.destek-hero h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, #b8aaff, #6fe3d5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.destek-lead {
+  max-width: 620px;
+  margin: 0 auto 28px;
+  color: #b3a8cb;
+  font-size: 15px;
+}
+
+.destek-arama {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 720px;
+  height: 66px;
+  margin: 0 auto;
+  padding: 0 20px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid #4a3a6b;
+  border-radius: 10px;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.destek-arama:focus-within {
+  border-color: #a08cff;
+  background: rgba(255, 255, 255, .09);
+}
+
+.destek-arama svg {
+  flex: 0 0 auto;
+  color: #8f82ad;
+}
+
+.destek-arama input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.destek-arama input::placeholder { color: #a79eb0; }
+.destek-arama input::-webkit-search-cancel-button { appearance: none; }
+
+.destek-arama button {
+  flex: 0 0 auto;
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 7px;
+  background: #8f7bff;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.destek-arama button:hover { background: #a08cff; }
+
+.destek-alt-link {
+  margin: 18px 0 0;
+  color: #9c92b5;
+  font-size: 13px;
+}
+
+.destek-alt-link a { color: #b8aaff; }
+
+.destek-sss {
+  max-width: 900px;
+  margin: 28px auto 0;
+}
+
+.destek-sss-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.destek-sss-head h2 {
+  margin: 0;
+  font-size: 23px;
+  letter-spacing: -.02em;
+  color: #fff;
+}
+
+.destek-meta {
+  color: #9c92b5;
+  font-size: 12.5px;
+}
+
+.destek-filtre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.destek-filtre button {
+  padding: 7px 14px;
+  border: 1px solid #3d3059;
+  border-radius: 99px;
+  background: transparent;
+  color: #b3a8cb;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.destek-filtre button:hover { border-color: #6a56a0; color: #fff; }
+
+.destek-filtre button.aktif {
+  background: #8f7bff;
+  border-color: #8f7bff;
+  color: #fff;
+}
+
+.destek-filtre button span {
+  margin-left: 5px;
+  opacity: .7;
+  font-weight: 600;
+}
+
+.destek-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.destek-liste details {
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid #33284d;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.destek-liste details:hover { border-color: #4a3a6b; }
+.destek-liste details[open] { border-color: #6a56a0; background: rgba(255, 255, 255, .05); }
+
+.destek-liste summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  color: #f1edfa;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+
+.destek-liste summary::-webkit-details-marker { display: none; }
+
+.destek-liste summary::after {
+  content: "+";
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: #a08cff;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.destek-liste details[open] summary::after { content: "−"; }
+
+.destek-liste .soru-kategori {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(143, 123, 255, .14);
+  color: #c0b2ff;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.destek-liste .soru-metin { min-width: 0; }
+
+.destek-liste details p {
+  margin: 0;
+  padding: 0 20px 18px;
+  color: #bdb2d2;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.destek-liste details p a { color: #b8aaff; text-decoration: underline; }
+.destek-liste details p code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #241b3a;
+  color: #e3d9ff;
+  font-size: 12.5px;
+}
+
+.destek-bos {
+  padding: 42px 18px;
+  border: 1px dashed #4a3a6b;
+  border-radius: 10px;
+  color: #b3a8cb;
+  text-align: center;
+  font-size: 14px;
+}
+
+.destek-bos b { color: #fff; }
+
+.destek-not {
+  max-width: 760px;
+  margin: 34px auto 0;
+  padding: 18px 20px;
+  border: 1px solid #33284d;
+  border-radius: 10px;
+  background: rgba(143, 123, 255, .06);
+  color: #b3a8cb;
+  font-size: 13px;
+  text-align: center;
+}
+
+.destek-not a { color: #b8aaff; }
+
+@media (max-width: 620px) {
+  .destek-hero { padding-top: 42px; }
+  .destek-arama { height: 58px; padding: 0 14px; gap: 9px; }
+  .destek-arama button { padding: 8px 14px; }
+  .destek-liste summary { padding: 14px 15px; font-size: 14px; gap: 8px; }
+  .destek-liste details p { padding: 0 15px 16px; }
+  .destek-liste .soru-kategori { display: none; }
+}

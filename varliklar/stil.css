@@ -714,6 +714,21 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
 .search-input-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(102, 192, 244, .18); }
 .result-meta { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
 
+.search-tipleri { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.search-tipleri button {
+  padding: 6px 13px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.search-tipleri button:hover { border-color: #3d6a8c; color: #cfe2f0; }
+.search-tipleri button.aktif { background: var(--accent); border-color: var(--accent); color: #0d1a25; }
+
 #search-results {
   display: flex;
   flex-direction: column;
@@ -1252,3 +1267,12 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
 .faq summary::before { content: "+ "; color: var(--accent); font-weight: 800; }
 .faq details[open] summary::before { content: "− "; }
 .faq p { margin: 8px 0 0; color: #b6c5d2; font-size: 13.5px; }
+
+/* ---------- Türkçe destek durumu ---------- */
+.dil-etiket { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+.dil-etiket.tr { background: #1e3a29; border: 1px solid #2f6b46; color: #b8f5cf; }
+.dil-etiket.en { background: #202b35; border: 1px solid #34495a; color: #a9bccb; }
+.dil-etiket.yok { background: #3a1c18; border: 1px solid #643029; color: #e6b6ae; }
+.fan-durum { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 800; }
+.fan-durum.var { background: #13293a; border: 1px solid #305a75; color: #cfe9fb; }
+.fan-durum.yok { background: #202b35; border: 1px solid #34495a; color: #8f98a0; }

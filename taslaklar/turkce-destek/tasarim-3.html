@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasarım 3 — Karşılaştırma Tablosu | Türkçe Destek Veritabanı</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffefb;
+    --ink: #1e2a32;
+    --muted: #6d7c86;
+    --line: #e0dbd1;
+    --blue: #1769aa;
+    --blue-soft: #e7f1fa;
+    --green: #2f7d4f;
+    --green-soft: #e3f3e9;
+    --amber: #9a6a10;
+    --amber-soft: #fbf0d5;
+    --red: #a8443a;
+    --red-soft: #f9e6e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 14px/1.55 "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  a { color: var(--blue); text-decoration: none; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 22px; }
+
+  header { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 14px; min-height: 60px; }
+  .mark { font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+  .mark span { color: var(--blue); }
+  .bar .label { font-size: 11px; color: var(--muted); border: 1px solid var(--line); padding: 3px 9px; border-radius: 99px; background: #faf8f3; }
+  .bar .spacer { flex: 1; }
+  .bar .date { font-size: 12px; color: var(--muted); }
+
+  .intro { padding: 34px 0 24px; }
+  .intro h1 { margin: 0 0 8px; font-size: clamp(26px, 3.5vw, 38px); letter-spacing: -.03em; }
+  .intro p { margin: 0; color: var(--muted); max-width: 680px; font-size: 15px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+  .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; }
+  .stat span { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; }
+  .stat.resmi b { color: var(--green); }
+  .stat.fan b { color: var(--blue); }
+  .stat.yok b { color: var(--red); }
+  .stat.dublaj b { color: var(--amber); }
+
+  .table-card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 34px; box-shadow: 0 10px 30px rgba(38, 31, 18, .05); }
+  .table-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .table-head h2 { margin: 0; font-size: 16px; }
+  .table-head input { margin-left: auto; border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; font-size: 13px; outline: none; background: #fff; width: 240px; color: var(--ink); }
+  .table-head input:focus { border-color: var(--blue); }
+
+  .scroller { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 900px; }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #f8f5ee;
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+    z-index: 2;
+  }
+  thead th.grup { border-left: 1px solid var(--line); }
+  thead th.oyun-bas { text-align: left; padding-left: 16px; z-index: 3; }
+  tbody td { border-bottom: 1px solid #eee9df; padding: 10px 8px; text-align: center; font-size: 13px; }
+  tbody tr:hover td { background: #fbf8f1; }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  .oyun { position: sticky; left: 0; background: var(--paper); text-align: left !important; padding: 9px 16px !important; min-width: 270px; border-right: 1px solid var(--line); z-index: 1; }
+  tbody tr:hover .oyun { background: #fbf8f1; }
+  .oyun-in { display: flex; align-items: center; gap: 11px; }
+  .oyun img { width: 66px; aspect-ratio: 16/10; object-fit: cover; border-radius: 4px; flex: 0 0 66px; }
+  .oyun b { display: block; font-size: 13.5px; color: var(--ink); line-height: 1.3; }
+  .oyun small { display: block; color: var(--muted); font-size: 10.5px; margin-top: 2px; }
+
+  .yes, .no, .half { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 800; }
+  .yes { background: var(--green-soft); color: var(--green); }
+  .no { background: #f0ece5; color: #b0aaa0; }
+  .half { background: var(--amber-soft); color: var(--amber); }
+
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+  .pill.tam { background: var(--green-soft); color: var(--green); }
+  .pill.kismi { background: var(--amber-soft); color: var(--amber); }
+  .pill.yok { background: #f0ece5; color: #8b857b; }
+  .pill.devam { background: var(--blue-soft); color: var(--blue); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11.5px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+  .design-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 16px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .design-nav a { padding: 4px 9px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: var(--paper); }
+  .design-nav a.active { color: #fff; background: var(--blue); border-color: var(--blue); }
+
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .table-head input { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="mark">Türkçe<span>Destek</span></div>
+    <span class="label">Tasarım 3 · Karşılaştırma Tablosu</span>
+    <div class="spacer"></div>
+    <span class="date">Güncelleme: 08.12.2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Türkçe desteği tek bakışta karşılaştır.</h1>
+    <p>Oyunları platform, arayüz, altyazı, dublaj ve fan yama durumuna göre yan yana incele. Veri odaklı, hızlı okunabilir bir tablo düzeni.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat resmi"><b id="s-resmi">0</b><span>Resmî Türkçe</span></div>
+    <div class="stat fan"><b id="s-fan">0</b><span>Fan Yama</span></div>
+    <div class="stat dublaj"><b id="s-dublaj">0</b><span>Dublaj</span></div>
+    <div class="stat yok"><b id="s-yok">0</b><span>Destek Yok</span></div>
+  </section>
+
+  <div class="table-card">
+    <div class="table-head">
+      <h2>Oyun karşılaştırma tablosu</h2>
+      <input type="search" id="arama" placeholder="Tabloda ara…">
+    </div>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th class="oyun-bas">Oyun</th>
+            <th class="grup">PC</th>
+            <th>PlayStation</th>
+            <th>Xbox</th>
+            <th>Switch</th>
+            <th class="grup">Arayüz</th>
+            <th>Altyazı</th>
+            <th>Dublaj</th>
+            <th class="grup">Fan Yama</th>
+          </tr>
+        </thead>
+        <tbody id="govde"></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><i class="yes">✓</i> Destekliyor</span>
+      <span><i class="no">–</i> Desteklemiyor</span>
+      <span><i class="half">~</i> Kısmi / platforma göre değişir</span>
+      <span class="pill tam">Tam yama</span>
+      <span class="pill kismi">Kısmi yama</span>
+      <span class="pill yok">Yama yok</span>
+    </div>
+  </div>
+
+  <nav class="design-nav">
+    <span>Tasarımlar:</span>
+    <a href="tasarim-1.html">1 · Koyu Katalog</a>
+    <a href="tasarim-2.html">2 · Kart Galerisi</a>
+    <a href="tasarim-3.html" class="active">3 · Karşılaştırma Tablosu</a>
+    <a href="tasarim-4.html">4 · Oyun Detayı</a>
+    <a href="tasarim-5.html">5 · Kompakt Keşif</a>
+    <a href="index.html">Tüm tasarımlar</a>
+  </nav>
+</main>
+
+<script src="ornek-veri.js"></script>
+<script>
+(function () {
+  const govde = document.getElementById('govde');
+  const arama = document.getElementById('arama');
+
+  function varMi(evet) {
+    return evet ? '<i class="yes">✓</i>' : '<i class="no">–</i>';
+  }
+  function platform(o, ad) {
+    return o.platformlar.includes(ad) ? '<i class="yes">✓</i>' : '<i class="no">–</i>';
+  }
+  function fanPill(d) {
+    const etiket = { tam: 'Tam yama', kismi: 'Kısmi yama', yok: 'Yok', devam: 'Devam ediyor' };
+    return '<span class="pill ' + d + '">' + etiket[d] + '</span>';
+  }
+
+  function sayilar() {
+    const o = TD_VERI.oyunlar;
+    document.getElementById('s-resmi').textContent = o.filter(function (x) { return x.resmi.arayuz || x.resmi.altyazi || x.resmi.dublaj; }).length;
+    document.getElementById('s-fan').textContent = o.filter(function (x) { return x.fan.durum === 'tam' || x.fan.durum === 'kismi' || x.fan.durum === 'devam'; }).length;
+    document.getElementById('s-dublaj').textContent = o.filter(function (x) { return x.resmi.dublaj; }).length;
+    document.getElementById('s-yok').textContent = o.filter(function (x) { return !x.resmi.arayuz && !x.resmi.altyazi && !x.resmi.dublaj && x.fan.durum === 'yok'; }).length;
+  }
+
+  function ciz() {
+    const q = arama.value.trim().toLocaleLowerCase('tr-TR');
+    const oyunlar = TD_VERI.oyunlar.filter(function (o) {
+      return !q || (o.ad + ' ' + o.gelistirici + ' ' + o.tur).toLocaleLowerCase('tr-TR').includes(q);
+    });
+
+    if (!oyunlar.length) {
+      govde.innerHTML = '<tr><td colspan="9" style="padding:30px;color:#8b857b">Eşleşen oyun yok.</td></tr>';
+      return;
+    }
+
+    govde.innerHTML = oyunlar.map(function (o) {
+      return (
+        '<tr>' +
+          '<td class="oyun"><div class="oyun-in">' +
+            '<img src="' + o.kapak + '" alt="">' +
+            '<div><b>' + o.ad + '</b><small>' + o.yil + ' · ' + o.gelistirici + ' · ' + o.tur + '</small></div>' +
+          '</div></td>' +
+          '<td>' + platform(o, 'PC') + '</td>' +
+          '<td>' + platform(o, 'PlayStation') + '</td>' +
+          '<td>' + platform(o, 'Xbox') + '</td>' +
+          '<td>' + platform(o, 'Switch') + '</td>' +
+          '<td style="border-left:1px solid #eee9df">' + varMi(o.resmi.arayuz) + '</td>' +
+          '<td>' + varMi(o.resmi.altyazi) + '</td>' +
+          '<td>' + varMi(o.resmi.dublaj) + '</td>' +
+          '<td style="border-left:1px solid #eee9df">' + fanPill(o.fan.durum) + '</td>' +
+        '</tr>'
+      );
+    }).join('');
+  }
+
+  arama.addEventListener('input', ciz);
+  sayilar();
+  ciz();
+})();
+</script>
+</body>
+</html>

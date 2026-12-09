@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türkçe Destek Veritabanı — 5 Tasarım</title>
+<style>
+  :root {
+    --bg: #0d1020;
+    --panel: #151a2e;
+    --line: #29304a;
+    --text: #dce2f5;
+    --muted: #8b93ad;
+    --violet: #8f7bff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 14px/1.6 "Segoe UI", system-ui, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(143, 123, 255, .18), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, rgba(79, 209, 197, .1), transparent 55%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  header { padding: 30px 0 10px; display: flex; align-items: center; gap: 12px; }
+  .mark { font-weight: 900; letter-spacing: .1em; font-size: 14px; }
+  .mark span { color: var(--violet); }
+  .pill { font-size: 10.5px; color: #c9c2ff; border: 1px solid #3b3663; background: #1d1a35; padding: 3px 9px; border-radius: 99px; }
+  header .spacer { flex: 1; }
+  header .note { color: var(--muted); font-size: 11.5px; }
+
+  .hero { padding: 48px 0 34px; border-bottom: 1px solid var(--line); }
+  .hero h1 { margin: 0 0 10px; font-size: clamp(32px, 5vw, 56px); line-height: 1.03; letter-spacing: -.045em; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, #b8aaff, #6fe3d5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin: 0; color: var(--muted); max-width: 640px; font-size: 15px; }
+  .hero .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; color: var(--muted); font-size: 11.5px; }
+  .hero .legend b { color: #cfd6ea; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; padding: 28px 0 40px; }
+  .card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--panel), #111527);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .card::before { content: ""; position: absolute; top: -60px; right: -40px; width: 170px; height: 170px; border-radius: 50%; background: var(--glow, rgba(143, 123, 255, .25)); filter: blur(50px); }
+  .card:hover { transform: translateY(-4px); border-color: #46527a; }
+  .card .no { position: relative; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--accent, var(--violet)); }
+  .card h2 { position: relative; margin: 8px 0 6px; font-size: 21px; letter-spacing: -.025em; }
+  .card p { position: relative; margin: 0 0 14px; color: var(--muted); font-size: 12.5px; }
+  .card ul { position: relative; margin: 0 0 20px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 5px; }
+  .card li { font-size: 10.5px; color: #b9c0d8; border: 1px solid #303855; background: #191e33; padding: 2px 7px; border-radius: 4px; }
+  .card .open { position: relative; margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--accent, var(--violet)); }
+  .card .open::after { content: "→"; transition: transform .15s ease; }
+  .card:hover .open::after { transform: translateX(4px); }
+
+  .card.c1 { --accent: #66c0f4; --glow: rgba(102, 192, 244, .25); }
+  .card.c2 { --accent: #4fd1c5; --glow: rgba(79, 209, 197, .25); }
+  .card.c3 { --accent: #e5b958; --glow: rgba(229, 185, 88, .22); }
+  .card.c4 { --accent: #b9e34a; --glow: rgba(185, 227, 74, .22); }
+  .card.c5 { --accent: #a08cff; --glow: rgba(160, 140, 255, .28); }
+
+  .foot { border-top: 1px solid var(--line); padding: 18px 0 36px; color: var(--muted); font-size: 11.5px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+  .foot code { background: #191e33; border: 1px solid #303855; padding: 1px 6px; border-radius: 4px; color: #c9c2ff; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="mark">YAMALIK<span>·LAB</span></div>
+    <span class="pill">Türkçe Destek Veritabanı</span>
+    <div class="spacer"></div>
+    <span class="note">Tasarım önizlemeleri · 08.12.2026</span>
+  </header>
+
+  <section class="hero">
+    <h1>Tek veri, <em>beş farklı</em> tasarım.</h1>
+    <p>Türkçe destek veritabanı için hazırlanan geçici tasarım denemeleri. Hepsi aynı örnek veriyi kullanıyor; amaç yön, yoğunluk ve kullanım hissini karşılaştırmak.</p>
+    <div class="legend">
+      <span><b>Ortak veri:</b> oyun, platform, arayüz, altyazı, dublaj, fan yama</span>
+      <span><b>Not:</b> Tüm içerik temsili örnek veridir.</span>
+    </div>
+  </section>
+
+  <section class="grid">
+    <a class="card c1" href="tasarim-1.html">
+      <span class="no">TASARIM 01</span>
+      <h2>Koyu Katalog</h2>
+      <p>Sol filtre paneli, sağda satır satır oyun listesi. Mevcut koyu Yamalık görünümüne en yakın, bilgi yoğun seçenek.</p>
+      <ul><li>Filtre paneli</li><li>Satır listesi</li><li>Dil rozetleri</li><li>Durum etiketi</li></ul>
+      <span class="open">Tasarımı aç</span>
+    </a>
+
+    <a class="card c2" href="tasarim-2.html">
+      <span class="no">TASARIM 02</span>
+      <h2>Kart Galerisi</h2>
+      <p>Kapak görsellerinin öne çıktığı kart ızgarası. Keşfetmeye ve görsel taramaya uygun, modern mağaza hissi.</p>
+      <ul><li>Kart ızgarası</li><li>Filtre çipleri</li><li>Dil göstergesi</li><li>Hover efekti</li></ul>
+      <span class="open">Tasarımı aç</span>
+    </a>
+
+    <a class="card c3" href="tasarim-3.html">
+      <span class="no">TASARIM 03</span>
+      <h2>Karşılaştırma Tablosu</h2>
+      <p>Açık tema, veri odaklı tablo. Platform ve dil desteğini yan yana görmek için en okunaklı seçenek.</p>
+      <ul><li>Açık tema</li><li>Sticky tablo</li><li>Platform matrisi</li><li>Özet sayılar</li></ul>
+      <span class="open">Tasarımı aç</span>
+    </a>
+
+    <a class="card c4" href="tasarim-4.html">
+      <span class="no">TASARIM 04</span>
+      <h2>Oyun Detayı</h2>
+      <p>Tek oyun odaklı sinematik sayfa. Arayüz, altyazı, dublaj ve fan yama durumunu büyük bloklarla anlatır.</p>
+      <ul><li>Hero kapak</li><li>Durum kartları</li><li>Yama bilgisi</li><li>Kurulum adımları</li></ul>
+      <span class="open">Tasarımı aç</span>
+    </a>
+
+    <a class="card c5" href="tasarim-5.html">
+      <span class="no">TASARIM 05</span>
+      <h2>Kompakt Keşif</h2>
+      <p>Mobil öncelikli uygulama hissi. Canlı arama, segment filtreleri ve küçük satırlarla hızlı gezinme.</p>
+      <ul><li>Mobil öncelikli</li><li>Canlı arama</li><li>Segment filtre</li><li>Alt menü</li></ul>
+      <span class="open">Tasarımı aç</span>
+    </a>
+  </section>
+
+  <footer class="foot">
+    <span>Geçici taslak klasörü: <code>taslaklar/turkce-destek/</code></span>
+    <span>Ortak veri: <code>ornek-veri.js</code> · Bu klasör siteye dahil değildir.</span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Derleme ciktilari
+Yamalik.exe
+Yamalik.Tests.exe
+*.pdb
+
+# Gelistirme yardimcilari
+deneme-oyun/
+kesit.ps1
+pencere-kesit.ps1
+
+# Cop
+*.user
+*.suo
+.vs/
