@@ -290,7 +290,7 @@ function Get-GameDetailHtml($game, [string]$kok) {
 
     $patches = @($game.yamalar)
     if ($patches.Count) {
-        [void]$sb.AppendLine('        <div class="dl-list">')
+        [void]$sb.AppendLine('        <div class="dl-list" id="indir">')
         foreach ($patch in $patches) {
             [void]$sb.AppendLine('          <div class="download-card">')
             [void]$sb.AppendLine('            <h3>' + (Html ([string]$patch.ad)) + '</h3>')
@@ -443,12 +443,28 @@ function Get-DownloadStatic($game, $patch, [string]$kok) {
     }
 }
 
+function Get-CeviriDurumu($game) {
+    $d = $game.destek
+    if (-not $d) { return '' }
+    $fan = $false
+    if ($null -ne $d.fanYama) { $fan = [bool]$d.fanYama }
+    elseif (@($game.yamalar).Count -gt 0) { $fan = $true }
+    if (-not $fan) { return '' }
+    $parts = @()
+    if ($d.fanArayuz -ne $null -and [bool]$d.fanArayuz) { $parts += 'arayüz' }
+    if ($d.fanAltyazi -ne $null -and [bool]$d.fanAltyazi) { $parts += 'altyazı' }
+    if ($d.fanDublaj -ne $null -and [bool]$d.fanDublaj) { $parts += 'dublaj' }
+    if (-not $parts.Count) { return 'Türkçe yama' }
+    return 'Türkçe ' + ($parts -join ' + ')
+}
+
 function Get-GameCardHtml($game, [string]$kok) {
     $sb = New-Object System.Text.StringBuilder
     [void]$sb.AppendLine('<article class="game-card">')
     [void]$sb.AppendLine('  <a class="card-cover" href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">')
     if ($game.kapak) {
-        [void]$sb.AppendLine('    <img src="' + $kok + (Html ([string]$game.kapak)) + '" alt="' + (Html ($game.ad + ' kapak görseli')) + '" loading="lazy">')
+        [void]$sb.AppendLine('    <img class="card-bg" src="' + $kok + (Html ([string]$game.kapak)) + '" alt="" aria-hidden="true" loading="lazy">')
+        [void]$sb.AppendLine('    <img class="card-art" src="' + $kok + (Html ([string]$game.kapak)) + '" alt="' + (Html ($game.ad + ' kapak görseli')) + '" loading="lazy">')
     }
     if ($game.etiket) {
         [void]$sb.AppendLine('    <span class="card-badge">' + (Html ([string]$game.etiket)) + '</span>')
@@ -456,14 +472,16 @@ function Get-GameCardHtml($game, [string]$kok) {
     [void]$sb.AppendLine('  </a>')
     [void]$sb.AppendLine('  <div class="card-body">')
     [void]$sb.AppendLine('    <h3 class="card-title"><a href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">' + (Html ([string]$game.ad)) + '</a></h3>')
+    $durum = Get-CeviriDurumu $game
+    if ($durum) { [void]$sb.AppendLine('    <p class="card-status">' + (Html $durum) + '</p>') }
+    $patchCount = @($game.yamalar).Count
     $meta = New-Object System.Text.StringBuilder
-    foreach ($tur in @($game.turler)) {
+    $tagLimit = if ($patchCount -gt 1) { 2 } else { 3 }
+    foreach ($tur in @($game.turler | Select-Object -First $tagLimit)) {
         if ($tur) { [void]$meta.Append('<span class="tag">' + (Html ([string]$tur)) + '</span>') }
     }
-    if ($game.surum) { [void]$meta.Append('<span class="tag">v' + (Html ([string]$game.surum)) + '</span>') }
-    $patchCount = @($game.yamalar).Count
-    [void]$meta.Append('<span class="tag">' + $patchCount + ' indirme</span>')
-    [void]$sb.AppendLine('    <div class="card-meta">' + $meta.ToString() + '</div>')
+    if ($patchCount -gt 1) { [void]$meta.Append('<span class="tag">' + $patchCount + ' paket</span>') }
+    if ($meta.Length) { [void]$sb.AppendLine('    <div class="card-meta">' + $meta.ToString() + '</div>') }
     if ($game.kisa) {
         [void]$sb.AppendLine('    <p class="card-desc">' + (Html ([string]$game.kisa)) + '</p>')
     }
@@ -471,7 +489,14 @@ function Get-GameCardHtml($game, [string]$kok) {
     [void]$sb.AppendLine('      <a class="btn btn-ghost btn-sm" href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">Detay</a>')
     if ($patchCount) {
         $first = @($game.yamalar)[0]
-        [void]$sb.AppendLine('      <a class="btn btn-primary btn-sm" href="' + $kok + (Html (SafeHref ([string]$first.sayfa) '')) + '" title="' + (Html ([string]$first.ad)) + '">İndir</a>')
+        if ($patchCount -gt 1) {
+            $href = $kok + 'oyun/' + (Html ([string]$game.slug)) + '/#indir'
+            $title = $patchCount.ToString() + ' paket: ' + [string]$first.ad
+        } else {
+            $href = $kok + (Html (SafeHref ([string]$first.sayfa) ''))
+            $title = [string]$first.ad
+        }
+        [void]$sb.AppendLine('      <a class="btn btn-primary btn-sm" href="' + $href + '" title="' + (Html $title) + '">İndir</a>')
     }
     [void]$sb.AppendLine('    </div>')
     [void]$sb.AppendLine('  </div>')

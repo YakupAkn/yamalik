@@ -198,6 +198,19 @@
     if (wrap.childNodes.length) parent.appendChild(wrap);
   }
 
+  // Kapsam verisinden (destek alanları) okunabilir çeviri durumu üretir.
+  // Yalnızca mevcut veri kullanılır; uydurma bilgi eklenmez.
+  function ceviriDurumu(game) {
+    const d = destekOf(game);
+    if (!d.fanYama) return '';
+    const parts = [];
+    if (d.fanArayuz) parts.push('arayüz');
+    if (d.fanAltyazi) parts.push('altyazı');
+    if (d.fanDublaj) parts.push('dublaj');
+    if (!parts.length) return 'Türkçe yama';
+    return 'Türkçe ' + parts.join(' + ');
+  }
+
   function gameCard(game) {
     const card = el('article', 'game-card');
     const coverLink = el('a', 'card-cover');
@@ -205,7 +218,12 @@
 
     const cover = coverOf(game);
     if (cover) {
-      const img = el('img');
+      const bg = el('img', 'card-bg');
+      bg.src = cover;
+      bg.alt = '';
+      bg.setAttribute('aria-hidden', 'true');
+      coverLink.appendChild(bg);
+      const img = el('img', 'card-art');
       img.src = cover;
       img.alt = game.ad + ' kapak görseli';
       img.loading = 'lazy';
@@ -221,12 +239,15 @@
     title.appendChild(titleLink);
     body.appendChild(title);
 
+    const durum = ceviriDurumu(game);
+    if (durum) body.appendChild(el('p', 'card-status', durum));
+
+    const patches = Array.isArray(game.yamalar) ? game.yamalar : [];
     const meta = el('div', 'card-meta');
-    addTags(meta, game.turler, 3);
-    if (game.surum) meta.appendChild(el('span', 'tag', 'v' + game.surum));
-    const patchCount = Array.isArray(game.yamalar) ? game.yamalar.length : 0;
-    meta.appendChild(el('span', 'tag', patchCount + ' indirme'));
-    body.appendChild(meta);
+    // En fazla 3 etiket: paket sayısı etiketi varsa türlerden 2 tanesi gösterilir.
+    addTags(meta, game.turler, patches.length > 1 ? 2 : 3);
+    if (patches.length > 1) meta.appendChild(el('span', 'tag', patches.length + ' paket'));
+    if (meta.childNodes.length) body.appendChild(meta);
 
     if (game.kisa) body.appendChild(el('p', 'card-desc', game.kisa));
     addStats(body, game.istatistikler, 2);
@@ -236,11 +257,15 @@
     detail.href = detailHref(game.slug);
     foot.appendChild(detail);
 
-    const patches = Array.isArray(game.yamalar) ? game.yamalar : [];
     if (patches.length) {
       const download = el('a', 'btn btn-primary btn-sm', 'İndir');
-      download.href = downloadHref(game.slug, patches[0]);
-      download.title = patches[0].ad || 'Yamayı indir';
+      // Birden fazla paket varsa detay sayfasındaki paket listesine götür.
+      download.href = patches.length > 1
+        ? detailHref(game.slug) + '#indir'
+        : downloadHref(game.slug, patches[0]);
+      download.title = patches.length > 1
+        ? patches.length + ' paket: ' + (patches[0].ad || 'Yama')
+        : (patches[0].ad || 'Yamayı indir');
       foot.appendChild(download);
     }
     body.appendChild(foot);
@@ -1018,6 +1043,7 @@
     const patches = Array.isArray(game.yamalar) ? game.yamalar : [];
     if (patches.length) {
       const downloads = el('div');
+      downloads.id = 'indir';
       patches.forEach(function (patch) {
         const card = el('div', 'download-card');
         card.appendChild(el('h3', null, patch.ad || patch.dosya || 'Yama'));

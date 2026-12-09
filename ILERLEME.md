@@ -128,3 +128,30 @@ Değişen dosyalar: `varliklar/stil.css`,
 
 Test sonucu: Kontrol betiği geçti; font yüklendi, taşma yok. Görüntüler
 `tests/ekran/adim07/`.
+
+## Adım 08 — Oyun kartı
+
+Yapılan iş: Kart düzeni yenilendi.
+
+- Dikey kapak: `aspect-ratio: 4/5`. Yatay kapak görselleri kırpılmadan
+  `object-fit: contain` ile ortalanıyor; arkada aynı görselin bulanık,
+  karartılmış kopyası (`card-bg`) dolgu olarak duruyor.
+- Oyun adı kart başlığı olarak kaldı; altına yalnızca mevcut `destek`
+  verisinden üretilen çeviri durumu satırı geldi (ör. "Türkçe arayüz +
+  altyazı"). Veri yoksa satır hiç basılmıyor.
+- Etiketler en fazla 3: paket sayısı etiketi varsa türlerden 2 tanesi
+  gösteriliyor. Birden fazla paket varsa "2 paket" yazılıyor; tek pakette
+  paket etiketi yok. Eski "N indirme" ifadesi kaldırıldı.
+- Birden fazla paketli oyunda karttaki "İndir" artık detay sayfasındaki
+  paket listesine gidiyor (`oyun/<slug>/#indir`). Bağlantı hedefi hem
+  statik üretimde (`dizin-olustur.ps1`) hem JS kart üretiminde
+  (`varliklar/site.js`) aynı. Paket listesine `id="indir"` eklendi ve
+  yapışkan başlık altında kalmasın diye `scroll-margin-top` verildi.
+
+Değişen dosyalar: `dizin-olustur.ps1`, `varliklar/site.js`,
+`varliklar/stil.css`, üretilen sayfalar (`index.html`,
+`oyun/*/index.html`, `veriler/*.json`, `feed.xml`, `sitemap.xml`),
+`ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 3 genişlik). `node --check
+varliklar/site.js` temiz. Görüntüler `tests/ekran/adim08/`.

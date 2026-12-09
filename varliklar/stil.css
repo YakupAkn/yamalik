@@ -130,6 +130,7 @@
   --shadow-50: rgba(0, 0, 0, .5);
   --shadow-60: rgba(0, 0, 0, .6);
   --shadow-62: rgba(0, 0, 0, .62);
+  --scrim-45: rgba(0, 0, 0, .45);
 }
 
 /* ---------- Yazı tipi: Manrope (yedek: sistem yazı tipleri) ---------- */
@@ -451,18 +452,39 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
 .card-cover {
   position: relative;
   display: block;
-  aspect-ratio: 460 / 215;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background:
     linear-gradient(135deg, var(--surface-grad-1), var(--surface-grad-2));
+  isolation: isolate;
 }
-.card-cover img {
-  width: 100%;
-  height: 100%;
+/* Dikey kapak: bulanık arka plan + ortalanmış yatay kapak görseli */
+.card-cover .card-bg {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
   object-fit: cover;
+  filter: blur(16px) saturate(.8) brightness(.45);
+  transform: scale(1.06);
+  z-index: -1;
   transition: transform .25s ease;
 }
-.game-card:hover .card-cover img { transform: scale(1.04); }
+.card-cover .card-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .25s ease;
+}
+.card-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, var(--scrim-45));
+  pointer-events: none;
+}
+.game-card:hover .card-cover .card-art { transform: scale(1.03); }
+.game-card:hover .card-cover .card-bg { transform: scale(1.1); }
 
 .card-badge {
   position: absolute;
@@ -492,6 +514,14 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
 .card-title a:hover { color: var(--accent); }
 
 .card-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.card-status {
+  margin: 0;
+  color: var(--accent-soft);
+  font-size: var(--fs-12);
+  font-weight: 700;
+}
+/* Kartlardan gelen #indir bağlantısı yapışkan başlığın altında kalmasın */
+.dl-list { scroll-margin-top: 84px; }
 .tag {
   background: var(--surface-2);
   border: 1px solid var(--surface-line);
