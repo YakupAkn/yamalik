@@ -110,3 +110,21 @@ Değişen dosyalar: `varliklar/stil.css`, `ILERLEME.md`.
 Test sonucu: Kontrol betiği geçti (görsel karşılaştırma yerine gözle bakıldı;
 palet değişikliği beklenen fark). Önce/sonra görüntüleri
 `tests/ekran/adim06/` altında.
+
+## Adım 07 — Manrope ve yazı ölçeği
+
+Yapılan iş: Manrope değişken yazı tipi projeye alındı
+(`varliklar/fontlar/manrope-latin.woff2`, `manrope-latin-ext.woff2`, lisans:
+`OFL.txt`). `@font-face` tanımları `stil.css` içine eklendi; yedek yığın
+`"Segoe UI", system-ui, -apple-system, Arial, sans-serif`. Yazı ölçeği
+belirteç olarak tanımlandı: `--fs-12 / 14 / 16 / 20 / 28 / 40`. Tüm
+`font-size` değerleri ve `clamp()` başlıkları bu altı basamağa oturtuldu,
+ham piksel değeri kalmadı.
+
+Değişen dosyalar: `varliklar/stil.css`,
+`varliklar/fontlar/manrope-latin.woff2`,
+`varliklar/fontlar/manrope-latin-ext.woff2`, `varliklar/fontlar/OFL.txt`,
+`ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti; font yüklendi, taşma yok. Görüntüler
+`tests/ekran/adim07/`.
