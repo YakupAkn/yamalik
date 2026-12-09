@@ -1,0 +1,29 @@
+ROUND AND ROUND INC. - TURKCE YAMA
+==================================
+
+BU PAKETTE NE VAR?
+- localization-string-tables-tr_assets_all.bundle  (Turkce dil tablosu)
+- catalog.bin  (Addressables katalog kaydi; yalnizca bu yamaya ait
+  boyut/CRC alanlari guncellendi)
+
+Oyunun exe, dll veya baska hicbir dosyasi pakette YOKTUR.
+
+KURULUM
+1) Oyunu tamamen kapat.
+2) Yamalik kurulum araciyla paketi sec ve oyun klasorunu goster.
+   Elle kurulum: zip icindeki RoundAndRound_Data klasorunu oyun
+   klasorunun uzerine cikar (dosyalari degistir).
+3) Oyunu ac, Ayarlar > Genel > Dil bolumunden Turkce'yi sec.
+
+NOTLAR
+- Yama, oyunun kendi resmi Turkce tablosunu temel alir. Tablodaki
+  4 eksik metin (Otel, bavullu misafir aciklamasi, franchise puani
+  secimi, "Bunu al") Turkceye cevrilerek eklendi.
+- Toplam 1044 metin; anahtarlarin hicbiri degistirilmedi.
+- {0}, {1}, {name} gibi yer tutucular korundu.
+- Oyunun orijinalini satin alin. Bu yama ucretsizdir, satilamaz.
+- Oyun: Round and Round Inc.
+  Gelistirici: Murbong
+  Yayinci: GoldWorks
+- Steam dosya dogrulamasi yaparsan yama silinir; paketi yeniden uygula.
+- Sorun olursa kurulum aracindaki "Geri al" ile orijinale donebilirsin.

@@ -96,6 +96,13 @@ function Convert-BlogContent($items, [string]$kok) {
     return $sb.ToString()
 }
 
+function Remove-Markdown([string]$text) {
+    if ([string]::IsNullOrEmpty($text)) { return '' }
+    $t = [regex]::Replace($text, '\[([^\]]+)\]\([^)]*\)', '$1')
+    $t = [regex]::Replace($t, '\*\*([^*]+)\*\*', '$1')
+    return $t.Replace('`', '')
+}
+
 function Get-BlogTags($tags, [int]$limit) {
     $sb = New-Object System.Text.StringBuilder
     $list = @($tags)
@@ -1455,18 +1462,22 @@ if ($destekData) {
     }
 
     $db = New-Object System.Text.StringBuilder
+    [void]$db.AppendLine('<link rel="stylesheet" href="varliklar/destek-ek.css">')
     [void]$db.AppendLine('<main class="wrap destek-page" id="main">')
+    [void]$db.AppendLine('  <nav class="breadcrumb destek-breadcrumb" aria-label="Sayfa yolu">')
+    [void]$db.AppendLine('    <a href="index.html">Anasayfa</a>')
+    [void]$db.AppendLine('    <span class="sep" aria-hidden="true">&gt;</span>')
+    [void]$db.AppendLine('    <span aria-current="page">Destek</span>')
+    [void]$db.AppendLine('  </nav>')
     [void]$db.AppendLine('  <section class="destek-hero">')
-    [void]$db.AppendLine('    <span class="destek-eyebrow">Yardım merkezi</span>')
-    [void]$db.AppendLine('    <h1>Türkçe Yama Kurulum Rehberleri ve <em>Desteği</em></h1>')
-    [void]$db.AppendLine('    <p class="destek-lead">Kurulumda takıldığın adımı, oyunun açılmamasını veya dosya doğrulamasını buradan ara. En sık sorulan soruların çözümleri tek yerde.</p>')
+    [void]$db.AppendLine('    <h1>Türkçe Yama Kurulum Rehberleri ve Destek</h1>')
     [void]$db.AppendLine('    <form class="destek-arama" id="destek-arama-form" role="search" action="destek.html" method="get">')
     [void]$db.AppendLine('      <label class="sr-only" for="destek-arama">Sorunu ara</label>')
     [void]$db.AppendLine('      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>')
     [void]$db.AppendLine('      <input id="destek-arama" name="q" type="search" placeholder="Sorunu buraya yaz" maxlength="200" autocomplete="off">')
-    [void]$db.AppendLine('      <button type="submit">Ara</button>')
+    [void]$db.AppendLine('      <button type="submit" class="sr-only">Ara</button>')
     [void]$db.AppendLine('    </form>')
-    [void]$db.AppendLine('    <p class="destek-alt-link">Aradığını bulamadın mı? <a href="blog/">Rehber yazılarına</a> veya <a href="kurulum.html">kurulum sayfasına</a> göz at.</p>')
+    [void]$db.AppendLine('    <p class="destek-alt-link">Sorun devam mı ediyor? <a href="kurulum.html">Kurulum rehberine</a> veya <a href="blog/">rehber yazılarına</a> göz at.</p>')
     [void]$db.AppendLine('  </section>')
     [void]$db.AppendLine('  <section class="destek-sss" aria-labelledby="sss-baslik">')
     [void]$db.AppendLine('    <div class="destek-sss-head">')
@@ -1495,7 +1506,7 @@ if ($destekData) {
             $kategoriId = [string]$soru.kategori
             $kategoriAd = $destekKategoriAd[$kategoriId]
         }
-        $aramaMetni = ((Html ([string]$soru.soru)) + ' ' + (Html ([string]$soru.cevap)) + ' ' + (Html $kategoriAd))
+        $aramaMetni = ((Html ([string]$soru.soru)) + ' ' + (Html (Remove-Markdown ([string]$soru.cevap))) + ' ' + (Html $kategoriAd))
         [void]$db.AppendLine('      <details id="soru-' + $sid + '" data-kategori="' + (Html $kategoriId) + '" data-arama="' + $aramaMetni + '">')
         [void]$db.AppendLine('        <summary><span class="soru-kategori">' + (Html $kategoriAd) + '</span><span class="soru-metin">' + (Html ([string]$soru.soru)) + '</span></summary>')
         [void]$db.AppendLine('        <p>' + (Convert-Inline ([string]$soru.cevap) $destekKok) + '</p>')
@@ -1505,7 +1516,25 @@ if ($destekData) {
     [void]$db.AppendLine('    </div>')
     [void]$db.AppendLine('    <div class="destek-bos" id="destek-bos" hidden><b>Aramanla eşleşen soru yok.</b><br>Farklı bir kelime dene veya konu filtresini "Tümü" yap.</div>')
     [void]$db.AppendLine('  </section>')
-    [void]$db.AppendLine('  <p class="destek-not">Bu sayfadaki çözümler işe yaramadıysa oyunun adını, sürümünü ve yama sürümünü not alıp <a href="hakkinda.html">Hakkında</a> sayfasındaki iletişim bilgilerini kullanabilirsin.</p>')
+    if (@($destekData.notlar).Count) {
+        [void]$db.AppendLine('  <section class="destek-notlar" aria-labelledby="notlar-baslik">')
+        [void]$db.AppendLine('    <h2 id="notlar-baslik">Yama Notları</h2>')
+        [void]$db.AppendLine('    <div class="destek-notlar-icerik">')
+        foreach ($not in @($destekData.notlar)) {
+            if (-not $not.baslik) { continue }
+            [void]$db.AppendLine('      <h3>' + (Html ([string]$not.baslik)) + '</h3>')
+            if ($not.uyari) { [void]$db.AppendLine('      <p class="notlar-uyari">' + (Convert-Inline ([string]$not.uyari) $destekKok) + '</p>') }
+            if ($not.paragraflar) { foreach ($par in @($not.paragraflar)) { [void]$db.AppendLine('      <p>' + (Convert-Inline ([string]$par) $destekKok) + '</p>') } }
+            if ($not.adimlar -and @($not.adimlar).Count) {
+                [void]$db.AppendLine('      <ol class="notlar-adimlar">')
+                foreach ($adim in @($not.adimlar)) { [void]$db.AppendLine('        <li>' + (Convert-Inline ([string]$adim) $destekKok) + '</li>') }
+                [void]$db.AppendLine('      </ol>')
+            }
+        }
+        [void]$db.AppendLine('    </div>')
+        [void]$db.AppendLine('  </section>')
+    }
+    [void]$db.AppendLine('  <p class="destek-not">Bu sayfadaki çözümler işe yaramadıysa oyunun adını, sürümünü ve yama sürümünü not alıp <a href="https://github.com/YakupAkn/yamalik/issues" target="_blank" rel="noopener noreferrer">GitHub üzerinden bildirim aç</a>.</p>')
     [void]$db.AppendLine('</main>')
 
     $destekContent = (Get-Header $destekKok 'destek' '#main') + "`n" + $db.ToString() + "`n" + (Get-Footer $destekKok)

@@ -1,36 +1,64 @@
 {
-  "surum": 1,
+  "surum": 2,
   "guncelleme": "2026-12-09",
   "kategoriler": [
-    { "id": "kurulum", "ad": "Kurulum" },
-    { "id": "sorun", "ad": "Sorun Giderme" },
-    { "id": "guvenlik", "ad": "Güvenlik" },
-    { "id": "iletisim", "ad": "İletişim" }
+    {
+      "id": "genel",
+      "ad": "Genel"
+    },
+    {
+      "id": "kurulum",
+      "ad": "Kurulum"
+    },
+    {
+      "id": "sorun",
+      "ad": "Sorun Giderme"
+    },
+    {
+      "id": "guvenlik",
+      "ad": "Güvenlik"
+    },
+    {
+      "id": "iletisim",
+      "ad": "İletişim"
+    }
   ],
   "sorular": [
+    {
+      "id": "ucretsiz-mi",
+      "kategori": "genel",
+      "soru": "Türkçe yamalar ücretsiz mi?",
+      "cevap": "Evet. Yamalık'taki tüm yamalar ücretsizdir ve indirmek için hesap açman gerekmez. Çeviriler gönüllü olarak hazırlanır. Yama yalnızca çeviri dosyalarını içerir; oyunun kendisini ayrıca satın almış olman gerekir."
+    },
+    {
+      "id": "cevrim-ici-modlar",
+      "kategori": "genel",
+      "soru": "Yama çevrim içi veya çok oyunculu modlarda çalışır mı?",
+      "cevap": "Yamalar çevrim dışı, tek oyunculu kullanım için hazırlanır; çevrim içi modlar için çeviri veya uyumluluk taahhüdü verilmez. Çok oyunculu bir oyunda dosya değiştirmek sunucu kurallarına aykırı olabilir, bu yüzden yama etkinken çevrim içi modlara girmemeni öneririz."
+    },
+    {
+      "id": "kurulum-sonrasi",
+      "kategori": "genel",
+      "soru": "Yamayı kurdum, oyuna başlamadan önce ne yapmalıyım?",
+      "cevap": "Oyunun sayfasındaki **Notlar** bölümünü oku; özel bir adım varsa (örneğin dil ayarından Türkçe seçmek) uygula. Ardından oyunu aç ve menü ile metinlerin Türkçe olduğunu kontrol et. Metinler hâlâ İngilizceyse aşağıdaki sorun giderme sorularına bak."
+    },
     {
       "id": "yama-nasil-kurulur",
       "kategori": "kurulum",
       "soru": "Türkçe yama nasıl kurulur?",
-      "cevap": "Oyunu tamamen kapat, indirme sayfasından yama paketini indir ve Yamalık Kurulum Yardımcısı ile aç. Yardımcı oyun klasörünü bulur, değiştirilecek dosyaların yedeğini alır ve kurulumu tek tuşla tamamlar. Adım adım anlatım için [kurulum rehberine](@/kurulum.html) göz atabilirsin. Kurulum sırasında oyunun açık olmaması en önemli kuraldır."
+      "cevap": "Oyunu tamamen kapat, oyunun kendi sayfasından yama paketini indir ve oyun sayfasındaki kurulum adımlarını sırayla uygula. Çoğu paket, zip içindeki dosyaların oyun klasörüne kopyalanıp üzerine yazılmasıyla kurulur. Kurulumdan önce ilgili klasörün yedeğini almayı unutma. Ayrıntılı anlatım için [kurulum rehberine](@/kurulum.html) göz at."
     },
     {
       "id": "oyun-klasoru-bulma",
       "kategori": "kurulum",
       "soru": "Oyun klasörünü nasıl bulurum?",
-      "cevap": "Steam'de oyuna sağ tıkla, Yönet → Yerel dosyalara göz at yolunu izle. Klasör genellikle `steamapps/common/<oyun adı>` altındadır. Epic Games ve GOG da benzer bir yapı kullanır. Kurulum Yardımcısı'ndaki \"Steam'de bul\" düğmesi, oyun adına göre `steamapps/common` klasörünü tarayıp doğru yolu önerir."
-    },
-    {
-      "id": "yama-kurulum-yardimcisi",
-      "kategori": "kurulum",
-      "soru": "Yamalık Kurulum Yardımcısı nedir, neden gerekli?",
-      "cevap": "Kurulum Yardımcısı, yama paketini doğru oyun klasörüne güvenli biçimde çıkaran tek dosyalık bir araçtır. Python, .NET ya da başka bir kurulum gerektirmez. Yama dosyalarını senin adına kopyalar, önce yedek alır ve bir sorun olursa değişiklikleri geri alır. İstersen paketi elle de çıkarabilirsin; fakat doğru hedef klasörü seçmek senin sorumluluğunda olur."
+      "cevap": "Steam'de oyuna sağ tıkla, Yönet → Yerel dosyalara göz at yolunu izle. Klasör genellikle `steamapps/common/<oyun adı>` altındadır. Epic Games ve GOG istemcilerinde de oyunun yönetim menüsünde kurulum klasörünü açan bir seçenek bulunur."
     },
     {
       "id": "yama-kaldirma",
       "kategori": "kurulum",
       "soru": "Yamayı nasıl kaldırırım?",
-      "cevap": "Kurulum öncesi alınan yedeği geri yükleyebilir veya Steam'de oyuna sağ tıklayıp Özellikler → Yüklü Dosyalar → Dosya bütünlüğünü doğrula seçeneğini kullanabilirsin. Doğrulama, değiştirilen dosyaları orijinal hâline döndürür. Kurulum Yardımcısı ile kurduysan \"Geri al\" özelliği de yedeği otomatik olarak geri yükler."
+      "cevap": "Kurulumdan önce aldığın yedeği oyun klasörüne geri kopyalayabilir veya Steam'de oyuna sağ tıklayıp Özellikler → Yüklü Dosyalar → Dosya bütünlüğünü doğrula seçeneğini kullanabilirsin. Doğrulama, değiştirilen dosyaları orijinal hâline döndürür."
     },
     {
       "id": "harici-disk",
@@ -42,7 +70,7 @@
       "id": "yonetici-izni",
       "kategori": "kurulum",
       "soru": "Kurulum yönetici izni istiyor, güvenli mi?",
-      "cevap": "Yönetici izni yalnızca oyunun kurulu olduğu klasöre yazmak için istenir. Yardımcı sistem geneline servis kurmaz, kayıt defterini değiştirmez ve arka planda çalışmaya devam etmez. İzin penceresinde gösterilen hedef klasörün oyununun klasörü olduğunu kontrol edebilirsin."
+      "cevap": "Oyun `Program Files` gibi korumalı bir klasördeyse Windows dosyaları kopyalarken yönetici izni isteyebilir. Bu izin yalnızca oyun klasörüne yazmak içindir. Pencerede gösterilen hedef klasörün oyununun klasörü olduğunu kontrol et; farklı bir yer görüyorsan işlemi onaylama."
     },
     {
       "id": "metinler-ingilizce",
@@ -54,7 +82,7 @@
       "id": "oyun-acilmiyor",
       "kategori": "sorun",
       "soru": "Oyun yamadan sonra açılmıyor",
-      "cevap": "En yaygın sebep sürüm uyumsuzluğudur. Oyun güncellendiyse eski yama dosya yapısıyla eşleşmeyebilir. Oyunu dosya bütünlüğü doğrulamasıyla eski hâline getir, ardından güncel yama sürümünü indir. Kurulum Yardımcısı ile kurulum yaptıysan \"Geri al\" seçeneğini kullanarak son değişiklikleri tek adımda geri alabilirsin."
+      "cevap": "En yaygın sebep sürüm uyumsuzluğudur. Oyun güncellendiyse eski yama dosya yapısıyla eşleşmeyebilir. Oyunu Steam'de dosya bütünlüğü doğrulamasıyla eski hâline getir, ardından yama sayfasındaki uyumlu sürümü kontrol edip güncel paketi yeniden kur. Yedeğin varsa onu geri kopyalamak da aynı işi görür."
     },
     {
       "id": "bozuk-karakter",
@@ -102,13 +130,65 @@
       "id": "hata-bildirimi",
       "kategori": "iletisim",
       "soru": "Hata bildirirken hangi bilgileri eklemeliyim?",
-      "cevap": "Oyun adı ve sürümü, yama sürümü, işletim sistemi, oyunun kurulu olduğu platform (Steam, Epic, GOG), sorunun ne zaman başladığı ve hata mesajının ekran görüntüsü en çok işe yarayan bilgilerdir. Mümkünse sorunu yeniden üretme adımlarını da yaz. Kişisel bilgilerini veya hesap parolanı paylaşma."
+      "cevap": "Oyun adı ve sürümü, yama sürümü, işletim sistemi, oyunun kurulu olduğu platform (Steam, Epic, GOG), sorunun ne zaman başladığı ve hata mesajının ekran görüntüsü en çok işe yarayan bilgilerdir. Mümkünse sorunu yeniden üretme adımlarını da yaz ve bildirimi [GitHub sayfamızdan](https://github.com/YakupAkn/yamalik/issues) aç. Kişisel bilgilerini veya hesap parolanı paylaşma."
     },
     {
       "id": "yama-onerisi",
       "kategori": "iletisim",
       "soru": "Yeni bir oyun için yama önerebilir miyim?",
-      "cevap": "Elbette. [Hakkında sayfasındaki](@/hakkinda.html) iletişim bilgilerini kullanarak oyun adını ve neden Türkçe yama istediğini yazabilirsin. Oyunun dosya yapısının çeviriye uygun olup olmadığını birlikte değerlendiririz. Her oyun için yama hazırlanamasa da öneriler öncelik listesini belirlememize yardımcı olur."
+      "cevap": "Elbette. [GitHub sayfamızdan](https://github.com/YakupAkn/yamalik/issues) oyunun adını ve neden Türkçe yama istediğini yazabilirsin. Oyunun dosya yapısının çeviriye uygun olup olmadığını birlikte değerlendiririz. Her oyun için yama hazırlanamasa da öneriler öncelik listesini belirlememize yardımcı olur."
+    }
+  ],
+  "notlar": [
+    {
+      "baslik": "Yamalık Türkçe Yamaları Hakkında",
+      "paragraflar": [
+        "Yamalık, oyunlar için gayriresmî ve ücretsiz Türkçe yamalar sunan bir arşivdir. Çeviriler gönüllü olarak hazırlanır ve CC BY-SA 3.0 lisansıyla paylaşılır. Yamalar oyunun tam sürümünü içermez; oyunu ayrıca satın almış olman gerekir."
+      ]
+    },
+    {
+      "baslik": "Çeviri Kapsamı",
+      "paragraflar": [
+        "Her yamanın kapsamı oyun sayfasındaki **Yama Kapsamı** ve **Notlar** bölümlerinde yazar: menü, arayüz, altyazı, diyalog, görev metni veya belge görseli gibi. Yamalar metin, arayüz ve görsel dosyalarını değiştirir; mevcut yamalar ses dosyalarına dokunmaz ve dublaj eklemez."
+      ]
+    },
+    {
+      "baslik": "Uyumluluk ve Güncellemeler",
+      "paragraflar": [
+        "Yamalar, oyun sayfasındaki **Sürüm Uyumluluğu** bölümünde yazan sürüm için hazırlanır; çoğunlukla Windows'taki Steam sürümüdür. Oyun güncellenirse dosyalar değişebilir ve yamayı yeniden uygulaman gerekebilir.",
+        "Steam, Epic veya GOG'da dosya bütünlüğünü doğrularsan yama silinir. Bu beklenen bir davranıştır; paketi yeniden uygulaman yeterlidir."
+      ]
+    },
+    {
+      "baslik": "Erişim ve Ücret",
+      "paragraflar": [
+        "Tüm yamalar ücretsizdir ve hesap gerektirmez. İndirme sayfasında bir reklam alanı görünebilir; indirme hiçbir zaman reklama veya bağışa bağlı değildir."
+      ]
+    },
+    {
+      "baslik": "Çevrim İçi Modlar",
+      "paragraflar": [
+        "Yamalar tek oyunculu, çevrim dışı kullanım için hazırlanır. Yama etkinken çevrim içi modlara girmemeni öneririz."
+      ]
+    },
+    {
+      "baslik": "Yama Nasıl Kurulur?",
+      "uyari": "**Kuruluma başlamadan önce oyun sayfasındaki kurulum notlarını okuyun.**",
+      "paragraflar": [
+        "Her oyunun kendi adımları vardır; temel akış aynıdır. Ayrıntılar için [kurulum rehberine](@/kurulum.html) bakabilirsin."
+      ],
+      "adimlar": [
+        "**Oyunu tamamen kapat** ve değişecek klasörün yedeğini al.",
+        "Oyunun sayfasından **yama paketini indir**.",
+        "Zip içindeki dosyaları oyun sayfasında belirtilen klasöre çıkar ve **üzerine yaz**.",
+        "Oyunu aç, gerekiyorsa dil ayarından Türkçe seç ve metinleri kontrol et."
+      ]
+    },
+    {
+      "baslik": "Teknik Destek",
+      "paragraflar": [
+        "Kurulumda veya oyun içinde sorun yaşarsan **oyunun adını ve sürümünü, yama sürümünü, platformu (Steam, Epic, GOG), sorunun hangi adımda çıktığını ve varsa hata mesajını** not al. Çözümü yukarıdaki sorularda bulamazsan bu bilgilerle [GitHub sayfamızdan](https://github.com/YakupAkn/yamalik/issues) bildirim açabilirsin."
+      ]
     }
   ]
 }

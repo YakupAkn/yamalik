@@ -1,0 +1,110 @@
+﻿{
+    "ad": "Round and Round Inc.",
+    "etiket": "Steam • PC",
+    "kisa": "Dönen kapıdan insanları içeri alıp şube büyüttüğün, yükseltme ve sözleşmelerle zincir kuran absürt yönetim oyunu; arayüz ve tüm metinler Türkçe.",
+    "gelistirici": "Murbong",
+    "yayinci": "GoldWorks",
+    "cikis": "2025",
+    "turler": [
+        "Simülasyon",
+        "Yönetim",
+        "Artımlı"
+    ],
+    "aciklama": [
+        "Round and Round Inc., dönen bir kapıdan içeri insan sokarak büyüyen bir şirket zinciri kurduğun artımlı bir yönetim oyunu. Kapıyı hızlandır, personel al, yükseltmeleri aç ve şubeleri birbirine bağla. Siyah beyaz çizgiler, kuru bir mizah ve sürekli büyüyen sayılar.",
+        "Türkçe çalışma; menü, ayarlar, yükseltme ve sözleşme metinleri dahil oyunun dil tablosunun tamamını kapsıyor. Oyunun kendi resmî Türkçe tablosu temel alındı, eksik kalan 4 metin çevrilerek tamamlandı. Toplam 1044 metin; anahtarlar ve yer tutucular değiştirilmedi."
+    ],
+    "ozellikler": [
+        "Menü ve ayarlar",
+        "Yükseltme ve sözleşme metinleri",
+        "Eğitim ve ipuçları",
+        "Kurulum paketi",
+        "1.044 metin",
+        "Türkçe karakter desteği",
+        "Yer tutucular korundu"
+    ],
+    "kurulum": [
+        "Oyunu tamamen kapat.",
+        "`Round-and-Round-Inc-Turkce-Yama.zip` paketini indir.",
+        "Zip içindeki `RoundAndRound_Data` klasörünü oyunun kurulu olduğu klasöre çıkar; var olan dosyaların üzerine yaz.",
+        "Oyunu aç ve Ayarlar > Genel > Dil bölümünden Türkçe seç.",
+        "Steam üzerinden dosya doğrulaması yaparsan yama silinir; zip paketini yeniden uygula."
+    ],
+    "notlar": [
+        "Paket, Unity 7 (7000.0.0a20) tabanlı güncel sürüm için hazırlandı.",
+        "Yama iki dosyadan oluşur: Türkçe dil tablosu bundle'ı ve Addressables katalog kaydı.",
+        "Katalog dosyası yalnızca yamaya ait boyut/CRC alanları için güncellenir; oyunun diğer içerik kayıtlarına dokunulmaz.",
+        "Oyunun exe, dll veya başka hiçbir dosyası pakette yer almaz.",
+        "Tabloda boş bırakılmış satır yok; 1.044 metnin tamamı Türkçe."
+    ],
+    "istatistikler": [
+        {
+            "deger": "1.044",
+            "etiket": "çevrilen metin"
+        },
+        {
+            "deger": "%100",
+            "etiket": "dolu çeviri"
+        },
+        {
+            "deger": "2 dosya",
+            "etiket": "kurulum paketi"
+        },
+        {
+            "deger": "4",
+            "etiket": "tamamlanan eksik metin"
+        }
+    ],
+    "surum": "1.0.0",
+    "yamaKurulum": {
+        "Round-and-Round-Inc-Turkce-Yama.zip": {
+            "hedef": "",
+            "haric": [
+                "OKU-BENI.txt"
+            ]
+        }
+    },
+    "uyumluluk": {
+        "surum": "Round and Round Inc. (Unity 7000.0.0a20)",
+        "platform": "Steam (PC, Windows)",
+        "uyari": "Oyun güncellenirse dil tablosu ve katalog sürümü değişebilir; yama çalışmayabilir. Bu durumda güncel paketi bekle.",
+        "kontrol": ""
+    },
+    "degisiklikler": [
+        {
+            "surum": "1.0.0",
+            "tarih": "2026-12-09",
+            "maddeler": [
+                "Oyunun resmî Türkçe dil tablosu temel alınarak 1.044 metinlik tam çeviri paketlendi.",
+                "Tabloda eksik olan 4 metin (Otel, bavullu misafir açıklaması, franchise puanı seçimi, \"Bunu al\") Türkçeye çevrildi.",
+                "Unity 7 / UnityFS v9 bundle yapısı korunarak LZ4HC ile yeniden paketlendi; katalog boyut ve CRC alanları eşitlendi.",
+                "Kurulum paketi yalnızca dil tablosu ve katalog kaydını içerir."
+            ]
+        }
+    ],
+    "oneCikanYama": "Round-and-Round-Inc-Turkce-Yama.zip",
+    "hariciYamalar": {
+        "Round-and-Round-Inc-Turkce-Yama.zip": {
+            "url": "https://github.com/YakupAkn/yamalik/releases/download/round-and-round-inc-v1.0.0/Round-and-Round-Inc-Turkce-Yama.zip",
+            "sha256": "d2a49abc4307034c3252cd5c70a4b061c843676c94584a33448ec8b24ef07898"
+        }
+    },
+    "yamaAdlari": {
+        "Round-and-Round-Inc-Turkce-Yama.zip": "Türkçe Yama (v1.0.0)"
+    },
+    "yamaAciklamalari": {
+        "Round-and-Round-Inc-Turkce-Yama.zip": "1.044 metinlik Türkçe dil tablosu ve katalog kaydı."
+    },
+    "platformlar": [
+        "PC"
+    ],
+    "destek": {
+        "arayuz": "Türkçe",
+        "altyazi": "Türkçe",
+        "dublaj": "Yok",
+        "fanYama": true,
+        "fanArayuz": true,
+        "fanAltyazi": true,
+        "fanDublaj": false
+    }
+}

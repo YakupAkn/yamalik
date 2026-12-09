@@ -1,0 +1,58 @@
+/* Yamalık — Destek sayfası. Yalnızca .destek-page kapsamında; diğer sayfalara dokunmaz.
+   Renkler yarı saydam/currentColor olduğundan mevcut temayla uyumludur. */
+
+.destek-page{--d-kenar:rgba(127,127,127,.3);--d-zemin:rgba(127,127,127,.09);--d-sag:36px;--d-dik:30px}
+
+/* Kırıntı */
+.destek-breadcrumb{display:flex;align-items:center;gap:10px;padding:16px 0 0;font-size:.92rem;opacity:.9}
+.destek-breadcrumb .sep{opacity:.6}
+.destek-breadcrumb [aria-current="page"]{font-weight:600}
+
+/* Başlık + arama */
+.destek-hero{text-align:center;padding:clamp(28px,6vw,72px) 0 clamp(8px,2vw,24px)}
+.destek-hero h1{margin:0 auto;max-width:17ch;font-size:clamp(2rem,5.4vw,3.6rem);line-height:1.12;font-weight:800;letter-spacing:.01em}
+.destek-hero .destek-arama{position:relative;width:min(100%,780px);margin:clamp(24px,4vw,44px) auto 0}
+.destek-hero .destek-arama svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);opacity:.7;pointer-events:none}
+.destek-hero .destek-arama input{width:100%;min-height:60px;padding:0 20px 0 52px;font-size:1.02rem;border-radius:8px;border:1px solid var(--d-kenar);background:var(--d-zemin);color:inherit;box-sizing:border-box}
+.destek-hero .destek-arama input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.destek-hero .destek-alt-link{margin:clamp(20px,3vw,32px) 0 0;opacity:.85}
+
+/* SSS: masaüstünde 2 sütun, kartlar birbirinin yüksekliğini bozmaz */
+.destek-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.destek-liste details[hidden]{display:none}
+.destek-liste details{border:1px solid var(--d-kenar);border-radius:8px;background:var(--d-zemin);interpolate-size:allow-keywords}
+.destek-liste summary{display:grid;grid-template-columns:1fr auto;grid-template-areas:"kat arti" "soru arti";align-items:center;column-gap:20px;row-gap:4px;padding:var(--d-dik) var(--d-sag);cursor:pointer;list-style:none}
+.destek-liste summary::-webkit-details-marker{display:none}
+.destek-liste summary .soru-kategori{grid-area:kat;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.destek-liste summary .soru-metin{grid-area:soru;font-size:1.05rem;font-weight:600;line-height:1.4}
+.destek-liste summary::after{content:"+";grid-area:arti;display:grid;place-items:center;width:40px;height:40px;border-radius:6px;background:#fff;color:#12070d;font-size:1.7rem;font-weight:700;line-height:1}
+.destek-liste details[open] summary::after{content:"\2212"}
+.destek-liste summary:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:8px}
+.destek-liste details > p{margin:0;padding:0 var(--d-sag) var(--d-dik);line-height:1.7;opacity:.9}
+/* Açılış: 300 ms yükseklik + opaklık (destekleyen tarayıcılarda); kapalıyken içerik erişilemez */
+.destek-liste details::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size .3s ease,opacity .3s ease,content-visibility .3s allow-discrete}
+.destek-liste details[open]::details-content{block-size:auto;opacity:1}
+.destek-bos{margin-top:16px;padding:24px;border:1px dashed var(--d-kenar);border-radius:8px;text-align:center}
+
+/* Yama Notları: tek sütun, geniş okuma alanı */
+.destek-notlar{max-width:820px;margin:clamp(48px,7vw,96px) auto 0}
+.destek-notlar h2{margin:0 0 8px;font-size:clamp(1.7rem,3.4vw,2.25rem);font-weight:600}
+.destek-notlar-icerik h3{margin:36px 0 10px;font-size:1.25rem;font-weight:700}
+.destek-notlar-icerik p{margin:0 0 14px;font-size:.97rem;line-height:1.75;opacity:.88}
+.destek-notlar-icerik strong{font-weight:700;opacity:1}
+.destek-notlar-icerik a{text-decoration:underline;text-underline-offset:3px}
+.destek-notlar-icerik .notlar-uyari{padding:14px 18px;border-left:4px solid currentColor;border-radius:0 8px 8px 0;background:var(--d-zemin);opacity:1}
+.notlar-adimlar{margin:0 0 16px;padding-left:1.4em;display:grid;gap:10px;font-size:.97rem;line-height:1.7}
+.notlar-adimlar li::marker{font-weight:700}
+.destek-not{max-width:820px;margin:40px auto 0;opacity:.8}
+
+@media (max-width:860px){
+  .destek-liste{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .destek-page{--d-sag:20px;--d-dik:20px}
+  .destek-hero .destek-arama input{min-height:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  .destek-liste details::details-content{transition:none}
+}

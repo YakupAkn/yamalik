@@ -1,6 +1,6 @@
 {
     "surum":  1,
-    "guncelleme":  "2026-12-09 12:58",
+    "guncelleme":  "2026-12-09 21:31",
     "yazilar":  [
                     {
                         "slug":  "yamalik-nedir",
@@ -35,7 +35,7 @@
                                        "## Neden bazı oyunlar arşivde?",
                                        "Bazı oyunların dil dosyaları çeviriye uygun değildir veya oyun güncellemesi yamayı kullanılamaz hâle getirmiştir. Bu tür çalışmalar silinmek yerine arşivde tutulur; böylece emeği kaybetmeden durumu şeffafça belirtmiş oluruz.",
                                        "## Katkı ve geri bildirim",
-                                       "Bir hata gördüğünde, bir metin eksik kaldığında veya yeni bir oyun için yama önermek istediğinde [Hakkında sayfasındaki](@/hakkinda.html) iletişim bilgilerini kullanabilirsin. Geri bildirimler yeni sürümlerin önceliğini belirler.",
+                                       "Bir hata gördüğünde, bir metin eksik kaldığında veya yeni bir oyun için yama önermek istediğinde [GitHub sayfamızdan](https://github.com/YakupAkn/yamalik/issues) bildirim açabilirsin. Geri bildirimler yeni sürümlerin önceliğini belirler.",
                                        "## Özet",
                                        "Yamalık, oyun verisini değiştiren Türkçe yama paketleri yayınlar. Süreç; metin çıkarma, çeviri, yeniden paketleme, test ve hash ile yayınlama adımlarından oluşur. Amaç, oyunu bozmadan metinleri Türkçeye çevirmek ve bunu doğrulanabilir şekilde sunmaktır."
                                    ],
@@ -112,7 +112,7 @@
                                        "## 9. Yazı tipi (font) sorunu",
                                        "Türkçe karakterler (ğ, ş, ı, İ) bazı eski oyunlarda desteklenmez. Bu durumda yama paketiyle gelen yazı tipi dosyasının da kurulması gerekir. Pakette font dosyası varsa onu da doğru klasöre kopyala.",
                                        "## Hâlâ çalışmıyorsa",
-                                       "Şu bilgileri not al ve destek iste: oyunun sürümü, yama sürümü, oyunun kurulu olduğu klasör, hata mesajı veya ekran görüntüsü. Bu bilgilerle sorun genellikle tek seferde çözülür. [Hakkında sayfasındaki SSS](@/hakkinda.html#sss) de birçok soruya cevap veriyor.",
+                                       "Şu bilgileri not al ve destek iste: oyunun sürümü, yama sürümü, oyunun kurulu olduğu klasör, hata mesajı veya ekran görüntüsü. Bu bilgilerle sorun genellikle tek seferde çözülür. [Destek sayfasındaki sorular](@/destek.html) da birçok soruya cevap veriyor.",
                                        "## Özet",
                                        "Yama çalışmıyorsa önce oyunun kapalı olduğundan, dosyaların doğru klasöre gittiğinden ve dil ayarının Türkçe olduğundan emin ol. Sonra sürüm uyumluluğunu, antivirüs karantinasını ve dosya bütünlüğünü kontrol et. Bu sıra, sorunların çoğunu ilk üç adımda çözer."
                                    ],
@@ -325,7 +325,7 @@
                                        "- Dosyayı sil ve bağlantıdan yeniden indir.",
                                        "- Farklı bir tarayıcı veya indirme yöneticisi dene.",
                                        "- VPN/proxy kullanıyorsan geçici olarak kapatıp tekrar dene.",
-                                       "- Sorun devam ederse [iletişim kanallarından](@/hakkinda.html) bildir; dosya yeniden yayınlanabilir.",
+                                       "- Sorun devam ederse [GitHub sayfamızdan](https://github.com/YakupAkn/yamalik/issues) bildir; dosya yeniden yayınlanabilir.",
                                        "## Hash tek başına yeterli mi?",
                                        "Hayır. Hash, **dosyanın değişmediğini** kanıtlar; kaynağın güvenilir olduğunu kanıtlamaz. Yani hash, yayıncının verdiği değerle eşleşiyorsa dosya yayıncının yüklediği dosyadır. Yayıncıya güvenmiyorsan hash bir şey ifade etmez. Bu yüzden kaynağın şeffaflığı da önemlidir.",
                                        "Güvenlik zincirini tamamlamak için [virüs ve antivirüs uyarıları yazısını](@/blog/turkce-yama-virus-mu/) ve [Defender çözümleri rehberini](@/blog/windows-defender-turkce-yama-engeli/) de okuyabilirsin.",

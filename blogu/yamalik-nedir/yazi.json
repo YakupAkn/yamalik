@@ -2,7 +2,11 @@
   "baslik": "Yamalık nedir? Türkçe yamalar nasıl hazırlanıyor?",
   "tarih": "2026-12-08",
   "ozet": "Yamalık'ın nasıl çalıştığını, yamaların hangi dosyaları değiştirdiğini, sürüm uyumluluğunu ve güvenlik yaklaşımını tek yazıda anlatıyoruz.",
-  "etiketler": ["Yamalık", "hakkında", "şeffaflık"],
+  "etiketler": [
+    "Yamalık",
+    "hakkında",
+    "şeffaflık"
+  ],
   "icerik": [
     "Yamalık, oyunlar için elle hazırlanmış Türkçe yamaları tek yerde toplayan bağımsız bir arşivdir. Bu yazı, sitenin nasıl çalıştığını ve bir yamanın yayına nasıl hazırlandığını merak edenler için yazıldı.",
     "## Yamalık ne yapar?",
@@ -26,7 +30,7 @@
     "## Neden bazı oyunlar arşivde?",
     "Bazı oyunların dil dosyaları çeviriye uygun değildir veya oyun güncellemesi yamayı kullanılamaz hâle getirmiştir. Bu tür çalışmalar silinmek yerine arşivde tutulur; böylece emeği kaybetmeden durumu şeffafça belirtmiş oluruz.",
     "## Katkı ve geri bildirim",
-    "Bir hata gördüğünde, bir metin eksik kaldığında veya yeni bir oyun için yama önermek istediğinde [Hakkında sayfasındaki](@/hakkinda.html) iletişim bilgilerini kullanabilirsin. Geri bildirimler yeni sürümlerin önceliğini belirler.",
+    "Bir hata gördüğünde, bir metin eksik kaldığında veya yeni bir oyun için yama önermek istediğinde [GitHub sayfamızdan](https://github.com/YakupAkn/yamalik/issues) bildirim açabilirsin. Geri bildirimler yeni sürümlerin önceliğini belirler.",
     "## Özet",
     "Yamalık, oyun verisini değiştiren Türkçe yama paketleri yayınlar. Süreç; metin çıkarma, çeviri, yeniden paketleme, test ve hash ile yayınlama adımlarından oluşur. Amaç, oyunu bozmadan metinleri Türkçeye çevirmek ve bunu doğrulanabilir şekilde sunmaktır."
   ]

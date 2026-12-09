@@ -2,7 +2,12 @@
   "baslik": "İndirdiğin Türkçe yamanın bozulmadığını SHA-256 ile doğrula",
   "tarih": "2026-12-07",
   "ozet": "SHA-256 nedir, yama dosyasında ne işe yarar ve Windows'ta nasıl hesaplanır? Kopyala-yapıştır komutlarıyla adım adım doğrulama rehberi.",
-  "etiketler": ["SHA-256", "güvenlik", "doğrulama", "rehber"],
+  "etiketler": [
+    "SHA-256",
+    "güvenlik",
+    "doğrulama",
+    "rehber"
+  ],
   "icerik": [
     "Bir yama indirdiğinde iki şey ters gidebilir: dosya indirme sırasında bozulur ya da indirdiğin dosya, yayınlanan dosyadan farklıdır. İkisini de tek bir yöntemle yakalayabilirsin: **SHA-256**. Bu yazıda hash'in ne olduğunu, neden önemli olduğunu ve Windows'ta nasıl hesaplayacağını anlatıyoruz.",
     "## SHA-256 nedir?",
@@ -30,7 +35,7 @@
     "- Dosyayı sil ve bağlantıdan yeniden indir.",
     "- Farklı bir tarayıcı veya indirme yöneticisi dene.",
     "- VPN/proxy kullanıyorsan geçici olarak kapatıp tekrar dene.",
-    "- Sorun devam ederse [iletişim kanallarından](@/hakkinda.html) bildir; dosya yeniden yayınlanabilir.",
+    "- Sorun devam ederse [GitHub sayfamızdan](https://github.com/YakupAkn/yamalik/issues) bildir; dosya yeniden yayınlanabilir.",
     "## Hash tek başına yeterli mi?",
     "Hayır. Hash, **dosyanın değişmediğini** kanıtlar; kaynağın güvenilir olduğunu kanıtlamaz. Yani hash, yayıncının verdiği değerle eşleşiyorsa dosya yayıncının yüklediği dosyadır. Yayıncıya güvenmiyorsan hash bir şey ifade etmez. Bu yüzden kaynağın şeffaflığı da önemlidir.",
     "Güvenlik zincirini tamamlamak için [virüs ve antivirüs uyarıları yazısını](@/blog/turkce-yama-virus-mu/) ve [Defender çözümleri rehberini](@/blog/windows-defender-turkce-yama-engeli/) de okuyabilirsin.",
