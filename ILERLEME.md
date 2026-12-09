@@ -95,3 +95,18 @@ Değişen dosyalar: `varliklar/stil.css`, `ILERLEME.md`.
 
 Test sonucu: Kontrol betiği geçti. `tests/ekran/adim05/` görüntüleri
 `tests/ekran/adim04/` ile piksel karşılaştırmasında farksız (0 piksel).
+
+## Adım 06 — Yeni palet
+
+Yapılan iş: Renk belirteçleri yeni palete geçirildi. Zemin `#111318`, panel
+`#171a20`, tek vurgu amber `#f2b544`. Eski Steam mavisi, çift vurgu ve yeşil
+düğme tonları kaldırıldı; birincil düğme amber tonlarına, durum renkleri
+(ok/hata/uyarı) yumuşak tonlara taşındı. Belirteç bloğu başlıklarla yeniden
+düzenlendi. Metin tonları koyu zemin üzerinde okunaklı kontrasta göre seçildi
+(gövde metni ~9:1, soluk metin ~5,5:1, amber ~9:1).
+
+Değişen dosyalar: `varliklar/stil.css`, `ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti (görsel karşılaştırma yerine gözle bakıldı;
+palet değişikliği beklenen fark). Önce/sonra görüntüleri
+`tests/ekran/adim06/` altında.
