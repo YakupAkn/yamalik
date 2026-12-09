@@ -60,3 +60,12 @@ Değişen dosyalar: `tests/kontrol.py`, `tests/baslangic-indirmeler.json`,
 `ILERLEME.md`.
 
 Test sonucu: 27 sayfa, 3 genişlikte geçti; sorun yok.
+
+## Adım 03 — "Önce" ekran görüntüleri
+
+Yapılan iş: 27 sayfanın tam sayfa ekran görüntüsü
+`tests/ekran/once/` altına alındı ve ana sayfa gözle kontrol edildi.
+
+Değişen dosyalar: `tests/ekran/once/*.png`, `ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti; görüntüler alındı.
