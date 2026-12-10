@@ -1293,10 +1293,40 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
 .sss-liste { margin: 0; }
 .sss-madde {
   border: 1px solid var(--border); border-radius: 8px;
-  background: var(--tint-02); padding: 14px 18px; margin: 0 0 10px;
+  background: var(--tint-02); margin: 0 0 10px;
+  padding: 0;
 }
-.sss-madde dt { font-weight: 600; color: var(--heading-soft); margin: 0 0 6px; }
-.sss-madde dd { margin: 0; color: var(--text-body); }
+.sss-madde > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  font-weight: 600;
+  color: var(--heading-soft);
+  cursor: pointer;
+  list-style: none;
+}
+.sss-madde > summary::-webkit-details-marker { display: none; }
+.sss-madde > summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-right: 3px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+.sss-madde[open] > summary::after { transform: rotate(-135deg); }
+.sss-madde > summary:hover { color: var(--white); }
+.sss-madde > p {
+  margin: 0;
+  padding: 0 18px 15px;
+  color: var(--text-body);
+}
+.sss-madde > p a { color: var(--link); }
 .seo-linkler { margin: 14px 0 0; color: var(--muted); font-size: var(--fs-14); }
 .seo-linkler a { color: var(--link); }
 .blog-back a { color: var(--muted-2); }

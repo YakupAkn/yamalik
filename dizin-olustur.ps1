@@ -317,14 +317,17 @@ function Get-GameFaqHtml($game, [string]$kok) {
     $sb = New-Object System.Text.StringBuilder
     [void]$sb.AppendLine('<section class="wrap seo-sss" aria-label="Sık sorulan sorular">')
     [void]$sb.AppendLine('  <h2>' + (Html ([string]$game.ad)) + ' Türkçe yama hakkında sık sorulanlar</h2>')
-    [void]$sb.AppendLine('  <dl class="sss-liste">')
+    [void]$sb.AppendLine('  <div class="sss-liste">')
+    $ilk = $true
     foreach ($item in (Get-GameFaq $game)) {
-        [void]$sb.AppendLine('    <div class="sss-madde">')
-        [void]$sb.AppendLine('      <dt>' + (Html $item.soru) + '</dt>')
-        [void]$sb.AppendLine('      <dd>' + (Html $item.cevap) + '</dd>')
-        [void]$sb.AppendLine('    </div>')
+        $acik = if ($ilk) { ' open' } else { '' }
+        [void]$sb.AppendLine('    <details class="sss-madde"' + $acik + '>')
+        [void]$sb.AppendLine('      <summary>' + (Html $item.soru) + '</summary>')
+        [void]$sb.AppendLine('      <p>' + (Html $item.cevap) + '</p>')
+        [void]$sb.AppendLine('    </details>')
+        $ilk = $false
     }
-    [void]$sb.AppendLine('  </dl>')
+    [void]$sb.AppendLine('  </div>')
     [void]$sb.AppendLine('  <p class="seo-linkler"><a href="' + $kok + 'kurulum.html">Kurulum rehberi</a> · <a href="' + $kok + 'blog/turkce-yama-virus-mu/">Virüs ve güvenlik</a> · <a href="' + $kok + 'blog/sha256-ile-turkce-yama-dogrulama/">SHA-256 doğrulama</a> · <a href="' + $kok + 'blog/turkce-yama-neden-calismiyor/">Yama çalışmıyorsa</a></p>')
     [void]$sb.AppendLine('</section>')
     return $sb.ToString()

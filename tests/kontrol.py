@@ -194,9 +194,9 @@ def check_rail(browser, problems):
         # Fare ile tutup çekme: sayfa açılmamalı, sıra kaymalı.
         page.goto(BASE + "/", wait_until="networkidle")
         page.wait_for_timeout(250)
-        page.locator(".game-card").first.scroll_into_view_if_needed()
+        page.locator(".card-cover").first.scroll_into_view_if_needed()
         page.wait_for_timeout(200)
-        kutu = page.locator(".game-card").first.bounding_box()
+        kutu = page.locator(".card-cover").first.bounding_box()
         x = kutu["x"] + kutu["width"] / 2
         y = kutu["y"] + kutu["height"] / 2
         page.mouse.move(x, y)
@@ -214,9 +214,9 @@ def check_rail(browser, problems):
         # Sürüklemeden normal tık oyun sayfasını açmalı.
         page.goto(BASE + "/", wait_until="networkidle")
         page.wait_for_timeout(250)
-        page.locator(".game-card").first.scroll_into_view_if_needed()
+        page.locator(".card-cover").first.scroll_into_view_if_needed()
         page.wait_for_timeout(200)
-        kutu = page.locator(".game-card").first.bounding_box()
+        kutu = page.locator(".card-cover").first.bounding_box()
         page.mouse.click(kutu["x"] + kutu["width"] / 2, kutu["y"] + kutu["height"] / 2)
         try:
             page.wait_for_url("**/oyun/**", timeout=5000)

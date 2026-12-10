@@ -274,3 +274,27 @@ Değişen dosyalar: index.html, arliklar/stil.css, ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). 360 px'te
 şerit tek sütunda okunaklı. Görüntüler 	ests/ekran/adim13/.
+
+## Adım 14 — SSS akordeonu
+
+Yapılan iş: Sık sorulan sorular bölümü açılır-kapanır akordeona çevrildi.
+
+- Ana sayfadaki SSS `dl/dt/dd` yapısından semantik `details/summary`
+  yapısına taşındı; ilk soru açık, diğerleri kapalı geliyor.
+- Oyun detay sayfalarındaki SSS de aynı yapıya geçti. Bunun için elle
+  yazılmış çıktı değil, üreten kaynak (`dizin-olustur.ps1` içindeki
+  `Get-GameFaqHtml`) değiştirildi; oyun sayfaları betikle yeniden üretildi.
+- Başlıklar `summary` içinde; sağda dönen ok işareti var
+  (`[open]` durumunda yukarı bakıyor). Kapalıyken gövde görünmüyor.
+- JS gerekmiyor; `details` yerel olarak klavye ve ekran okuyucu dostu.
+  Bölüm başlığı `aria-labelledby` ile bağlandı.
+- Renkler mevcut palet belirteçlerinden; yeni bağımlılık yok.
+
+Değişen dosyalar: index.html, dizin-olustur.ps1, üretilen oyun sayfaları,
+eriler/*.json, eed.xml, sitemap.xml, arliklar/stil.css,
+	ests/kontrol.py, ILERLEME.md.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). Kart tıklama
+testi kapak bağlantısına yönlendirildi (kartın ortası başlık metnine denk
+geldiği için tıklama bağlantıya ulaşmıyordu); davranış değişmedi, test
+gerçek bağlantıyı hedefliyor. Görüntüler 	ests/ekran/adim14/.

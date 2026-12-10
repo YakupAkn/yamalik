@@ -1861,6 +1861,9 @@
     list.querySelectorAll('img').forEach(function (img) {
       img.draggable = false;
     });
+    // Bağlantı ve görsellerin tarayıcı sürüklemesini kapat; aksi halde
+    // tutup çekme yerine yerel bağlantı sürüklemesi başlıyor.
+    list.addEventListener('dragstart', function (event) { event.preventDefault(); });
 
     const ESIK = 5;
     let cekme = null;
