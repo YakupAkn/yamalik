@@ -1616,9 +1616,22 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
   .dl-aside { position: static; }
 }
 
+/* 880 px altında menü kendi satırına iner ve gerekirse sarar;
+   böylece "Destek" bağlantısı hiçbir genişlikte kesilmez. */
+@media (max-width: 880px) {
+  .site-header .bar { flex-wrap: wrap; gap: 10px 18px; padding-top: 10px; padding-bottom: 10px; }
+  .main-nav {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    overflow-x: visible;
+    padding-bottom: 2px;
+  }
+}
+
 @media (max-width: 760px) {
-  .site-header .bar { flex-wrap: wrap; gap: 10px 18px; padding: 10px 0; }
-  .main-nav { order: 3; width: 100%; overflow-x: auto; gap: 18px; padding-bottom: 2px; }
   .searchbox { min-width: 190px; flex: 1; }
   .feature { min-height: 0; }
   .feature .wrap { padding-top: 36px; padding-bottom: 34px; }

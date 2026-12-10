@@ -2063,22 +2063,6 @@
     });
   }
 
-  function injectDestekNav() {
-    document.querySelectorAll('.main-nav').forEach(function (nav) {
-      if (nav.querySelector('a[href*="destek.html"]')) return;
-      const link = el('a', null, 'Destek');
-      link.href = kok() + 'destek.html';
-      let before = null;
-      nav.querySelectorAll('a').forEach(function (item) {
-        if (before) return;
-        const href = item.getAttribute('href') || '';
-        if (/ara\.html|hakkinda\.html/.test(href)) before = item;
-      });
-      nav.insertBefore(link, before);
-    });
-  }
-
-  injectDestekNav();
   initCardRail();
   initHeaderSearch();
   const page = document.body.dataset.page;

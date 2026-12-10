@@ -226,6 +226,35 @@ def check_rail(browser, problems):
         page.close()
 
 
+def check_nav(browser, problems):
+    """Üst menü: "Destek" bağlantısı statik HTML'de olmalı, hiçbir genişlikte kesilmemeli."""
+    for width in (360, 414, 768, 1024):
+        page = browser.new_page(viewport={"width": width, "height": 800})
+        for path in ("/", "/destek.html"):
+            page.goto(BASE + path, wait_until="networkidle")
+            page.wait_for_timeout(150)
+            info = page.evaluate(
+                """() => {
+                    const nav = document.querySelector('.main-nav');
+                    const link = nav && nav.querySelector('a[href$="destek.html"]');
+                    if (!nav) return { yok: true };
+                    const kutu = link ? link.getBoundingClientRect() : null;
+                    return {
+                        var: !!link,
+                        kesik: nav.scrollWidth > nav.clientWidth + 1,
+                        disarida: !!(kutu && (kutu.right > window.innerWidth + 1 || kutu.left < -1))
+                    };
+                }"""
+            )
+            if info.get("yok"):
+                problems.append("%s %spx: üst menü bulunamadı" % (path, width))
+            elif not info["var"]:
+                problems.append("%s %spx: üst menüde statik 'Destek' bağlantısı yok" % (path, width))
+            elif info["kesik"] or info["disarida"]:
+                problems.append("%s %spx: üst menü taşıyor, 'Destek' kesiliyor" % (path, width))
+        page.close()
+
+
 def run(shots=None, update_baseline=False):
     problems = []
     base_problems = check_baseline(update=update_baseline)
@@ -279,6 +308,7 @@ def run(shots=None, update_baseline=False):
                     if overflow > 1:
                         problems.append("%s %spx yatay taşma: %spx" % (path, width, overflow))
             check_rail(browser, problems)
+            check_nav(browser, problems)
             browser.close()
     finally:
         server.terminate()

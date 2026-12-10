@@ -352,3 +352,32 @@ Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). 1440 px'te
 kaydırma sırasında sağ sütun `top: 82px`'te sabit; 360 px'te
 `position: static` ve düğme 290 px genişlikte görünür. Görüntüler
 	ests/ekran/adim16/.
+
+## Adım 17 — Mobil üst menü ve statik "Destek" bağlantısı
+
+Yapılan iş: Üst menüye sığmayan bağlantılar düzeltildi ve "Destek"
+bağlantısı JavaScript enjeksiyonundan statik HTML'e taşındı.
+
+- "Destek" bağlantısı elle yazılan sayfalarda (`index.html`,
+  `yamalar.html`, `ara.html`, `hakkinda.html`, `kurulum.html`,
+  `detay.html`, `404.html`) doğrudan menüye eklendi. Üretilen sayfalarda
+  zaten `Get-Header` üzerinden geliyordu; böylece 37 HTML dosyasının
+  tamamında menü aynı ve JS çalışmadan da görünür.
+- `injectDestekNav` artık çağrılmıyor; eski bir sayfada bağlantı eksik
+  kalırsa diye yedek olarak duruyor, yoksa hiçbir şey yapmıyor.
+- Menü 880 px altında kendi satırına iniyor ve gerekirse iki satıra sarıyor;
+  önceki `overflow-x: auto` yöntemi "Hakkında" bağlantısını yatay kaydırma
+  arkasında bırakıyordu. Artık hiçbir genişlikte bağlantı kesilmiyor,
+  sayfa da yana taşmıyor (360/414/768/1024 px doğrulandı).
+- Menü kendi satırına indiğinde üst çubuk boşluğu korunuyor; 360 px'te
+  başlık + arama tek satırda, menü iki satırda (74 px) duruyor.
+- Kontrol betiğine `check_nav` eklendi: her sayfada statik "Destek"
+  bağlantısı var mı, menü taşıyor/kesiliyor mu (360, 414, 768, 1024 px).
+
+Değişen dosyalar: index.html, yamalar.html, ra.html,
+hakkinda.html, kurulum.html, detay.html, 404.html,
+arliklar/site.js, arliklar/stil.css, 	ests/kontrol.py,
+ILERLEME.md.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px + menü
+kontrolü). Görüntüler 	ests/ekran/adim17/.
