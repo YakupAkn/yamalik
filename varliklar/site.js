@@ -1229,42 +1229,10 @@
     };
   }
 
-  function platformsOf(game) {
-    if (Array.isArray(game.platformlar) && game.platformlar.length) {
-      return game.platformlar.map(function (item) { return String(item); });
-    }
-    const label = trLower(game.etiket || '');
-    const list = [];
-    if (/pc|windows|steam/.test(label)) list.push('PC');
-    if (/playstation|ps[45]/.test(label)) list.push('PlayStation');
-    if (/xbox/.test(label)) list.push('Xbox');
-    if (/switch|nintendo/.test(label)) list.push('Switch');
-    return list;
-  }
-
   function dilEtiket(value) {
     const text = String(value || 'İngilizce');
     const cls = trLower(text).indexOf('türk') !== -1 ? 'tr' : (text ? 'en' : 'yok');
     return el('span', 'dil-etiket ' + cls, text);
-  }
-
-  function platformCell(game, platform) {
-    const has = platformsOf(game).indexOf(platform) !== -1;
-    return el('i', has ? 'destek-var' : 'destek-yok', has ? '✓' : '–');
-  }
-
-  function fanCell(game) {
-    const d = destekOf(game);
-    const wrap = el('div');
-    wrap.appendChild(el('span', 'fan-durum ' + (d.fanYama ? 'var' : 'yok'), d.fanYama ? 'Var' : 'Yok'));
-    if (d.fanYama) {
-      const list = el('div', 'fan-kapsam');
-      [['Arayüz', d.fanArayuz], ['Altyazı', d.fanAltyazi], ['Dublaj', d.fanDublaj]].forEach(function (row) {
-        list.appendChild(el('i', row[1] ? 'on' : '', row[0]));
-      });
-      wrap.appendChild(list);
-    }
-    return wrap;
   }
 
   async function initDestek() {

@@ -242,7 +242,6 @@
 .btn-ghost:hover { background: var(--ghost-hover); color: var(--white); }
 .btn-sm { padding: 7px 12px; font-size: var(--fs-14); }
 .btn-lg { padding: 13px 26px; font-size: var(--fs-16); border-radius: 5px; }
-.btn-block { width: 100%; }
 .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
 
 /* ---------- Detail ---------- */

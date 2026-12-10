@@ -92,7 +92,6 @@
   --neutral-bg: #1f242c;
   --neutral-border: #343b46;
   --neutral-text: #a9b0bc;
-  --danger: #e2604a;
 
   /* Amber saydamlıkları */
   --accent-08: rgba(242, 181, 68, .08);
@@ -105,7 +104,6 @@
   /* Sahne ve panel saydamlıkları */
   --stage-15: rgba(17, 19, 24, .15);
   --stage-35: rgba(17, 19, 24, .35);
-  --stage-55: rgba(17, 19, 24, .55);
   --stage-72: rgba(17, 19, 24, .72);
   --stage-85: rgba(17, 19, 24, .85);
   --stage-94: rgba(17, 19, 24, .94);

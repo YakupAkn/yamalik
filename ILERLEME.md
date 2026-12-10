@@ -846,3 +846,33 @@ Değişen dosyalar: `dizin-olustur.ps1`, `varliklar/site.js`,
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; görsel
 denetimleri). Görüntüler `tests/ekran/adim31/`.
 
+## Adım 32 — Kullanılmayan CSS ve JS'i temizle
+
+Yapılan iş: Dört CSS dosyasındaki 203 sınıf, tüm `#id` seçicileri, özel
+değişkenler ve `site.js` içindeki 60 üst düzey fonksiyon; üretilen HTML,
+şablonlar, `site.js` ve `dizin-olustur.ps1` kaynaklarıyla karşılaştırıldı.
+Yalnızca hiçbir yerde üretilmeyen/çağrılmayan parçalar silindi:
+
+- `varliklar/bilesenler.css`: kullanılmayan `.btn-block` kuralı.
+- `varliklar/temel.css`: hiçbir yerde `var()` ile okunmayan `--danger` ve
+  `--stage-55` değişkenleri.
+- `varliklar/site.js`: eski destek tablosundan kalan ve artık çağrılmayan
+  `platformCell`, `fanCell` ve yalnızca `platformCell` tarafından kullanılan
+  `platformsOf` fonksiyonları.
+
+`turkceDestekPanel` içinde hâlâ üretilen `.fan-durum` rozeti ve
+`.dil-etiket` korundu; ilk denemede `.fan-durum` kuralları silinince detay
+sayfası 3 px kısaldı, karşılaştırma yakaladı ve kurallar geri konuldu.
+
+Doğrulama:
+
+- 21 tam sayfa ekran görüntüsü (7 sayfa × 360/768/1440) temizlik öncesi ve
+  sonrası karşılaştırıldı: 21/21 aynı, sayfa yükseklikleri değişmedi.
+- `node --check varliklar/site.js` geçti.
+- Kontrol betiği geçti (27 sayfa, 360/768/1440 px; görsel ve erişilebilirlik
+  denetimleri dâhil).
+
+Değişen dosyalar: `varliklar/bilesenler.css`, `varliklar/temel.css`,
+`varliklar/site.js`, `ILERLEME.md`, `tests/ekran/adim32/`.
+Test sonucu: Tüm kontroller geçti. Görünüm değişmedi.
+
