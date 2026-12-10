@@ -1027,7 +1027,8 @@
 
     const patches = Array.isArray(game.yamalar) ? game.yamalar : [];
     if (patches.length) {
-      const downloads = el('div');
+      const sticky = el('div', 'indir-yapiskan');
+      const downloads = el('div', 'dl-list');
       downloads.id = 'indir';
       patches.forEach(function (patch) {
         const card = el('div', 'download-card');
@@ -1044,10 +1045,8 @@
         card.appendChild(download);
         downloads.appendChild(card);
       });
-      downloads.style.display = 'flex';
-      downloads.style.flexDirection = 'column';
-      downloads.style.gap = '16px';
-      aside.appendChild(downloads);
+      sticky.appendChild(downloads);
+      aside.appendChild(sticky);
     } else {
       const panel = el('section', 'panel');
       panel.appendChild(el('h2', null, 'İndirme'));
@@ -1260,24 +1259,37 @@
 
   function turkceDestekPanel(game) {
     const d = destekOf(game);
-    const panel = el('section', 'panel');
+    const panel = el('section', 'panel destek-panel');
     panel.appendChild(el('h2', null, 'Türkçe Destek Durumu'));
-    const list = el('dl', 'info-list');
+
+    const table = el('table', 'destek-tablo');
+    const caption = el('caption', 'sr-only', 'Oyunun Türkçe destek durumu');
+    table.appendChild(caption);
+    const thead = el('thead');
+    const headRow = el('tr');
+    headRow.appendChild(el('th', null, 'Bileşen'));
+    headRow.appendChild(el('th', null, 'Durum'));
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = el('tbody');
     [['Arayüz', d.arayuz], ['Altyazı', d.altyazi], ['Dublaj', d.dublaj]].forEach(function (row) {
-      const line = el('div');
-      line.appendChild(el('dt', null, row[0]));
-      const dd = el('dd');
-      dd.appendChild(dilEtiket(row[1]));
-      line.appendChild(dd);
-      list.appendChild(line);
+      const tr = el('tr');
+      tr.appendChild(el('th', null, row[0]));
+      const td = el('td');
+      td.appendChild(dilEtiket(row[1]));
+      tr.appendChild(td);
+      tbody.appendChild(tr);
     });
-    const fanLine = el('div');
-    fanLine.appendChild(el('dt', null, 'Fan yama'));
-    const fanDd = el('dd');
-    fanDd.appendChild(el('span', 'fan-durum ' + (d.fanYama ? 'var' : 'yok'), d.fanYama ? 'Var' : 'Yok'));
-    fanLine.appendChild(fanDd);
-    list.appendChild(fanLine);
-    panel.appendChild(list);
+    const fanTr = el('tr');
+    fanTr.appendChild(el('th', null, 'Fan yama'));
+    const fanTd = el('td');
+    fanTd.appendChild(el('span', 'fan-durum ' + (d.fanYama ? 'var' : 'yok'), d.fanYama ? 'Var' : 'Yok'));
+    fanTr.appendChild(fanTd);
+    tbody.appendChild(fanTr);
+    table.appendChild(tbody);
+    panel.appendChild(table);
+
     if (d.fanYama) {
       const scope = el('p', 'compat-warn');
       const items = [];

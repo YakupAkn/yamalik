@@ -298,3 +298,29 @@ Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). Kart tıklama
 testi kapak bağlantısına yönlendirildi (kartın ortası başlık metnine denk
 geldiği için tıklama bağlantıya ulaşmıyordu); davranış değişmedi, test
 gerçek bağlantıyı hedefliyor. Görüntüler 	ests/ekran/adim14/.
+
+## Adım 15 — Detay sayfası: destek tablosu ve sabit indirme kartı
+
+Yapılan iş: Oyun detay sayfasının sağ sütunu ve destek bölümü düzenlendi.
+
+- "Türkçe Destek Durumu" artık gerçek bir `table`: "Bileşen / Durum"
+  başlıkları, ferah satır aralıkları ve ince ayırıcı çizgiler. Satırlar
+  Arayüz, Altyazı, Dublaj, Fan yama. Durum etiketleri (Türkçe/İngilizce/Var)
+  sağa hizalı. Tabloya ekran okuyucu için `caption` eklendi.
+- İndirme kartları masaüstünde sabit (`position: sticky`): sayfa
+  kaydırılırken "İndir" butonları üstte kalıyor. 960 px altında sabitlik
+  kapanıyor, kart normal akışa dönüyor; böylece mobilde "İndir" erişilebilir
+  kalıyor.
+- Aynı davranış statik üretimde (`dizin-olustur.ps1` → `indir-yapiskan`)
+  ve JS ile çizilen detayda (`site.js`) birebir uygulandı; inline stil
+  yerine `.dl-list` sınıfı kullanılıyor.
+- Sağ sütunun kendi yapışkanlığı kaldırıldı; yalnızca indirme grubu
+  yapışıyor, böylece "Bilgiler" paneli normal akışta kalıyor.
+
+Değişen dosyalar: dizin-olustur.ps1, arliklar/site.js,
+arliklar/stil.css, üretilen oyun sayfaları, eriler/*.json, eed.xml,
+sitemap.xml, ILERLEME.md.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). 1440 px'te
+kaydırma sırasında indirme grubu `top: 82px`'te sabit kalıyor; 360 px'te
+`position: static`. Görüntüler 	ests/ekran/adim15/.

@@ -290,6 +290,7 @@ function Get-GameDetailHtml($game, [string]$kok) {
 
     $patches = @($game.yamalar)
     if ($patches.Count) {
+        [void]$sb.AppendLine('        <div class="indir-yapiskan">')
         [void]$sb.AppendLine('        <div class="dl-list" id="indir">')
         foreach ($patch in $patches) {
             [void]$sb.AppendLine('          <div class="download-card">')
@@ -300,6 +301,7 @@ function Get-GameDetailHtml($game, [string]$kok) {
             [void]$sb.AppendLine('            <a class="btn btn-primary" href="' + $kok + (Html (SafeHref ([string]$patch.sayfa) '')) + '" title="' + (Html ([string]$patch.ad)) + '">İndir</a>')
             [void]$sb.AppendLine('          </div>')
         }
+        [void]$sb.AppendLine('        </div>')
         [void]$sb.AppendLine('        </div>')
     } else {
         [void]$sb.AppendLine('        <section class="panel"><h2>İndirme</h2><p>Bu oyun için henüz indirilebilir bir paket eklenmedi.</p></section>')
