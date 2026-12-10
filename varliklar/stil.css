@@ -390,6 +390,16 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
   font-size: var(--fs-16);
   max-width: 560px;
 }
+.feature .feature-now {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: var(--fs-12);
+}
+.feature .feature-now a {
+  color: var(--accent-soft);
+  font-weight: 700;
+}
+.feature .feature-now a:hover { color: var(--accent-bright); }
 .feature-actions {
   display: flex;
   gap: 10px;

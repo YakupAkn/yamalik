@@ -231,3 +231,27 @@ Değişen dosyalar: arliklar/site.js, arliklar/stil.css,
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px) ve yeni
 `check_rail` testleri dahil tümü yeşil. Görüntüler 	ests/ekran/adim11/.
+
+## Adım 12 — Ana sayfa üst bölümü
+
+Yapılan iş: Ana sayfanın üst bölümü sadeleştirildi.
+
+- Görünür tek `h1` artık `Oyunlarını Türkçe oyna`. Bölümdeki eski
+  "öne çıkan oyun" başlığı (`h2`) kaldırıldı; gereksiz `sr-only`
+  `h1` de silindi, böylece sayfada yalnızca bir adet `h1` var.
+- Kısa değer cümlesi tek paragrafa indirildi: "Menüler, altyazılar ve oyun
+  içi belgeler için elle hazırlanmış yamalar; her paket sürüm numarası ve
+  SHA-256 doğrulamasıyla yayınlanır."
+- Buton sayısı iki: `Yamaları Gör` (`#tum-oyunlar` bölümüne kaydırır)
+  ve `Kurulum Rehberi`. Her ikisi de site içi, yeni sekme açmıyor.
+- Öne çıkan oyun bilgisi artık küçük bir satır: "Öne çıkan: <oyun>".
+  `site.js` bu satırı veriden dolduruyor ve oyunun detay sayfasına
+  bağlıyor; veri gelmezse statik SCP bağlantısı kalıyor.
+- `feature-actions` içeriği JS ile üretilmiyor; statik HTML. Böylece JS
+  kapalıyken de iki buton görünür.
+
+Değişen dosyalar: index.html, arliklar/site.js, arliklar/stil.css,
+ILERLEME.md.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). Tarayıcıda
+`h1` sayısı 1, üst bölüm butonları 2. Görüntüler 	ests/ekran/adim12/.

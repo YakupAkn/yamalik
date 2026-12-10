@@ -433,14 +433,14 @@
       }
     }
 
-    const eyebrow = document.getElementById('feature-eyebrow');
-    if (eyebrow) eyebrow.textContent = 'Öne çıkan • ' + (game.etiket || 'PC');
-
-    const title = document.getElementById('feature-title');
-    if (title) title.textContent = game.ad;
-
-    const desc = document.getElementById('feature-desc');
-    if (desc) desc.textContent = game.kisa || '';
+    const now = document.getElementById('feature-now');
+    if (now) {
+      clear(now);
+      now.appendChild(document.createTextNode('Öne çıkan: '));
+      const link = el('a', null, game.ad);
+      link.href = detailHref(game.slug);
+      now.appendChild(link);
+    }
 
     const pills = document.getElementById('feature-pills');
     if (pills) {
@@ -449,21 +449,6 @@
       const patches = Array.isArray(game.yamalar) ? game.yamalar : [];
       if (patches.length) pills.appendChild(el('span', 'pill', patches.length + ' indirme paketi'));
       pills.appendChild(el('span', 'pill', 'Ücretsiz'));
-    }
-
-    const actions = document.getElementById('feature-actions');
-    if (actions) {
-      clear(actions);
-      const detail = el('a', 'btn btn-ghost', 'Detayı Gör');
-      detail.href = detailHref(game.slug);
-      actions.appendChild(detail);
-
-      const patches = Array.isArray(game.yamalar) ? game.yamalar : [];
-      if (patches.length) {
-        const download = el('a', 'btn btn-primary', 'Yamayı İndir');
-        download.href = downloadHref(game.slug, patches[0]);
-        actions.appendChild(download);
-      }
     }
   }
 
