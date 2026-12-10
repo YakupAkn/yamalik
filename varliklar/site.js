@@ -87,7 +87,19 @@
       .replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g')
       .replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/â/g, 'a')
       .replace(/î/g, 'i').replace(/û/g, 'u')
-      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Sorgudaki her kelime metinde geçmeli. "ş/s", "ı/i" ve büyük/küçük
+  // farkı yok sayılır; böylece "YAMA nasil" ile "yama nasıl" aynıdır.
+  function aramaEslesir(metin, sorgu) {
+    const parcalar = Array.isArray(sorgu) ? sorgu : aramaMetni(sorgu).split(' ').filter(Boolean);
+    if (!parcalar.length) return true;
+    const hedef = ' ' + aramaMetni(metin) + ' ';
+    return parcalar.every(function (parca) { return hedef.indexOf(parca) !== -1; });
   }
 
   async function getJSON(url) {
@@ -376,7 +388,7 @@
   function gameMatchesQuery(game, term) {
     if (!term) return true;
     const text = [game.ad, game.kisa, game.gelistirici].filter(Boolean).join(' ');
-    return aramaMetni(text).indexOf(aramaMetni(term)) !== -1;
+    return aramaEslesir(text, term);
   }
 
   function readQuery() {
@@ -508,7 +520,8 @@
   function renderFeature(games) {
     const feature = document.getElementById('feature');
     if (!feature || !games.length) return;
-    const game = games.find(function (item) { return item.slug === 'scp-containment-breach'; }) || games[0];
+    const secili = feature.getAttribute('data-one-cikan') || '';
+    const game = games.find(function (item) { return item.slug === secili; }) || games[0];
 
     const bg = assetPath((Array.isArray(game.galeri) && game.galeri[0]) || '') || coverOf(game);
     if (bg) {
@@ -1288,10 +1301,10 @@
       const term = aramaMetni(input ? input.value.trim() : '');
       let shown = 0;
       items.forEach(function (item) {
-        const metin = aramaMetni(item.getAttribute('data-arama') || item.textContent);
+        const metin = item.getAttribute('data-arama') || item.textContent;
         const kat = item.getAttribute('data-kategori') || '';
         const okKategori = kategori === 'tum' || kat === kategori;
-        const okTerm = !term || metin.indexOf(term) !== -1;
+        const okTerm = !term || aramaEslesir(metin, input ? input.value : '');
         const ok = okKategori && okTerm;
         item.hidden = !ok;
         if (!ok) item.open = false;
@@ -1408,7 +1421,7 @@
         const tur = record.tur || 'oyun';
         if (tip !== 'tum' && tur !== tip) return false;
         if (!term) return true;
-        return aramaMetni(record.metin).includes(term) || aramaMetni(record.ad).includes(term);
+        return aramaEslesir((record.metin || '') + ' ' + (record.ad || ''), yazilan);
       });
 
       chips.forEach(function (chip) {
@@ -2040,7 +2053,6 @@
 
   function initHeaderSearch() {
     const forms = document.querySelectorAll('.searchbox');
-    const mobile = window.matchMedia('(max-width: 460px)');
     let records = null;
     let loading = false;
 
@@ -2131,29 +2143,28 @@
         }
         const list = await loadRecords();
         if (input.value.trim() !== term) return;
-        const needle = aramaMetni(term);
         const matches = list.filter(function (record) {
-          return aramaMetni(record.metin).includes(needle) || aramaMetni(record.ad).includes(needle);
+          return aramaEslesir((record.metin || '') + ' ' + (record.ad || ''), term);
         });
         renderSuggest(term, matches);
       }
 
       close();
 
-      button.addEventListener('click', function (event) {
-        if (!mobile.matches) return;
-        if (!form.classList.contains('open')) {
-          event.preventDefault();
-          open();
-          return;
-        }
-        if (!input.value.trim()) {
-          event.preventDefault();
-          close();
-        }
-      });
+      // Arama yazılırken üst menü kısa süreliğine yana kayar.
+      const header = form.closest('.site-header');
+      let kaydirmaZamani = 0;
 
-      input.addEventListener('input', function () { update(); });
+      input.addEventListener('input', function () {
+        if (header && !header.classList.contains('arama-kaydir')) {
+          header.classList.add('arama-kaydir');
+        }
+        clearTimeout(kaydirmaZamani);
+        kaydirmaZamani = setTimeout(function () {
+          if (header) header.classList.remove('arama-kaydir');
+        }, 900);
+        update();
+      });
       input.addEventListener('focus', function () {
         if (Date.now() - sonKapatma < 250) return;
         if (input.value.trim()) update();
@@ -2201,13 +2212,8 @@
       document.addEventListener('click', function (event) {
         if (!form.contains(event.target)) {
           hideSuggest();
-          if (mobile.matches) close();
         }
       });
-
-      if (typeof mobile.addEventListener === 'function') {
-        mobile.addEventListener('change', close);
-      }
     });
   }
 

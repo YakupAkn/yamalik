@@ -586,36 +586,22 @@
 @media (max-width: 460px) {
   .wrap { padding: 0 14px; }
   .brand { order: 0; font-size: var(--fs-16); }
+  /* Arama kutusu simgeye küçülmesin: her zaman görünür kalsın ve
+     açılırken menünün üstüne binmesin. */
   .searchbox {
     order: 1;
+    flex: 1 1 160px;
     min-width: 0;
-    flex: 0 0 auto;
     margin-left: auto;
-    background: transparent;
-    border-color: transparent;
-    overflow: visible;
-  }
-  .searchbox input { display: none; }
-  .searchbox button {
-    background: var(--input-bg);
-    border: 1px solid var(--input-border);
-    border-radius: 4px;
-    padding: 7px 10px;
-    font-size: var(--fs-16);
-  }
-  .searchbox.open {
-    order: 2;
-    flex: 1 1 100%;
     background: var(--input-bg);
     border-color: var(--input-border);
     overflow: visible;
   }
-  .searchbox.open input { display: block; }
-  .searchbox.open button {
-    background: transparent;
-    border-color: transparent;
-    border-radius: 0;
+  .searchbox input {
+    display: block;
+    padding: 8px 10px;
   }
+  .searchbox button { padding: 8px 9px; }
   .search-suggest {
     left: 0;
     right: 0;

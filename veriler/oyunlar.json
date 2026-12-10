@@ -1,6 +1,6 @@
 {
     "surum":  2,
-    "guncelleme":  "2026-12-10 19:42",
+    "guncelleme":  "2026-12-10 21:06",
     "oyunlar":  [
                     {
                         "slug":  "i-have-no-mouth-and-i-must-scream",
@@ -106,6 +106,7 @@
                                             "bayt":  44274514,
                                             "uzanti":  "zip",
                                             "aciklama":  "",
+                                            "tarih":  "2026-12-09",
                                             "harici":  false,
                                             "sha256":  "e71c8ada9873faebc832246ab4539834e72227147a9e17c9165912a5414eb6e6",
                                             "dogrulama":  "",
@@ -114,6 +115,8 @@
                                         }
                                     ],
                         "guncelleme":  "2026-12-09",
+                        "yeniEtiket":  "YENİ",
+                        "yayin":  "2026-12-09",
                         "ilgiliYazilar":  [
                                               {
                                                   "slug":  "turkce-yama-neden-calismiyor",
@@ -235,6 +238,7 @@
                                             "bayt":  2121448,
                                             "uzanti":  "zip",
                                             "aciklama":  "Oyun v1.0.4 uyumlu resources.assets + level1 kurulum paketi.",
+                                            "tarih":  "2026-12-06",
                                             "harici":  true,
                                             "sha256":  "e8ad2b8e3bdc3fd4365e11daf8636871bf606417ebdf24234b6f5fd9a6a01335",
                                             "dogrulama":  "",
@@ -250,6 +254,7 @@
                                             "bayt":  4182118,
                                             "uzanti":  "csv",
                                             "aciklama":  "5.854 satırlık kaynak çeviri tablosu; id, en ve tr sütunları.",
+                                            "tarih":  "2026-12-06",
                                             "harici":  true,
                                             "sha256":  "b020fd0200a8d9d0f0aae9a19f0ce7312f098de5064d6779eed78eccfb045f3f",
                                             "dogrulama":  "",
@@ -258,6 +263,8 @@
                                         }
                                     ],
                         "guncelleme":  "2026-12-06",
+                        "yeniEtiket":  "YENİ",
+                        "yayin":  "2026-12-06",
                         "ilgiliYazilar":  [
                                               {
                                                   "slug":  "mind-scanners-kurulum",
@@ -382,6 +389,7 @@
                                             "bayt":  28793,
                                             "uzanti":  "zip",
                                             "aciklama":  "1.044 metinlik Türkçe dil tablosu ve katalog kaydı.",
+                                            "tarih":  "2026-12-09",
                                             "harici":  true,
                                             "sha256":  "d2a49abc4307034c3252cd5c70a4b061c843676c94584a33448ec8b24ef07898",
                                             "dogrulama":  "",
@@ -390,6 +398,8 @@
                                         }
                                     ],
                         "guncelleme":  "2026-12-09",
+                        "yeniEtiket":  "YENİ",
+                        "yayin":  "2026-12-09",
                         "ilgiliYazilar":  [
                                               {
                                                   "slug":  "turkce-yama-neden-calismiyor",
@@ -509,6 +519,7 @@
                                             "bayt":  99757,
                                             "uzanti":  "zip",
                                             "aciklama":  "Menü, altyazı, eşya, ölüm mesajı ve SCP-294 metinleri; Türkçe + ASCII sürüm.",
+                                            "tarih":  "2026-12-06",
                                             "harici":  true,
                                             "sha256":  "1c0cf53357287381b129c54cdb5e893147e72bdad591ac0bb98514399925d45a",
                                             "dogrulama":  "",
@@ -524,6 +535,7 @@
                                             "bayt":  5589984,
                                             "uzanti":  "zip",
                                             "aciklama":  "Orijinal çözünürlükte 42 belge görseli; dosya adları oyuna hazır.",
+                                            "tarih":  "2026-12-06",
                                             "harici":  true,
                                             "sha256":  "faf72674378e9d9e4a9b98432d8141f223c9850877b48aa8eb5234a011a01a6f",
                                             "dogrulama":  "",
@@ -532,6 +544,8 @@
                                         }
                                     ],
                         "guncelleme":  "2026-12-10",
+                        "yeniEtiket":  "YENİ GÜNCELLEME",
+                        "yayin":  "2026-12-06",
                         "ilgiliYazilar":  [
                                               {
                                                   "slug":  "scp-belgeler-v2",
@@ -544,9 +558,9 @@
                                                   "ozet":  "Türkçe yama indirirken antivirüs uyarısı almak normal mi? Yama dosyalarının neden şüpheli göründüğünü, gerçek riski nasıl ayırt edeceğini ve SHA-256 ile doğrulamayı anlatıyoruz."
                                               },
                                               {
-                                                  "slug":  "yamalik-nedir",
-                                                  "baslik":  "Yamalık nedir? Türkçe yamalar nasıl hazırlanıyor?",
-                                                  "ozet":  "Yamalık\u0027ın nasıl çalıştığını, yamaların hangi dosyaları değiştirdiğini, sürüm uyumluluğunu ve güvenlik yaklaşımını tek yazıda anlatıyoruz."
+                                                  "slug":  "turkce-yama-neden-calismiyor",
+                                                  "baslik":  "Türkçe yama neden çalışmıyor? 9 yaygın sebep ve çözümü",
+                                                  "ozet":  "Yamayı kurdun ama metinler hâlâ İngilizce, oyun açılmıyor veya karakterler bozuk mu? En sık görülen sorunları ve tek tek çözümlerini listeliyoruz."
                                               }
                                           ]
                     }

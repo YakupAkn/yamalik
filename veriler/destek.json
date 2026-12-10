@@ -190,5 +190,97 @@
         "Kurulumda veya oyun içinde sorun yaşarsan **oyunun adını ve sürümünü, yama sürümünü, platformu (Steam, Epic, GOG), sorunun hangi adımda çıktığını ve varsa hata mesajını** not al. Çözümü yukarıdaki sorularda bulamazsan bu bilgilerle [GitHub sayfamızdan](https://github.com/YakupAkn/yamalik/issues) bildirim açabilirsin."
       ]
     }
+  ],
+  "konular": [
+    {
+      "id": "kurulum",
+      "baslik": "Yamayı doğru kurmak",
+      "icerik": "İndirdiğin paketi oyunun doğru klasörüne çıkarmak işin yarısıdır. Oyunu kapat, değişecek klasörün yedeğini al ve zip içindekileri oyun klasörüne kopyala. Hangi dosyanın nereye gideceği her oyunun sayfasında ve [kurulum rehberinde](@/kurulum.html) yazar.",
+      "sorular": [
+        "yama-nasil-kurulur",
+        "oyun-klasoru-bulma",
+        "kurulum-sonrasi",
+        "yonetici-izni"
+      ],
+      "muhtemelSorular": [
+        "yama nasıl kurulur",
+        "zip nereye çıkarılır",
+        "oyun klasörü nerede",
+        "yönetici izni istiyor",
+        "kurulumdan sonra ne yapmalıyım"
+      ]
+    },
+    {
+      "id": "sorun",
+      "baslik": "Çalışmayan yamayı düzeltmek",
+      "icerik": "Yama kuruldu ama metinler İngilizce kaldıysa, oyun açılmıyorsa veya Türkçe karakterler bozuksa sorun genellikle sürüm uyumsuzluğu ya da yanlış klasördür. Oyun sürümünü, hedef klasörü ve yama sürümünü birlikte kontrol et.",
+      "sorular": [
+        "metinler-ingilizce",
+        "oyun-acilmiyor",
+        "bozuk-karakter",
+        "guncelleme-sonrasi",
+        "dogrulama-yama-siler"
+      ],
+      "muhtemelSorular": [
+        "yama çalışmıyor",
+        "metinler ingilizce kaldı",
+        "oyun açılmıyor",
+        "türkçe karakter bozuk",
+        "oyun güncellendi yama bozuldu",
+        "steam doğrulama yamayı sildi"
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "baslik": "Dosya güvenliği ve doğrulama",
+      "icerik": "Yama paketleri çalıştırılabilir program içermez; yalnızca oyunun metin ve görsel dosyalarını değiştirir. Yine de indirdiğin dosyanın değiştirilmediğini SHA-256 özetiyle kontrol edebilir, antivirüs uyarısının nedenini öğrenebilirsin.",
+      "sorular": [
+        "virus-uyarisi",
+        "defender-engeli",
+        "sha256-dogrulama"
+      ],
+      "muhtemelSorular": [
+        "yama virüslü mü",
+        "antivirüs uyarısı",
+        "windows defender sildi",
+        "sha256 nasıl doğrulanır",
+        "dosya güvenli mi"
+      ]
+    },
+    {
+      "id": "genel",
+      "baslik": "Ücretsiz kullanım ve oyun modları",
+      "icerik": "Yamalar ücretsizdir, hesap açman gerekmez ve oyunun kendisini içermez. Çevrim dışı tek oyunculu kullanım için hazırlanır; kayıt dosyalarına dokunmaz. Çok oyunculu bir oyunda dosya değiştirmek sunucu kurallarına aykırı olabilir.",
+      "sorular": [
+        "ucretsiz-mi",
+        "cevrim-ici-modlar",
+        "kayit-dosyasi"
+      ],
+      "muhtemelSorular": [
+        "yamalar ücretsiz mi",
+        "hesap açmam gerekir mi",
+        "çok oyunculu da çalışır mı",
+        "banlanır mıyım",
+        "kayıt dosyam bozulur mu"
+      ]
+    },
+    {
+      "id": "kaldirma",
+      "baslik": "Yamayı kaldırma ve iletişim",
+      "icerik": "Yamayı geri almanın en güvenli yolu kurulum öncesi aldığın yedeği geri kopyalamak ya da Steam dosya doğrulamasını çalıştırmaktır. Çözemediğin bir sorun varsa oyun adı, sürüm ve hata mesajıyla bildirim açabilirsin.",
+      "sorular": [
+        "yama-kaldirma",
+        "harici-disk",
+        "hata-bildirimi",
+        "yama-onerisi"
+      ],
+      "muhtemelSorular": [
+        "yama nasıl kaldırılır",
+        "eski haline nasıl dönerim",
+        "harici diskte sorun olur mu",
+        "hata nasıl bildirilir",
+        "yeni oyun önerebilir miyim"
+      ]
+    }
   ]
 }

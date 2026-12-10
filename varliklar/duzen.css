@@ -34,6 +34,18 @@
   gap: 20px;
   flex: 1;
   min-width: 0;
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+/* Arama yazılırken menü kısa süreliğine yana kayar, sonra yerine döner. */
+.site-header.arama-kaydir .main-nav {
+  transform: translateX(18px);
+  opacity: .25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-nav { transition: none; }
+  .site-header.arama-kaydir .main-nav { transform: none; opacity: 1; }
 }
 .main-nav a {
   color: var(--nav-text);

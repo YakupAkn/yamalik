@@ -5,17 +5,18 @@
     <link>https://yakupakn.github.io/yamalik/blog/</link>
     <description>Türkçe yama sürüm notları, kurulum rehberleri ve site haberleri.</description>
     <language>tr</language>
-    <lastBuildDate>Thu, 10 Dec 2026 19:42:32 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 21:06:33 GMT</lastBuildDate>
     <atom:link href="https://yakupakn.github.io/yamalik/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Yamalık nedir? Türkçe yamalar nasıl hazırlanıyor?</title>
-      <link>https://yakupakn.github.io/yamalik/blog/yamalik-nedir/</link>
-      <guid isPermaLink="true">https://yakupakn.github.io/yamalik/blog/yamalik-nedir/</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Yamalık&#39;ın nasıl çalıştığını, yamaların hangi dosyaları değiştirdiğini, sürüm uyumluluğunu ve güvenlik yaklaşımını tek yazıda anlatıyoruz.</description>
-      <category>Yamalık</category>
-      <category>hakkında</category>
-      <category>şeffaflık</category>
+      <title>Diğer siteler güvenli mi? Türkçe yama indirirken nelere dikkat etmeli?</title>
+      <link>https://yakupakn.github.io/yamalik/blog/diger-siteler-guvenli-mi/</link>
+      <guid isPermaLink="true">https://yakupakn.github.io/yamalik/blog/diger-siteler-guvenli-mi/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Türkçe yama indireceğin sitenin güvenilir olup olmadığını anlamanın somut yolları: dosya doğrulaması, reklam ve yönlendirme davranışı, hesap zorunluluğu ve şeffaflık. İsim vermeden, kontrol edilebilir ölçütlerle anlatıyoruz.</description>
+      <category>güvenlik</category>
+      <category>rehber</category>
+      <category>site güvenilirliği</category>
+      <category>SHA-256</category>
     </item>
     <item>
       <title>Türkçe yama nasıl kurulur? Baştan sona kurulum rehberi</title>
@@ -26,6 +27,27 @@
       <category>kurulum</category>
       <category>rehber</category>
       <category>yeni başlayan</category>
+    </item>
+    <item>
+      <title>Steam, Epic ve GOG&#39;da Türkçe yama kurulumu arasındaki farklar</title>
+      <link>https://yakupakn.github.io/yamalik/blog/steam-epic-gog-yama-farklari/</link>
+      <guid isPermaLink="true">https://yakupakn.github.io/yamalik/blog/steam-epic-gog-yama-farklari/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Oyunu hangi mağazadan aldığın, yama kurulumunu ve güncelleme davranışını değiştirir. Üç mağaza için pratik farkları ve dikkat edilmesi gerekenleri anlatıyoruz.</description>
+      <category>Steam</category>
+      <category>Epic Games</category>
+      <category>GOG</category>
+      <category>kurulum</category>
+    </item>
+    <item>
+      <title>Yamalık nedir? Türkçe yamalar nasıl hazırlanıyor?</title>
+      <link>https://yakupakn.github.io/yamalik/blog/yamalik-nedir/</link>
+      <guid isPermaLink="true">https://yakupakn.github.io/yamalik/blog/yamalik-nedir/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Yamalık&#39;ın nasıl çalıştığını, yamaların hangi dosyaları değiştirdiğini, sürüm uyumluluğunu ve güvenlik yaklaşımını tek yazıda anlatıyoruz.</description>
+      <category>Yamalık</category>
+      <category>hakkında</category>
+      <category>şeffaflık</category>
     </item>
     <item>
       <title>Türkçe yama neden çalışmıyor? 9 yaygın sebep ve çözümü</title>
@@ -46,17 +68,6 @@
       <category>Steam</category>
       <category>doğrulama</category>
       <category>sorun giderme</category>
-    </item>
-    <item>
-      <title>Steam, Epic ve GOG&#39;da Türkçe yama kurulumu arasındaki farklar</title>
-      <link>https://yakupakn.github.io/yamalik/blog/steam-epic-gog-yama-farklari/</link>
-      <guid isPermaLink="true">https://yakupakn.github.io/yamalik/blog/steam-epic-gog-yama-farklari/</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Oyunu hangi mağazadan aldığın, yama kurulumunu ve güncelleme davranışını değiştirir. Üç mağaza için pratik farkları ve dikkat edilmesi gerekenleri anlatıyoruz.</description>
-      <category>Steam</category>
-      <category>Epic Games</category>
-      <category>GOG</category>
-      <category>kurulum</category>
     </item>
     <item>
       <title>Türkçe yama virüs mü? Antivirüs uyarıları ve dosya güvenliği</title>

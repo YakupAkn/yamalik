@@ -588,6 +588,7 @@ function Get-GameCardHtml($game, [string]$kok) {
     if ($durum) { [void]$sb.AppendLine('    <p class="card-status">' + (Html $durum) + '</p>') }
     $patchCount = @($game.yamalar).Count
     $meta = New-Object System.Text.StringBuilder
+    if ($game.yeniEtiket) { [void]$meta.Append('<span class="yeni-etiket">' + (Html ([string]$game.yeniEtiket)) + '</span>') }
     $tagLimit = if ($patchCount -gt 1) { 2 } else { 3 }
     foreach ($tur in @($game.turler | Select-Object -First $tagLimit)) {
         if ($tur) { [void]$meta.Append('<span class="tag">' + (Html ([string]$tur)) + '</span>') }
@@ -628,7 +629,9 @@ function Get-PatchGroupsHtml($games, [string]$kok) {
             [void]$sb.AppendLine('    ' + (Get-ImgHtml ([string]$game.kapak) ($game.ad + ' kapak görseli') '' $kok 'loading="lazy"'))
         }
         [void]$sb.AppendLine('    <div>')
-        [void]$sb.AppendLine('      <h2><a href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">' + (Html ([string]$game.ad)) + '</a></h2>')
+        $etiketHtml = ''
+        if ($game.yeniEtiket) { $etiketHtml = ' <span class="yeni-etiket">' + (Html ([string]$game.yeniEtiket)) + '</span>' }
+        [void]$sb.AppendLine('      <h2><a href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">' + (Html ([string]$game.ad)) + '</a>' + $etiketHtml + '</h2>')
         $version = if ($game.surum) { ' • v' + $game.surum } else { '' }
         [void]$sb.AppendLine('      <p>' + $patches.Count + ' indirme paketi • ' + (Html ([string]$game.etiket)) + (Html $version) + '</p>')
         [void]$sb.AppendLine('    </div>')
@@ -693,7 +696,7 @@ function Get-Header([string]$kok, [string]$current, [string]$anchor) {
     $items = @(
         @{ k = 'magaza';   t = 'Mağaza';   h = 'index.html' },
         @{ k = 'yamalar';  t = 'Yamalar';  h = 'yamalar.html' },
-        @{ k = 'rehber';   t = 'Rehber';   h = 'kurulum.html' },
+        @{ k = 'rehber';   t = 'Rehber';   h = 'destek.html' },
         @{ k = 'blog';     t = 'Blog';     h = 'blog/' }
     )
     $nav = New-Object System.Text.StringBuilder
@@ -726,7 +729,7 @@ function Get-Footer([string]$kok) {
 <footer class="site-footer">
   <div class="wrap">
     <span>YAMALIK • Türkçe yama merkezi</span>
-    <span><a href="$($kok)kurulum.html">Kurulum</a> • <a href="$($kok)destek.html">Destek</a> • <a href="$($kok)hakkinda.html">Bilgi</a> • Gayriresmî hayran çalışması</span>
+    <span><a href="$($kok)kurulum.html">Kurulum</a> • <a href="$($kok)destek.html">Rehber</a> • <a href="$($kok)hakkinda.html">Bilgi</a> • Gayriresmî hayran çalışması</span>
   </div>
 </footer>
 "@
@@ -1126,6 +1129,7 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
                 bayt        = $bayt
                 uzanti      = $file.Extension.TrimStart('.').ToLower()
                 aciklama    = $desc
+                tarih       = $file.LastWriteTime.ToString('yyyy-MM-dd')
                 harici      = [bool]$url
                 sha256      = $sha
                 dogrulama   = $verification
@@ -1158,6 +1162,25 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
     }
     $guncellemeTarihi = $gDate
 
+    # Tek etiket: son 7 günde güncelleme varsa "YENİ GÜNCELLEME",
+    # yama yeni yayımlandıysa "YENİ". İkisi birlikte gösterilmez.
+    $enYeniYamaTarihi = [string]($patches | ForEach-Object { [string]$_.tarih } |
+        Where-Object { $_ } | Sort-Object -Descending | Select-Object -First 1)
+    $yeniEtiket = ''
+    $bugun = (Get-Date).Date
+    $gDateObj = $null
+    try { $gDateObj = [datetime]::ParseExact($guncellemeTarihi, 'yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture) } catch { }
+    $yDateObj = $null
+    if ($enYeniYamaTarihi) {
+        try { $yDateObj = [datetime]::ParseExact([string]$enYeniYamaTarihi, 'yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture) } catch { }
+    }
+    if ($gDateObj -and (($bugun - $gDateObj.Date).Days -le 7)) {
+        if ($yDateObj -and $yDateObj.Date -eq $gDateObj.Date) { $yeniEtiket = 'YENİ' }
+        else { $yeniEtiket = 'YENİ GÜNCELLEME' }
+    } elseif ($yDateObj -and (($bugun - $yDateObj.Date).Days -le 7)) {
+        $yeniEtiket = 'YENİ'
+    }
+
     $game = [pscustomobject]@{
         slug          = $slug
         ad            = [string]$meta.ad
@@ -1180,6 +1203,8 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
         degisiklikler = @($meta.degisiklikler)
         yamalar       = @($patches)
         guncelleme    = $guncellemeTarihi
+        yeniEtiket    = $yeniEtiket
+        yayin         = $enYeniYamaTarihi
     }
     [void]$games.Add($game)
 
@@ -1314,6 +1339,31 @@ foreach ($soru in $destekSorular) {
     })
 }
 
+# Rehber sayfasındaki konu başlıkları da aranabilir olsun: başlık, içerik,
+# muhtemel aramalar ve konuya bağlı soruların tamamı dizine girer.
+if ($destekData) {
+    foreach ($konu in @($destekData.konular)) {
+        $kid = [string]$konu.id
+        if ($kid -notmatch '^[a-z0-9-]+$') { continue }
+        $bagliSorular = @($destekSorular | Where-Object { @($konu.sorular) -contains [string]$_.id })
+        $konuText = @(
+            [string]$konu.baslik,
+            (Remove-Markdown ([string]$konu.icerik)),
+            (@($konu.muhtemelSorular) -join ' '),
+            (($bagliSorular | ForEach-Object { "$($_.soru) $(Remove-Markdown ([string]$_.cevap))" }) -join ' ')
+        ) -join ' '
+        [void]$search.Add([pscustomobject]@{
+            slug  = 'destek/konu-' + $kid
+            tur   = 'destek'
+            ad    = [string]$konu.baslik
+            kisa  = 'Konu'
+            kapak = ''
+            metin = $konuText
+            href  = 'destek.html#konu-' + $kid
+        })
+    }
+}
+
 # ---------------------------------------------------------------------------
 # Write data files
 # ---------------------------------------------------------------------------
@@ -1351,6 +1401,15 @@ $indexHtml = [IO.File]::ReadAllText($indexPath, [Text.Encoding]::UTF8)
 $indexHtml = [regex]::Replace($indexHtml, '(?s)<!--KARTLAR-START-->.*?<!--KARTLAR-END-->', "<!--KARTLAR-START-->`n" + $cardHtml + "`n<!--KARTLAR-END-->")
 $indexHtml = [regex]::Replace($indexHtml, '(<span class="pill" id="pill-games">)[^<]*(</span>)', ('${1}' + $games.Count + ' oyun${2}'))
 $indexHtml = [regex]::Replace($indexHtml, '(<span class="pill" id="pill-patches">)[^<]*(</span>)', ('${1}' + @($games | ForEach-Object { @($_.yamalar).Count } | Measure-Object -Sum).Sum + ' indirme paketi${2}'))
+
+# "Öne çıkan" her gün sırayla değişsin; tek bir oyun (ör. SCP) hep üstte kalmasın.
+if ($gamesWithPatches.Count) {
+    $seciliOyun = @($gamesWithPatches)[(Get-Date).DayOfYear % $gamesWithPatches.Count]
+    $oneCikanHtml = 'Öne çıkan: <a href="oyun/' + (Html ([string]$seciliOyun.slug)) + '/">' + (Html ([string]$seciliOyun.ad)) + '</a>'
+    $indexHtml = [regex]::Replace($indexHtml, '(<p class="feature-now" id="feature-now">).*?(</p>)', ('${1}' + $oneCikanHtml + '${2}'))
+    # site.js de aynı oyunu öne çıkarsın: seçimi HTML'den okur.
+    $indexHtml = [regex]::Replace($indexHtml, '(<section class="feature" id="feature"[^>]*data-one-cikan=")[^"]*(")', ('${1}' + (Html ([string]$seciliOyun.slug)) + '${2}'))
+}
 
 # Oyun adları tek kaynaktan: açıklama metinleri ve SSS yanıtları buradan üretilir.
 $gameNames = @($games | ForEach-Object { [string]$_.ad } | Where-Object { $_ })
@@ -1691,17 +1750,29 @@ foreach ($post in $posts) {
 # ---------------------------------------------------------------------------
 if ($destekData) {
     $destekKok = ''
-    $destekTitle = 'Türkçe Yama Kurulum Rehberleri ve Desteği — Yamalık'
-    $destekDesc = 'Türkçe yama kurulumu, sorun giderme, güvenlik ve dosya doğrulama hakkında sık sorulan sorular. Sorununu ara, çözümü bul.'
+    $destekTitle = 'Türkçe Yama Rehberi ve Destek — Yamalık'
+    $destekDesc = 'Türkçe yama kurulumu, sorun giderme, güvenlik ve dosya doğrulama hakkında konular ve sık sorulan sorular. Sorununu ara, çözümü bul.'
     $destekCanonical = "$siteUrl/destek.html"
     $destekJsonLd = Get-JsonLd $destekTitle $destekDesc $destekCanonical '' (Get-DestekFaqGraph $destekSorular)
 
     $destekKategoriSayi = @{}
+    $soruSozluk = @{}
     foreach ($soru in $destekSorular) {
         if ($soru.kategori) {
             $key = [string]$soru.kategori
             if (-not $destekKategoriSayi.ContainsKey($key)) { $destekKategoriSayi[$key] = 0 }
             $destekKategoriSayi[$key] = $destekKategoriSayi[$key] + 1
+        }
+        if ($soru.id) { $soruSozluk[[string]$soru.id] = $soru }
+    }
+    # Konuların "muhtemel aramalar" ifadelerini bağlı sorulara da ekle;
+    # böylece rehber araması günlük dille yazılmış sorguları da bulur.
+    $soruMuhtemel = @{}
+    foreach ($konu in @($destekData.konular)) {
+        foreach ($sid in @($konu.sorular)) {
+            $sid = [string]$sid
+            if (-not $soruMuhtemel.ContainsKey($sid)) { $soruMuhtemel[$sid] = @() }
+            $soruMuhtemel[$sid] += @($konu.muhtemelSorular)
         }
     }
 
@@ -1711,10 +1782,10 @@ if ($destekData) {
     [void]$db.AppendLine('  <nav class="breadcrumb" aria-label="Sayfa yolu">')
     [void]$db.AppendLine('    <a href="index.html">Mağaza</a>')
     [void]$db.AppendLine('    <span class="sep">/</span>')
-    [void]$db.AppendLine('    <span aria-current="page">Destek</span>')
+    [void]$db.AppendLine('    <span aria-current="page">Rehber</span>')
     [void]$db.AppendLine('  </nav>')
     [void]$db.AppendLine('  <section class="destek-hero">')
-    [void]$db.AppendLine('    <h1>Türkçe Yama Kurulum Rehberleri ve Destek</h1>')
+    [void]$db.AppendLine('    <h1>Türkçe Yama Rehberi</h1>')
     [void]$db.AppendLine('    <form class="destek-arama" id="destek-arama-form" role="search" action="destek.html" method="get">')
     [void]$db.AppendLine('      <label class="sr-only" for="destek-arama">Sorunu ara</label>')
     [void]$db.AppendLine('      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>')
@@ -1723,6 +1794,44 @@ if ($destekData) {
     [void]$db.AppendLine('    </form>')
     [void]$db.AppendLine('    <p class="destek-alt-link">Sorun devam mı ediyor? <a href="kurulum.html">Kurulum rehberine</a> veya <a href="blog/">rehber yazılarına</a> göz at.</p>')
     [void]$db.AppendLine('  </section>')
+
+    if (@($destekData.konular).Count) {
+        [void]$db.AppendLine('  <section class="destek-konular" aria-labelledby="konular-baslik">')
+        [void]$db.AppendLine('    <div class="destek-sss-head">')
+        [void]$db.AppendLine('      <h2 id="konular-baslik">Konular</h2>')
+        [void]$db.AppendLine('      <span class="destek-meta">' + @($destekData.konular).Count + ' konu</span>')
+        [void]$db.AppendLine('    </div>')
+        [void]$db.AppendLine('    <div class="konu-grid">')
+        foreach ($konu in @($destekData.konular)) {
+            $kid = [string]$konu.id
+            if ($kid -notmatch '^[a-z0-9-]+$') { continue }
+            $konuSorular = @()
+            foreach ($sid in @($konu.sorular)) {
+                if ($soruSozluk.ContainsKey([string]$sid)) { $konuSorular += $soruSozluk[[string]$sid] }
+            }
+            $aramaParcalari = @([string]$konu.baslik, (Remove-Markdown ([string]$konu.icerik)))
+            $aramaParcalari += @($konu.muhtemelSorular)
+            $aramaParcalari += @($konuSorular | ForEach-Object { [string]$_.soru })
+            $konuArama = Html ((@($aramaParcalari) | Where-Object { $_ }) -join ' ')
+            [void]$db.AppendLine('      <article class="konu-kart" id="konu-' + $kid + '" data-arama="' + $konuArama + '">')
+            [void]$db.AppendLine('        <h3>' + (Html ([string]$konu.baslik)) + '</h3>')
+            [void]$db.AppendLine('        <p>' + (Convert-Inline ([string]$konu.icerik) $destekKok) + '</p>')
+            if ($konuSorular.Count) {
+                [void]$db.AppendLine('        <ul class="konu-sorular">')
+                foreach ($soru in $konuSorular) {
+                    [void]$db.AppendLine('          <li><a href="#soru-' + (Html ([string]$soru.id)) + '">' + (Html ([string]$soru.soru)) + '</a></li>')
+                }
+                [void]$db.AppendLine('        </ul>')
+            }
+            if (@($konu.muhtemelSorular).Count) {
+                [void]$db.AppendLine('        <p class="konu-arama"><span>Muhtemel aramalar:</span> ' + (Html ((@($konu.muhtemelSorular) -join ' · '))) + '</p>')
+            }
+            [void]$db.AppendLine('      </article>')
+        }
+        [void]$db.AppendLine('    </div>')
+        [void]$db.AppendLine('  </section>')
+    }
+
     [void]$db.AppendLine('  <section class="destek-sss" aria-labelledby="sss-baslik">')
     [void]$db.AppendLine('    <div class="destek-sss-head">')
     [void]$db.AppendLine('      <h2 id="sss-baslik">Sıkça Sorulan Sorular</h2>')
@@ -1750,7 +1859,10 @@ if ($destekData) {
             $kategoriId = [string]$soru.kategori
             $kategoriAd = $destekKategoriAd[$kategoriId]
         }
-        $aramaMetni = ((Html ([string]$soru.soru)) + ' ' + (Html (Remove-Markdown ([string]$soru.cevap))) + ' ' + (Html $kategoriAd))
+        $aramaParcalari = @([string]$soru.soru, (Remove-Markdown ([string]$soru.cevap)), $kategoriAd)
+        $aramaParcalari += @($soru.muhtemelSorular)
+        if ($soruMuhtemel.ContainsKey($sid)) { $aramaParcalari += @($soruMuhtemel[$sid]) }
+        $aramaMetni = Html ((@($aramaParcalari) | Where-Object { $_ }) -join ' ')
         [void]$db.AppendLine('      <details id="soru-' + $sid + '" data-kategori="' + (Html $kategoriId) + '" data-arama="' + $aramaMetni + '">')
         [void]$db.AppendLine('        <summary><span class="soru-kategori">' + (Html $kategoriAd) + '</span><span class="soru-metin">' + (Html ([string]$soru.soru)) + '</span></summary>')
         [void]$db.AppendLine('        <p>' + (Convert-Inline ([string]$soru.cevap) $destekKok) + '</p>')

@@ -238,7 +238,7 @@ def check_nav(browser, problems):
             info = page.evaluate(
                 """() => {
                     const nav = document.querySelector('.main-nav');
-                    const link = nav && nav.querySelector('a[href$="kurulum.html"]');
+                    const link = nav && nav.querySelector('a[href$="destek.html"]');
                     if (!nav) return { yok: true };
                     const kutu = link ? link.getBoundingClientRect() : null;
                     return {

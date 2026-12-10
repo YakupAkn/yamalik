@@ -128,6 +128,71 @@ body[data-page="destek"] .site-footer {
 
 .destek-alt-link a { color: #b8aaff; }
 
+/* Rehber konuları: başlık + kısa içerik + muhtemel sorular */
+.destek-konular {
+  max-width: 900px;
+  margin: 30px auto 0;
+}
+
+.konu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.konu-kart {
+  padding: 18px 18px 16px;
+  border: 1px solid #3d3059;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .035);
+}
+
+.konu-kart h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: -.01em;
+}
+
+.konu-kart p {
+  margin: 0 0 10px;
+  color: #b3a8cb;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.konu-kart p a { color: #b8aaff; text-decoration: underline; }
+
+.konu-sorular {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.konu-sorular a {
+  color: #d7cef0;
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 1px dotted #5a4a80;
+}
+
+.konu-sorular a:hover { color: #fff; border-bottom-color: #b8aaff; }
+
+.konu-arama {
+  margin: 0;
+  color: #8f82ad;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.konu-arama span {
+  color: #b8aaff;
+  font-weight: 700;
+}
+
 .destek-sss {
   max-width: 900px;
   margin: 28px auto 0;
@@ -289,6 +354,7 @@ body[data-page="destek"] .site-footer {
 .destek-not a { color: #b8aaff; }
 
 @media (max-width: 620px) {
+  .konu-grid { grid-template-columns: 1fr; }
   .destek-hero { padding-top: 42px; }
   .destek-arama { height: 58px; padding: 0 14px; gap: 9px; }
   .destek-arama button { padding: 8px 14px; }
