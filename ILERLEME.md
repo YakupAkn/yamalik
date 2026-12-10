@@ -611,3 +611,32 @@ Değişen dosyalar: `dizin-olustur.ps1` (indirme şablonu), `varliklar/site.js`,
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; indirme
 denetimi). Görüntüler `tests/ekran/adim25/`.
+
+## Adım 26 — Detay galerisi temayla uyumlu, büyütme Esc ve oklarla
+
+Yapılan iş: Oyun detayındaki galeri palete uyduruldu, büyütmede eksik
+erişilebilirlik ve klavye davranışı tamamlandı.
+
+- Galeri karoları temaya uygun: kart zemini `--code-bg`, kenarlık `--border`,
+  üzerine gelince kenarlık amber (`--line-accent`) oluyor ve sağ altta
+  "+" büyütme işareti beliriyor. Odak halkası (`:focus-visible`) amber;
+  klavyeyle gezen kullanıcı hangi karonun seçili olduğunu görüyor.
+- Büyütme (lightbox) zaten `dialog` rolünde, `aria-modal`, kapatma/önceki/
+  sonraki düğmeleri, `1 / 3` sayacı ve `Esc`/ok tuşlarıyla çalışıyordu;
+  korunan davranışlar artık testle güvenceye alındı. Galeri düğmelerine
+  `aria-haspopup="dialog"` eklendi.
+- Büyütme açılınca odak kapatma düğmesine, kapanınca tıklanan galeri
+  düğmesine dönüyor; `body` kaydırması kilitlenip kapanınca açılıyor.
+  Görsel `object-fit: contain`, genişlik `min(1100px, 92vw)`, yükseklik
+  `82vh`; paletin koyu perdesi ve ince amber kenarlık kullanılıyor.
+- Kontrol betiğine `check_gallery` eklendi: galeri karo sayısı veri
+  kaynağıyla aynı mı, `aria-haspopup` var mı, tıklayınca büyütme açılıyor
+  ve sayaç `1 / N` mi, odak kapatma düğmesinde mi, sağ/sol ok görseli
+  değiştiriyor mu, `Esc` kapatıyor mu, sayfa kaydırması ve odak geri
+  dönüyor mu.
+
+Değişen dosyalar: `varliklar/stil.css`, `varliklar/site.js`,
+`tests/kontrol.py`, `ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; galeri
+denetimi). Görüntüler `tests/ekran/adim26/`.

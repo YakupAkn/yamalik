@@ -781,6 +781,7 @@
       const button = el('button');
       button.type = 'button';
       button.setAttribute('aria-label', 'Galeri görseli ' + (i + 1) + ' büyüt');
+      button.setAttribute('aria-haspopup', 'dialog');
       const img = el('img');
       img.src = src;
       img.alt = '';

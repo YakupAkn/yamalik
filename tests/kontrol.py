@@ -422,6 +422,81 @@ def check_download(browser, problems):
             page.close()
 
 
+def check_gallery(browser, problems):
+    """Detay galerisi temayla uyumlu olmalı; tıklayınca Esc/oklarla çalışan büyütme açılmalı."""
+    data = json.loads((ROOT / "veriler" / "oyunlar.json").read_text(encoding="utf-8"))
+    hedef = ""
+    adet = 0
+    for game in data.get("oyunlar", []):
+        galeri = game.get("galeri") or []
+        if len(galeri) > 1:
+            hedef = "/oyun/%s/" % game.get("slug")
+            adet = len(galeri)
+            break
+    if not hedef:
+        problems.append("galeri denetimi: en az iki görselli oyun bulunamadı")
+        return
+
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    try:
+        page.goto(BASE + hedef, wait_until="networkidle")
+        page.wait_for_timeout(350)
+        dugmeler = page.locator(".gallery button")
+        if dugmeler.count() != adet:
+            problems.append("%s: galeride %d görsel var (%d olmalı)" % (hedef, dugmeler.count(), adet))
+        if not page.locator('.gallery button[aria-haspopup="dialog"]').count():
+            problems.append("%s: galeri düğmelerinde aria-haspopup=dialog yok" % hedef)
+
+        dugmeler.first.scroll_into_view_if_needed()
+        page.wait_for_timeout(150)
+        dugmeler.first.click()
+        page.wait_for_timeout(350)
+        info = page.evaluate(
+            """() => {
+                const box = document.getElementById('lightbox');
+                const img = document.getElementById('lb-img');
+                const count = document.getElementById('lb-count');
+                const style = getComputedStyle(box);
+                return {
+                    gizli: box.hidden,
+                    display: style.display,
+                    kaynak: img ? (img.currentSrc || img.src) : '',
+                    sayac: count ? count.textContent.trim() : '',
+                    odak: document.activeElement ? document.activeElement.className : ''
+                };
+            }"""
+        )
+        if info["gizli"] or info["display"] == "none":
+            problems.append("%s: galeri görseline tıklayınca büyütme açılmıyor" % hedef)
+        elif info["sayac"] != "1 / %d" % adet:
+            problems.append("%s: büyütmede sayaç yanlış (%s)" % (hedef, info["sayac"]))
+        if not info["kaynak"]:
+            problems.append("%s: büyütmede görsel kaynağı boş" % hedef)
+        if "lb-close" not in info["odak"]:
+            problems.append("%s: büyütme açılınca odak kapatma düğmesine gitmiyor" % hedef)
+
+        page.keyboard.press("ArrowRight")
+        page.wait_for_timeout(200)
+        if page.inner_text("#lb-count").strip() != "2 / %d" % adet:
+            problems.append("%s: sağ ok büyütmede sonraki görsele geçmiyor" % hedef)
+        page.keyboard.press("ArrowLeft")
+        page.wait_for_timeout(200)
+        if page.inner_text("#lb-count").strip() != "1 / %d" % adet:
+            problems.append("%s: sol ok büyütmede önceki görsele geçmiyor" % hedef)
+
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(250)
+        if not page.evaluate("document.getElementById('lightbox').hidden"):
+            problems.append("%s: Esc büyütmeyi kapatmıyor" % hedef)
+        if page.evaluate("document.body.style.overflow"):
+            problems.append("%s: büyütme kapanınca sayfa kaydırması açılmıyor" % hedef)
+        odak = page.evaluate("document.activeElement ? document.activeElement.getAttribute('aria-label') : ''")
+        if odak != "Galeri görseli 1 büyüt":
+            problems.append("%s: büyütme kapanınca odak galeri düğmesine dönmüyor (%s)" % (hedef, odak))
+    finally:
+        page.close()
+
+
 def check_seo(problems):
     """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
     site = "https://yakupakn.github.io/yamalik/"
@@ -686,6 +761,7 @@ def run(shots=None, update_baseline=False):
             check_nav(browser, problems)
             check_filters(browser, problems)
             check_download(browser, problems)
+            check_gallery(browser, problems)
             browser.close()
     finally:
         server.terminate()
