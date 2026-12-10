@@ -28,7 +28,7 @@ oyunlar/
   scp-containment-breach/
     oyun.json          açıklama, özellikler, kurulum adımları, notlar
     kapak.jpg          kart ve detay kapağı
-    galeri/            1.jpg, 2.jpg, 3.jpg ...
+    galeri/            1.jpg, 2.jpg, 3.jpg ... (+ üretilen .webp kopyaları)
     yamalar/           yerel kopyalar (git'e girmez, Releases'te yayınlanır)
   mind-scanners/
     ...
@@ -39,36 +39,91 @@ blogu/
 sablonlar/
   sayfa.html           üretilen sayfaların ortak kabuğu
 varliklar/
-  stil.css             ortak görünüm
+  temel.css            renk, yazı tipi ve ölçü değişkenleri
+  duzen.css            üst menü, hero, alt bilgi
+  bilesenler.css       kart, düğme, panel, galeri
+  sayfalar.css         sayfa düzenleri + responsive kurallar (en sonda)
+  destek.css, destek-ek.css   destek sayfasına özel kurallar
   site.js              JSON verisini güvenli DOM API'leriyle işler
+  fontlar/             Manrope (self-hosted, OFL)
 veriler/
   oyunlar.json         üretilen oyun dizini
   arama.json           üretilen arama dizini
   blog.json            üretilen blog dizini
+  gorseller.json       görsel boyutları ve WebP yolları (üretilir)
 oyun/  indir/  blog/   üretilen statik sayfalar
+tests/
+  kontrol.py           Playwright tabanlı kontrol betiği
+  baslangic-indirmeler.json   indirme adresi/SHA-256 başlangıç kaydı
+  ekran/               adım adım tam sayfa ekran görüntüleri
+araclar/
+  webp-olustur.py      JPEG görsellerden WebP kopyası üretir
 dizin-olustur.ps1      klasör tarayıcı / sayfa ve JSON üretici
+sunucu.py              yerel önizleme sunucusu
 ```
 
 ### Yeni oyun ekleme
 
 1. `oyunlar/` altında küçük harfli, tireli bir klasör aç: `oyunlar/yeni-oyun/`.
-2. İçine `oyun.json`, `kapak.jpg`, `galeri/` ve `yamalar/` ekle.
-3. `oyun.json` içinde en az `ad` alanı bulunsun. İsteğe bağlı alanlar:
-   `etiket`, `kisa`, `gelistirici`, `cikis`, `turler`, `aciklama`,
-   `ozellikler`, `kurulum`, `notlar`, `istatistikler`, `surum`,
-   `degisiklikler`, `yamaAdlari`, `yamaAciklamalari`, `oneCikanYama`,
-   `gizliYamalar`, `hariciYamalar`.
-   `degisiklikler` her kaydında `surum`, `tarih` ve `maddeler` alanlarını taşır.
-4. Dizini ve sayfaları yenile:
+   Klasör adı aynı zamanda sayfa adresi olur (`/oyun/yeni-oyun/`).
+2. İçine `oyun.json`, `kapak.jpg` (4:5 dikey önerilir), `galeri/` ve
+   `yamalar/` ekle. Galeriye en az bir görsel koy; dosya adlarını
+   `1.jpg`, `2.jpg` gibi sıralı tut.
+3. `oyun.json` içinde en az `ad` alanı bulunsun. Zorunlu alanlar:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\dizin-olustur.ps1
-```
+   ```json
+   {
+     "ad": "Oyunun Adı",
+     "slug": "yeni-oyun",
+     "kisa": "Kart ve meta açıklamasında görünen tek cümle.",
+     "turler": ["Macera"],
+     "gelistirici": "Stüdyo",
+     "cikis": "2020",
+     "surum": "1.0.0",
+     "etiket": "PC (Steam)"
+   }
+   ```
+
+   `slug` klasör adıyla aynı olmalı (küçük harf, tire, Türkçe karakter yok).
+   İsteğe bağlı alanlar: `kisa`, `gelistirici`, `cikis`, `turler`,
+   `aciklama`, `ozellikler`, `kurulum`, `notlar`, `istatistikler`, `surum`,
+   `uyumluluk` (`surum`, `platform`, `uyari`), `degisiklikler`,
+   `yamaAdlari`, `yamaAciklamalari`, `oneCikanYama`, `gizliYamalar`,
+   `hariciYamalar`.
+   `degisiklikler` her kaydında `surum`, `tarih` ve `maddeler` alanlarını taşır.
+4. Yama dosyalarını `yamalar/` altına koy (depoya girmez) ve yayınlandıktan
+   sonra `hariciYamalar` içinde adres + SHA-256 ile eşle. Birden fazla paket
+   varsa `yamaAdlari` / `yamaAciklamalari` ile görünen adları belirle.
+5. Görselleri WebP'ye çevir (JPEG yedek olarak kalır):
+
+   ```powershell
+   python araclar/webp-olustur.py
+   ```
+
+   Betik `veriler/gorseller.json` içine genişlik, yükseklik ve `.webp`
+   yolunu yazar; sayfalar `<picture>` ile WebP, `<img>` ile JPEG sunar.
+6. Dizini ve sayfaları yenile:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\dizin-olustur.ps1
+   ```
 
 Betik galerideki tüm görselleri ve `yamalar/` içindeki tüm dosyaları otomatik
 toplar, boyutlarını hesaplar, JSON dosyalarını ve statik sayfaları UTF-8 olarak
 yazar. Görsel veya yama dosyası ekledikten sonra betiği tekrar çalıştırmak
 yeterlidir.
+
+7. Kontrol betiğini çalıştır (aşağıdaki "Kontrol betiği" bölümü). Yeni oyun
+   kartı, galerisi, indirme sayfası ve bağlantıları otomatik taranır.
+
+Notlar:
+
+- `guncelleme` tarihi elle yazılmaz; `oyun.json` ve oyun klasöründeki içerik
+  dosyalarının en yeni değişiklik zamanından hesaplanır. `.webp` kopyaları bu
+  hesaba katılmaz.
+- Oyun sayfasındaki "İlgili rehberler" ve blog yazısındaki "İlgili oyunlar"
+  bağlantıları etiketlere ve slug'lara göre otomatik kurulur; ek alan
+  gerekmez.
 
 ### Blog yazısı ekleme
 
@@ -92,6 +147,55 @@ okunduğu için sayfaların `file://` yerine HTTP üzerinden açılması gerekir
 gibi gizli dosyaları ve klasör listelerini dışarı verir. `sunucu.py` bunları
 404 ile kapatır, bilinmeyen yollarda `404.html` sunar ve güvenlik başlıkları
 (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) ekler.
+
+## Kontrol betiği
+
+Site değişiklikleri `tests/kontrol.py` ile doğrulanır. Betik kendi yerel
+sunucusunu açar, ardından gerçek Chromium'da sayfaları gezer:
+
+```powershell
+cd C:\Projeler\yamalik
+$env:PYTHONIOENCODING = 'utf-8'
+python tests/kontrol.py
+```
+
+Gerekenler: Python 3, `playwright` ve Chromium (`playwright install
+chromium`). Betik yaklaşık 5–8 dakika sürer.
+
+Denetlenenler:
+
+- **Bağlantılar ve sayfalar:** ana sayfa, yamalar, tüm oyun/indirme/blog
+  sayfaları ve statik sayfalar açılıyor mu; kırık iç bağlantı, kırık görsel
+  veya konsol hatası var mı.
+- **Taşma:** 360, 768 ve 1440 px genişliklerde yatay taşma yok.
+- **Kart rayı:** ok düğmeleri, klavye gezinmesi, sürükleyerek kaydırma ve
+  uçlarda pasiflik.
+- **Menü, filtre, arama:** mobil menü, 5 kategori filtresi, `?q=` araması ve
+  Türkçe karakterden bağımsız eşleşme, sonuçsuz durum.
+- **İndirme:** doğrudan dosya bağlantısı, SHA-256 özetinin gerçek dosyayla
+  eşleşmesi (`tests/baslangic-indirmeler.json`), mobil sabit indirme çubuğu.
+- **Galeri ve büyütme:** lightbox, Esc/ok tuşları, odak tuzağı.
+- **JavaScript kapalı:** içerik ve doğrudan indirme bağlantıları görünür.
+- **Erişilebilirlik:** renk kontrastı, alt metinleri, başlık sırası, tek
+  `h1`, görünür odak halkası, `prefers-reduced-motion`.
+- **SEO:** benzersiz title/description, canonical, `og:*`, JSON-LD
+  (`BreadcrumbList` dâhil), sitemap/robots, `404` ve `detay.html` dışlaması.
+- **Görseller:** her `<img>` için boyut ve WebP/JPEG kaynağı, eksik dosya yok.
+
+Faydalı seçenekler:
+
+```powershell
+python tests/kontrol.py --shots tests/ekran/yeni   # tam sayfa ekran görüntüleri
+python tests/kontrol.py --update-baseline          # indirme SHA-256 kaydını yenile
+```
+
+`--shots` verilen klasöre 27 sayfanın tam sayfa PNG'sini yazar; görsel
+değişikliği gözle karşılaştırmak için kullanılır. `--update-baseline` yalnızca
+yama dosyaları bilinçli olarak güncellendiğinde çalıştırılmalıdır.
+
+Bir adımı bitirmeden önce betik geçmiyorsa commit alınmaz; önce üretici
+(`dizin-olustur.ps1`) veya kaynak dosya düzeltilir, üretilen çıktı elle
+değiştirilmez.
 
 ## Yamaların barındırılması (GitHub Releases)
 

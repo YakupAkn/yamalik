@@ -1076,3 +1076,37 @@ Doğrulama:
 Değişen dosyalar: `ILERLEME.md`, `tests/ekran/adim38/`.
 Test sonucu: Tüm kontroller geçti.
 
+## Adım 39 — Kontrol betiği ve yeni oyun ekleme adımları README'de
+
+Yapılan iş: `README.md` güncel yapıya göre yenilendi; test ve içerik ekleme
+akışı belgelendi.
+
+- "Klasör yapısı" güncellendi: `stil.css` yerine dört CSS katmanı
+  (`temel`, `duzen`, `bilesenler`, `sayfalar`) ve `destek*.css`, `fontlar/`,
+  `veriler/gorseller.json`, `tests/`, `araclar/`, `sunucu.py` eklendi.
+- "Yeni oyun ekleme" genişletildi:
+  - klasör adı = sayfa adresi (`/oyun/<slug>/`) ve `slug` alanının klasörle
+    aynı olması kuralı,
+  - örnek `oyun.json` (zorunlu alanlar) ve tüm isteğe bağlı alanlar
+    (`uyumluluk` dâhil),
+  - `hariciYamalar` ile paket adı + SHA-256 eşleme,
+  - `python araclar/webp-olustur.py` ile WebP üretimi ve
+    `veriler/gorseller.json`,
+  - `dizin-olustur.ps1` çalıştırma ve ardından kontrol betiği.
+  - `guncelleme` tarihinin otomatik hesaplandığı, ilgili yazı/oyun
+    bağlantılarının etiketlerden kurulduğu notları.
+- Yeni "Kontrol betiği" bölümü eklendi: gereksinimler, çalıştırma komutu,
+  denetlenen başlıklar (bağlantı/taşma/ray/menü/filtre/arama/indirme/SHA/
+  galeri/JS'siz/erişilebilirlik/SEO/görseller), `--shots` ve
+  `--update-baseline` seçenekleri, "test geçmeden commit alınmaz" kuralı.
+
+Doğrulama:
+
+- README'de eski `stil.css` ve `Anasayfa` ifadeleri kalmadı.
+- Komutlar gerçek betik seçenekleriyle eşleşiyor (`--shots`,
+  `--update-baseline`, `araclar/webp-olustur.py`, `sunucu.py`).
+- Kontrol betiği geçti (27 sayfa, 360/768/1440 px).
+
+Değişen dosyalar: `README.md`, `ILERLEME.md`.
+Test sonucu: Tüm kontroller geçti.
+
