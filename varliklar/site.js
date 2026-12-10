@@ -26,6 +26,25 @@
     while (node && node.firstChild) node.removeChild(node.firstChild);
   }
 
+  // Görsel: WebP varsa <picture> ile sunulur, <img> yedeği JPEG kalır.
+  // Boyutlar yalnızca statik HTML'de yazılı; burada CSS oranları geçerli.
+  function picture(src, alt, className) {
+    const img = el('img', className);
+    img.src = src;
+    img.alt = alt || '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    if (!/\.jpe?g$/i.test(src)) return img;
+    const webp = src.replace(/\.jpe?g$/i, '.webp');
+    const box = document.createElement('picture');
+    const source = document.createElement('source');
+    source.type = 'image/webp';
+    source.srcset = webp;
+    box.appendChild(source);
+    box.appendChild(img);
+    return box;
+  }
+
   // Paket adındaki "(v1.0.4)" oyun uyumluluğunu gösteriyorsa (yama sürümü
   // değilse) adı temizle; uyumluluk ayrı etiketle gösterilir.
   function patchAd(game, patch) {
@@ -229,16 +248,10 @@
 
     const cover = coverOf(game);
     if (cover) {
-      const bg = el('img', 'card-bg');
-      bg.src = cover;
-      bg.alt = '';
+      const bg = picture(cover, '', 'card-bg');
       bg.setAttribute('aria-hidden', 'true');
       coverLink.appendChild(bg);
-      const img = el('img', 'card-art');
-      img.src = cover;
-      img.alt = game.ad + ' kapak görseli';
-      img.loading = 'lazy';
-      coverLink.appendChild(img);
+      coverLink.appendChild(picture(cover, game.ad + ' kapak görseli', 'card-art'));
     }
     if (game.etiket) coverLink.appendChild(el('span', 'card-badge', game.etiket));
     card.appendChild(coverLink);
@@ -649,11 +662,7 @@
           const head = el('div', 'patch-group-head');
           const cover = coverOf(game);
           if (cover) {
-            const img = el('img');
-            img.src = cover;
-            img.alt = game.ad + ' kapak görseli';
-            img.loading = 'lazy';
-            head.appendChild(img);
+            head.appendChild(picture(cover, game.ad + ' kapak görseli'));
           }
           const headText = el('div');
           const headTitle = el('h2');
@@ -718,12 +727,19 @@
     const img = el('img');
     img.id = 'lb-img';
     img.alt = '';
+    img.decoding = 'async';
+    const box2 = document.createElement('picture');
+    const source = document.createElement('source');
+    source.type = 'image/webp';
+    source.id = 'lb-source';
+    box2.appendChild(source);
+    box2.appendChild(img);
     const count = el('span', 'lb-count');
     count.id = 'lb-count';
 
     box.appendChild(close);
     box.appendChild(prev);
-    box.appendChild(img);
+    box.appendChild(box2);
     box.appendChild(next);
     box.appendChild(count);
     document.body.appendChild(box);
@@ -740,13 +756,16 @@
 
     const box = ensureLightbox();
     const imgNode = box.querySelector('#lb-img');
+    const sourceNode = box.querySelector('#lb-source');
     const countNode = box.querySelector('#lb-count');
     let index = 0;
     let lastFocus = null;
 
     function show(i) {
       index = (i + images.length) % images.length;
-      imgNode.src = images[index];
+      const src = images[index];
+      sourceNode.srcset = /\.jpe?g$/i.test(src) ? src.replace(/\.jpe?g$/i, '.webp') : '';
+      imgNode.src = src;
       imgNode.alt = 'Galeri görseli ' + (index + 1);
       countNode.textContent = (index + 1) + ' / ' + images.length;
     }
@@ -783,11 +802,7 @@
       button.type = 'button';
       button.setAttribute('aria-label', 'Galeri görseli ' + (i + 1) + ' büyüt');
       button.setAttribute('aria-haspopup', 'dialog');
-      const img = el('img');
-      img.src = src;
-      img.alt = '';
-      img.loading = 'lazy';
-      button.appendChild(img);
+      button.appendChild(picture(src, ''));
       button.addEventListener('click', function () { open(i, button); });
       gallery.appendChild(button);
     });
@@ -840,11 +855,7 @@
       card.href = detailHref(game.slug);
       const cover = coverOf(game);
       if (cover) {
-        const img = el('img');
-        img.src = cover;
-        img.alt = '';
-        img.loading = 'lazy';
-        card.appendChild(img);
+        card.appendChild(picture(cover, ''));
       }
       const body = el('div', 'related-body');
       body.appendChild(el('strong', null, game.ad));
@@ -953,10 +964,13 @@
 
     const hero = el('header', 'detail-hero');
     const cover = coverOf(game);
+    // Kahraman görselleri düz <img>: .detail-hero .wrap bir flex kabı ve
+    // <picture> orada fazladan boşluk üretiyor.
     if (cover) {
       const bg = el('img', 'detail-bg');
       bg.src = cover;
       bg.alt = '';
+      bg.setAttribute('aria-hidden', 'true');
       hero.appendChild(bg);
     }
     const heroWrap = el('div', 'wrap');
@@ -1177,11 +1191,7 @@
     coverLink.tabIndex = -1;
     const cover = assetPath(record.kapak);
     if (cover) {
-      const img = el('img');
-      img.src = cover;
-      img.alt = '';
-      img.loading = 'lazy';
-      coverLink.appendChild(img);
+      coverLink.appendChild(picture(cover, ''));
     }
     if (cover) row.appendChild(coverLink);
 
@@ -1800,11 +1810,7 @@
     link.href = KOK + 'blog/' + encodeURIComponent(post.slug) + '/';
 
     if (post.kapak) {
-      const img = el('img');
-      img.src = assetPath(post.kapak);
-      img.alt = '';
-      img.loading = 'lazy';
-      link.appendChild(img);
+      link.appendChild(picture(assetPath(post.kapak), ''));
     }
 
     const body = el('div', 'blog-card-body');
@@ -1872,10 +1878,7 @@
       root.appendChild(head);
 
       if (post.kapak) {
-        const img = el('img', 'blog-cover');
-        img.src = assetPath(post.kapak);
-        img.alt = post.baslik;
-        root.appendChild(img);
+        root.appendChild(picture(assetPath(post.kapak), post.baslik, 'blog-cover'));
       }
 
       const body = el('div', 'blog-content');

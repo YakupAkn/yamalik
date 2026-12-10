@@ -1,0 +1,94 @@
+{
+  "gorseller": {
+    "oyunlar/i-have-no-mouth-and-i-must-scream/kapak.jpg": {
+      "w": 460,
+      "h": 215,
+      "webp": "oyunlar/i-have-no-mouth-and-i-must-scream/kapak.webp"
+    },
+    "oyunlar/i-have-no-mouth-and-i-must-scream/galeri/1.jpg": {
+      "w": 960,
+      "h": 720,
+      "webp": "oyunlar/i-have-no-mouth-and-i-must-scream/galeri/1.webp"
+    },
+    "oyunlar/i-have-no-mouth-and-i-must-scream/galeri/2.jpg": {
+      "w": 960,
+      "h": 720,
+      "webp": "oyunlar/i-have-no-mouth-and-i-must-scream/galeri/2.webp"
+    },
+    "oyunlar/i-have-no-mouth-and-i-must-scream/galeri/3.jpg": {
+      "w": 960,
+      "h": 720,
+      "webp": "oyunlar/i-have-no-mouth-and-i-must-scream/galeri/3.webp"
+    },
+    "oyunlar/mind-scanners/kapak.jpg": {
+      "w": 460,
+      "h": 215,
+      "webp": "oyunlar/mind-scanners/kapak.webp"
+    },
+    "oyunlar/mind-scanners/galeri/1.jpg": {
+      "w": 1920,
+      "h": 1080,
+      "webp": "oyunlar/mind-scanners/galeri/1.webp"
+    },
+    "oyunlar/mind-scanners/galeri/2.jpg": {
+      "w": 1920,
+      "h": 1080,
+      "webp": "oyunlar/mind-scanners/galeri/2.webp"
+    },
+    "oyunlar/mind-scanners/galeri/3.jpg": {
+      "w": 1920,
+      "h": 1080,
+      "webp": "oyunlar/mind-scanners/galeri/3.webp"
+    },
+    "oyunlar/round-and-round-inc/kapak.jpg": {
+      "w": 460,
+      "h": 215,
+      "webp": "oyunlar/round-and-round-inc/kapak.webp"
+    },
+    "oyunlar/round-and-round-inc/galeri/1.jpg": {
+      "w": 1920,
+      "h": 1080,
+      "webp": "oyunlar/round-and-round-inc/galeri/1.webp"
+    },
+    "oyunlar/round-and-round-inc/galeri/2.jpg": {
+      "w": 1920,
+      "h": 1080,
+      "webp": "oyunlar/round-and-round-inc/galeri/2.webp"
+    },
+    "oyunlar/round-and-round-inc/galeri/3.jpg": {
+      "w": 1920,
+      "h": 1080,
+      "webp": "oyunlar/round-and-round-inc/galeri/3.webp"
+    },
+    "oyunlar/round-and-round-inc/galeri/4.jpg": {
+      "w": 1920,
+      "h": 1080,
+      "webp": "oyunlar/round-and-round-inc/galeri/4.webp"
+    },
+    "oyunlar/round-and-round-inc/galeri/5.jpg": {
+      "w": 1920,
+      "h": 1080,
+      "webp": "oyunlar/round-and-round-inc/galeri/5.webp"
+    },
+    "oyunlar/scp-containment-breach/kapak.jpg": {
+      "w": 460,
+      "h": 215,
+      "webp": "oyunlar/scp-containment-breach/kapak.webp"
+    },
+    "oyunlar/scp-containment-breach/galeri/1.jpg": {
+      "w": 1920,
+      "h": 1080,
+      "webp": "oyunlar/scp-containment-breach/galeri/1.webp"
+    },
+    "oyunlar/scp-containment-breach/galeri/2.jpg": {
+      "w": 1920,
+      "h": 1080,
+      "webp": "oyunlar/scp-containment-breach/galeri/2.webp"
+    },
+    "oyunlar/scp-containment-breach/galeri/3.jpg": {
+      "w": 1920,
+      "h": 1080,
+      "webp": "oyunlar/scp-containment-breach/galeri/3.webp"
+    }
+  }
+}

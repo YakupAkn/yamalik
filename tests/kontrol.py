@@ -874,6 +874,99 @@ def check_a11y(browser, problems):
         page.close()
 
 
+def check_images(problems):
+    """WebP yedeği, width/height ve ekran dışı görsellerde lazy yükleme."""
+    meta_yolu = ROOT / "veriler" / "gorseller.json"
+    if not meta_yolu.is_file():
+        problems.append("görsel: veriler/gorseller.json yok (araclar/webp-olustur.py çalıştırılmalı)")
+        return
+    veri = json.loads(meta_yolu.read_text(encoding="utf-8")).get("gorseller", {})
+
+    for rel, info in veri.items():
+        kaynak = ROOT / rel
+        if not kaynak.is_file():
+            problems.append("görsel: kaynak yok %s" % rel)
+            continue
+        webp = ROOT / info.get("webp", "")
+        if not info.get("webp") or not webp.is_file():
+            problems.append("görsel: WebP yedeği yok %s" % rel)
+        elif webp.stat().st_size >= kaynak.stat().st_size:
+            problems.append("görsel: WebP kaynaktan büyük %s" % rel)
+        if not info.get("w") or not info.get("h"):
+            problems.append("görsel: boyut kaydı eksik %s" % rel)
+
+    # Statik HTML: her <img> boyutlu, <picture> içinde WebP kaynağı var.
+    for path in sorted(ROOT.rglob("*.html")):
+        rel = path.relative_to(ROOT)
+        if "taslaklar" in rel.parts:
+            continue
+        metin = path.read_text(encoding="utf-8")
+        if not re.match(r"\s*(<!doctype html|<html)", metin, re.I):
+            continue
+        for etiket in re.findall(r"<img\b[^>]*>", metin):
+            if 'src="' not in etiket:
+                continue  # JS ile doldurulan yer tutucular (ör. #feature-img)
+            if " width=" not in etiket or " height=" not in etiket:
+                problems.append("%s: boyutsuz <img> (%s)" % (rel.as_posix(), etiket[:70]))
+            if "loading=" not in etiket:
+                problems.append("%s: loading özniteliği yok (%s)" % (rel.as_posix(), etiket[:70]))
+        pictures = re.findall(r"<picture>.*?</picture>", metin, re.S)
+        for blok in pictures:
+            if 'type="image/webp"' not in blok:
+                problems.append("%s: <picture> içinde WebP kaynağı yok" % rel.as_posix())
+            img = re.search(r"<img\b[^>]*>", blok)
+            if img and not re.search(r'src="[^"]+\.jpe?g"', img.group(0)):
+                problems.append("%s: <picture> yedeği JPEG değil" % rel.as_posix())
+
+
+def check_images_live(browser, problems):
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    try:
+        page.goto(BASE + "/", wait_until="networkidle")
+        page.wait_for_timeout(500)
+        ana = page.evaluate(
+            """() => {
+                const imgs = Array.from(document.querySelectorAll('.game-card img'));
+                return {
+                    adet: imgs.length,
+                    webp: imgs.filter(i => (i.currentSrc || '').endsWith('.webp')).length,
+                    kirik: imgs.filter(i => i.complete && i.naturalWidth === 0).length
+                };
+            }"""
+        )
+        if ana["adet"] and ana["webp"] < ana["adet"]:
+            problems.append("görsel: ana sayfa kartlarında WebP kullanılmıyor (%d/%d)" % (ana["webp"], ana["adet"]))
+        if ana["kirik"]:
+            problems.append("görsel: ana sayfada %d kırık görsel var" % ana["kirik"])
+
+        page.goto(BASE + "/oyun/round-and-round-inc/", wait_until="networkidle")
+        page.wait_for_timeout(600)
+        galeri = page.evaluate(
+            """() => {
+                const g = document.querySelector('.gallery');
+                if (!g) return null;
+                const imgs = Array.from(g.querySelectorAll('img'));
+                return {
+                    adet: imgs.length,
+                    webp: imgs.filter(i => (i.currentSrc || '').endsWith('.webp')).length,
+                    lazy: imgs.filter(i => i.loading === 'lazy').length,
+                    kirik: imgs.filter(i => i.complete && i.naturalWidth === 0).length
+                };
+            }"""
+        )
+        if not galeri or not galeri["adet"]:
+            problems.append("görsel: galeri görselleri yüklenmedi")
+        else:
+            if galeri["webp"] < galeri["adet"]:
+                problems.append("görsel: galeride WebP kullanılmıyor (%d/%d)" % (galeri["webp"], galeri["adet"]))
+            if galeri["lazy"] < galeri["adet"]:
+                problems.append("görsel: galeri görselleri lazy değil (%d/%d)" % (galeri["lazy"], galeri["adet"]))
+            if galeri["kirik"]:
+                problems.append("görsel: galeride %d kırık görsel var" % galeri["kirik"])
+    finally:
+        page.close()
+
+
 def check_seo(problems):
     """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
     site = "https://yakupakn.github.io/yamalik/"
@@ -1081,6 +1174,7 @@ def check_versions(problems):
 def run(shots=None, update_baseline=False):
     problems = []
     check_styles(problems)
+    check_images(problems)
     check_seo(problems)
     check_sitemap(problems)
     check_home_text(problems)
@@ -1143,6 +1237,7 @@ def run(shots=None, update_baseline=False):
             check_nojs(browser, problems)
             check_keyboard(browser, problems)
             check_a11y(browser, problems)
+            check_images_live(browser, problems)
             browser.close()
     finally:
         server.terminate()

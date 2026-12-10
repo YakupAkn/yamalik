@@ -40,6 +40,45 @@ function Html([string]$value) {
     return $value.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;').Replace('"', '&quot;').Replace("'", '&#39;')
 }
 
+# Görsel boyutları ve WebP yolları (araclar/webp-olustur.py üretir).
+$script:gorselMeta = @{}
+function Load-GorselMeta([string]$root) {
+    $script:gorselMeta = @{}
+    $yol = Join-Path $root 'veriler/gorseller.json'
+    if (-not (Test-Path $yol)) { return }
+    try {
+        $veri = Get-Content -Raw -Encoding UTF8 $yol | ConvertFrom-Json
+        foreach ($prop in $veri.gorseller.PSObject.Properties) {
+            $script:gorselMeta[$prop.Name] = $prop.Value
+        }
+    } catch {
+        Write-Host "UYARI: gorseller.json okunamadi - $($_.Exception.Message)"
+    }
+}
+
+# <picture> + <img>: WebP varsa onu sunar, JPEG yedek kalır. Boyutlar
+# yazıldığı için görsel yüklenirken sayfa kaymıyor.
+# $sade = $true ise yalnızca <img> yazılır (flex düzeninde <picture>
+# fazladan boşluk ürettiği için kahraman görsellerinde kullanılır).
+function Get-ImgHtml([string]$src, [string]$alt, [string]$sinif, [string]$kok, [string]$ek, [bool]$sade = $false) {
+    if ([string]::IsNullOrWhiteSpace($src)) { return '' }
+    $temiz = $src.Replace('\', '/').TrimStart('/')
+    $meta = $script:gorselMeta[$temiz]
+    $boyut = ''
+    $webp = ''
+    if ($meta) {
+        if ($meta.w -and $meta.h) { $boyut = ' width="' + $meta.w + '" height="' + $meta.h + '"' }
+        if ($meta.webp) { $webp = $meta.webp }
+    }
+    $attr = ''
+    if ($sinif) { $attr += ' class="' + $sinif + '"' }
+    $img = '<img' + $attr + ' src="' + $kok + (Html $src) + '" alt="' + (Html $alt) + '"' + $boyut + ' decoding="async"'
+    if ($ek) { $img += ' ' + $ek }
+    $img += '>'
+    if ($sade -or -not $webp) { return $img }
+    return '<picture><source type="image/webp" srcset="' + $kok + (Html $webp) + '">' + $img + '</picture>'
+}
+
 # Görünen yama adı. Paket adındaki "(v1.0.4)" oyun uyumluluğunu gösteriyorsa
 # (yani yama sürümü değilse) ad temizlenir, uyumluluk ayrı etiketle verilir.
 function Get-PatchAd($game, $patch) {
@@ -199,11 +238,11 @@ function Get-GameDetailHtml($game, [string]$kok) {
 
     [void]$sb.AppendLine('  <header class="detail-hero">')
     if ($game.kapak) {
-        [void]$sb.AppendLine('    <img class="detail-bg" src="' + $kok + (Html ([string]$game.kapak)) + '" alt="" aria-hidden="true">')
+        [void]$sb.AppendLine('    ' + (Get-ImgHtml ([string]$game.kapak) '' 'detail-bg' $kok 'aria-hidden="true" loading="eager"' $true))
     }
     [void]$sb.AppendLine('    <div class="wrap">')
     if ($game.kapak) {
-        [void]$sb.AppendLine('      <img class="detail-cover" src="' + $kok + (Html ([string]$game.kapak)) + '" alt="' + (Html ($game.ad + ' kapak görseli')) + '">')
+        [void]$sb.AppendLine('      ' + (Get-ImgHtml ([string]$game.kapak) ($game.ad + ' kapak görseli') 'detail-cover' $kok 'loading="eager"' $true))
     }
     [void]$sb.AppendLine('      <div class="detail-head">')
     [void]$sb.AppendLine('        <h1>' + (Html ([string]$game.ad)) + ' Türkçe Yama</h1>')
@@ -231,7 +270,7 @@ function Get-GameDetailHtml($game, [string]$kok) {
     if (@($game.galeri).Count) {
         [void]$sb.AppendLine('        <section class="panel"><h2>Galeri</h2><div class="gallery">')
         foreach ($img in @($game.galeri)) {
-            [void]$sb.AppendLine('<img src="' + $kok + (Html ([string]$img)) + '" alt="' + (Html ($game.ad + ' ekran görüntüsü')) + '" loading="lazy">')
+            [void]$sb.AppendLine((Get-ImgHtml ([string]$img) ($game.ad + ' ekran görüntüsü') '' $kok 'loading="lazy"'))
         }
         [void]$sb.AppendLine('        </div></section>')
     }
@@ -481,8 +520,8 @@ function Get-GameCardHtml($game, [string]$kok) {
     [void]$sb.AppendLine('<article class="game-card">')
     [void]$sb.AppendLine('  <a class="card-cover" href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">')
     if ($game.kapak) {
-        [void]$sb.AppendLine('    <img class="card-bg" src="' + $kok + (Html ([string]$game.kapak)) + '" alt="" aria-hidden="true" loading="lazy">')
-        [void]$sb.AppendLine('    <img class="card-art" src="' + $kok + (Html ([string]$game.kapak)) + '" alt="' + (Html ($game.ad + ' kapak görseli')) + '" loading="lazy">')
+        [void]$sb.AppendLine('    ' + (Get-ImgHtml ([string]$game.kapak) '' 'card-bg' $kok 'aria-hidden="true" loading="lazy"'))
+        [void]$sb.AppendLine('    ' + (Get-ImgHtml ([string]$game.kapak) ($game.ad + ' kapak görseli') 'card-art' $kok 'loading="lazy"'))
     }
     if ($game.etiket) {
         [void]$sb.AppendLine('    <span class="card-badge">' + (Html ([string]$game.etiket)) + '</span>')
@@ -531,7 +570,7 @@ function Get-PatchGroupsHtml($games, [string]$kok) {
         [void]$sb.AppendLine('<section class="patch-group">')
         [void]$sb.AppendLine('  <div class="patch-group-head">')
         if ($game.kapak) {
-            [void]$sb.AppendLine('    <img src="' + $kok + (Html ([string]$game.kapak)) + '" alt="' + (Html ($game.ad + ' kapak görseli')) + '" loading="lazy">')
+            [void]$sb.AppendLine('    ' + (Get-ImgHtml ([string]$game.kapak) ($game.ad + ' kapak görseli') '' $kok 'loading="lazy"'))
         }
         [void]$sb.AppendLine('    <div>')
         [void]$sb.AppendLine('      <h2><a href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">' + (Html ([string]$game.ad)) + '</a></h2>')
@@ -899,6 +938,21 @@ Sync-YamaManifestleri $gamesDir (Join-Path $root 'indirler')
 $games = New-Object System.Collections.ArrayList
 $search = New-Object System.Collections.ArrayList
 $verifyDate = (Get-Date).ToString('yyyy-MM-dd')
+Load-GorselMeta $root
+
+# Önceki üretimdeki güncelleme tarihleri (varsa) korunur.
+$script:oncekiGuncelleme = @{}
+$oncekiYol = Join-Path $dataDir 'oyunlar.json'
+if (Test-Path $oncekiYol) {
+    try {
+        $eskiVeri = Get-Content -Raw -Encoding UTF8 $oncekiYol | ConvertFrom-Json
+        foreach ($eg in @($eskiVeri.oyunlar)) {
+            if ($eg.slug -and $eg.guncelleme) {
+                $script:oncekiGuncelleme[[string]$eg.slug] = ([string]$eg.guncelleme).Substring(0, 10)
+            }
+        }
+    } catch { }
+}
 
 foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
     $slug = $dir.Name
@@ -932,14 +986,32 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
     $gallery = New-Object System.Collections.ArrayList
     $galleryDir = Join-Path $dir.FullName 'galeri'
     if (Test-Path $galleryDir) {
-        foreach ($img in (Get-ChildItem $galleryDir -File | Where-Object { $imageExt -contains $_.Extension.ToLower() } | Sort-Object Name)) {
+        $galeriDosyalar = @(Get-ChildItem $galleryDir -File | Where-Object { $imageExt -contains $_.Extension.ToLower() } | Sort-Object Name)
+        foreach ($img in $galeriDosyalar) {
+            # Aynı adlı JPEG'in yanındaki .webp yalnızca <picture> yedeğidir; ayrı görsel sayılmaz.
+            if ($img.Extension.ToLower() -eq '.webp') {
+                $kardes = Join-Path $galleryDir ($img.BaseName + '.jpg')
+                if (Test-Path $kardes) { continue }
+                $kardes = Join-Path $galleryDir ($img.BaseName + '.jpeg')
+                if (Test-Path $kardes) { continue }
+            }
             [void]$gallery.Add("oyunlar/$slug/galeri/$($img.Name)")
         }
     }
 
     $patches = New-Object System.Collections.ArrayList
     $patchDir = Join-Path $dir.FullName 'yamalar'
-    $lastWrite = $dir.LastWriteTime
+    # Güncelleme tarihi içerik dosyalarından türetilir; üretilen .webp
+    # yedekleri tarihi ileri çekmemeli.
+    $lastWrite = (Get-Item $metaPath).LastWriteTime
+    $icerik = @(Get-ChildItem $dir.FullName -File |
+        Where-Object { $_.Extension.ToLower() -ne '.webp' })
+    if (Test-Path $galleryDir) {
+        $icerik += @(Get-ChildItem $galleryDir -File | Where-Object { $_.Extension.ToLower() -ne '.webp' })
+    }
+    foreach ($f in $icerik) {
+        if ($f.LastWriteTime -gt $lastWrite) { $lastWrite = $f.LastWriteTime }
+    }
     $hiddenPatches = @()
     if ($meta.gizliYamalar) { $hiddenPatches = @($meta.gizliYamalar) }
     if (Test-Path $patchDir) {
@@ -1016,6 +1088,21 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
         $patches = $ordered
     }
 
+    $gDate = $lastWrite.ToString('yyyy-MM-dd')
+    # Var olan bir oyunun tarihi, yalnızca indirme paketleri gerçekten
+    # yenilendiyse ilerler; görsel/meta düzenlemeleri sıralamayı bozmasın.
+    $onceki = $script:oncekiGuncelleme[$slug]
+    if ($onceki) {
+        $paketYeni = $false
+        if (Test-Path $patchDir) {
+            foreach ($pf in (Get-ChildItem $patchDir -File | Where-Object { $hiddenPatches -notcontains $_.Name })) {
+                if ($pf.LastWriteTime.ToString('yyyy-MM-dd') -gt $onceki) { $paketYeni = $true }
+            }
+        }
+        if (-not $paketYeni) { $gDate = $onceki }
+    }
+    $guncellemeTarihi = $gDate
+
     $game = [pscustomobject]@{
         slug          = $slug
         ad            = [string]$meta.ad
@@ -1037,7 +1124,7 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
         uyumluluk     = $meta.uyumluluk
         degisiklikler = @($meta.degisiklikler)
         yamalar       = @($patches)
-        guncelleme    = $lastWrite.ToString('yyyy-MM-dd')
+        guncelleme    = $guncellemeTarihi
     }
     [void]$games.Add($game)
 
@@ -1440,7 +1527,7 @@ foreach ($post in $posts) {
     [void]$cardBuilder.AppendLine('<article class="blog-card">')
     [void]$cardBuilder.AppendLine('  <a class="blog-card-link" href="' + (Html ([string]$post.slug)) + '/">')
     if ($post.kapak) {
-        [void]$cardBuilder.AppendLine('    <img src="' + (Html ("$kok$($post.kapak)")) + '" alt="' + (Html $post.baslik) + '" loading="lazy">')
+        [void]$cardBuilder.AppendLine('    ' + (Get-ImgHtml ([string]$post.kapak) ([string]$post.baslik) '' $kok 'loading="lazy"'))
     }
     [void]$cardBuilder.AppendLine('    <div class="blog-card-body">')
     if ($post.tarih) {
@@ -1485,7 +1572,7 @@ foreach ($post in $posts) {
     [void]$article.AppendLine('      <div class="blog-tags">' + (Get-BlogTags $post.etiketler 6) + '</div>')
     [void]$article.AppendLine('    </header>')
     if ($post.kapak) {
-        [void]$article.AppendLine('    <img class="blog-cover" src="' + (Html ("$kok$($post.kapak)")) + '" alt="' + (Html $post.baslik) + '">')
+        [void]$article.AppendLine('    ' + (Get-ImgHtml ([string]$post.kapak) ([string]$post.baslik) 'blog-cover' $kok ''))
     }
     [void]$article.AppendLine('    <div class="blog-content">')
     [void]$article.Append((Convert-BlogContent $post.icerik $kok))

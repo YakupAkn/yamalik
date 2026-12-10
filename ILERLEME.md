@@ -797,3 +797,52 @@ Değişen dosyalar: `index.html`, `hakkinda.html`, `detay.html`,
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; erişilebilirlik
 denetimi). Görüntüler `tests/ekran/adim30/`. Görünür tek fark paragraf
 bağlantılarının altı çizili olması.
+## Adım 31 — Görselleri küçült (WebP + yedek, boyutlar, lazy)
+
+Yapılan iş: Sitedeki oyun kapakları ve galeri görselleri WebP'ye çevrildi,
+her görsele `width`/`height` yazıldı, ekran dışı görseller `loading="lazy"`
+yapıldı. Yama klasörlerindeki (`oyunlar/*/yamalar/**`) kanıt görsellerine
+dokunulmadı.
+
+- `araclar/webp-olustur.py`: `veriler/oyunlar.json` içindeki kapak ve
+  galeri yollarını okur, aynı klasörde aynı adlı `.webp` üretir (kalite 82,
+  en fazla 1920 px genişlik) ve boyutları `veriler/gorseller.json` içine
+  yazar. Dönüştürülen 18 görsel: JPEG 5.5 MB → WebP 2.1 MB.
+- `dizin-olustur.ps1`: `gorseller.json` yükleniyor; yeni `Get-ImgHtml`
+  yardımcısı WebP varsa `<picture><source type="image/webp">` + JPEG
+  yedekli `<img>` üretiyor, `width`/`height` ve `decoding="async"` yazıyor.
+  Kapak, galeri, kart, blog ve arama sonucu görselleri bu yardımcıdan
+  geçiyor. Galeri klasörü taranırken JPEG'in yanındaki `.webp` yedeği ayrı
+  görsel sayılmıyor.
+- `varliklar/site.js`: aynı davranışı JS ile üretilen kart, galeri, ilgili
+  oyun, blog ve arama sonuçları için `picture()` yardımcısı yapıyor;
+  lightbox `<source>` ile WebP'yi de gösteriyor.
+- Kahraman (`.detail-hero`) görselleri düz `<img>` kaldı: `.wrap` bir flex
+  kabı ve `<picture>` burada fazladan boşluk üretiyordu (360 px'te +24,
+  768 px'te +63 px yükseklik). Bu iki görsel `loading="eager"`.
+- `varliklar/temel.css`: `picture { display: contents }` — kaynak seçimi
+  yerleşime karışmıyor.
+- Güncelleme tarihi düzeltmesi: üretilen `.webp` dosyaları oyun klasörünün
+  değişiklik tarihini ileri çekip sıralamayı bozuyordu. Tarih artık
+  `oyun.json` + gerçek içerik dosyalarından türetiliyor ve önceki üretimdeki
+  tarih, indirme paketleri yenilenmedikçe korunuyor.
+
+Doğrulama:
+
+- 21 tam sayfa ekran görüntüsü (7 sayfa × 360/768/1440) önce/sonra
+  karşılaştırıldı: tüm sayfa yükseklikleri aynı. Kalan pikseller yalnızca
+  WebP/JPEG sıkıştırma farkı (kart, galeri ve yama kapağı alanlarında).
+- `tests/kontrol.py`: `check_images` — kayıtlı her görselin WebP yedeği var
+  ve kaynaktan küçük, boyut kaydı tam; statik HTML'de her `src`'li `<img>`
+  `width`+`height` ve `loading` taşıyor, her `<picture>` WebP kaynaklı ve
+  JPEG yedekli. `check_images_live` — tarayıcıda ana sayfa kartlarının ve
+  galerinin gerçekten WebP olarak geldiğini, kırık görsel olmadığını
+  doğruluyor.
+
+Değişen dosyalar: `dizin-olustur.ps1`, `varliklar/site.js`,
+`varliklar/temel.css`, `tests/kontrol.py`, `araclar/webp-olustur.py`,
+`veriler/gorseller.json`, 18 `.webp` dosyası, üretilen HTML/JSON/feed,
+`ILERLEME.md`.
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; görsel
+denetimleri). Görüntüler `tests/ekran/adim31/`.
+
