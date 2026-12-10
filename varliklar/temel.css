@@ -183,6 +183,10 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* Metin içindeki bağlantılar yalnızca renkle ayırt edilmesin: altını çiz. */
+p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+p a:hover { text-decoration-thickness: 2px; }
+
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
 .skip-link {

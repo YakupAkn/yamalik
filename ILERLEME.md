@@ -756,3 +756,44 @@ Değişen dosyalar: `varliklar/site.js`, `varliklar/temel.css`,
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; klavye
 denetimi). Görüntüler `tests/ekran/adim29/`.
+
+## Adım 30 — Kontrast, alt metinleri, başlık sırası
+
+Yapılan iş: Sayfalar axe (WCAG 2.1 A/AA + en iyi uygulamalar) taramasından
+geçirildi, bulunan ihlaller düzeltildi ve denetimler kalıcı testlere
+dönüştürüldü.
+
+Bulgular ve düzeltmeler:
+
+- **`link-in-text-block` (ana sayfa):** Paragraf içindeki bağlantılar
+  yalnızca amber rengiyle ayırt ediliyordu (çevre metnine göre 1.06:1).
+  Artık tüm paragraf bağlantıları altı çizili (`p a`), üzerine gelince
+  çizgi kalınlaşıyor. Renk körlüğünde de bağlantı seçilebiliyor.
+- **`region` (ana sayfa):** Vitrin bölümü (`#feature`) bir yer işareti
+  değildi. `<section id="feature" aria-label="Oyun vitrini">` yapıldı.
+- **`scrollable-region-focusable` (hakkında):** Yatay kaydırılabilen iki
+  `<pre>` bloğu klavyeyle kaydırılamıyordu; `tabindex="0"` ve
+  `aria-label` eklendi.
+- **`page-has-heading-one` (`detay.html`):** JS ile dolan eski yönlendirme
+  sayfasında başlık yoktu. Görsel olarak gizli `<h1 class="sr-only">`
+  eklendi; JS içeriği kurarken bunu temizleyip gerçek oyun başlığını
+  (`h1`) koyuyor, yani son sayfada tek `h1` kalıyor.
+
+Doğrulama:
+
+- Renk belirteçleri tablosu WCAG AA'ya göre hesaplandı: gövde metni
+  9.5–11.9, soluk metin (`--muted`) 5.4–6.6, bağlantı (`--accent`)
+  8.6–10.6, düğme yazısı (`--primary-text` / `--primary-1..2`) ve durum
+  rozetleri 4.5'in üzerinde. Hiçbir eşleşme eşiğin altında değil.
+- Kontrol betiğine `check_a11y` eklendi: belirteç çiftlerinin kontrastı,
+  alt özniteliği olmayan görsel, sayfa başına tam bir `h1` ve atlanan
+  başlık seviyesi, altı çizgisiz paragraf bağlantısı, erişilebilir adı
+  olmayan düğme/bağlantı — ana sayfa, yamalar, detay, indirme, arama,
+  destek, kurulum, hakkında ve blog sayfalarında.
+- Ek olarak 29 sayfa 360 ve 1440 px'te axe ile tarandı: ihlal 0.
+
+Değişen dosyalar: `index.html`, `hakkinda.html`, `detay.html`,
+`varliklar/temel.css`, `tests/kontrol.py`, `ILERLEME.md`.
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; erişilebilirlik
+denetimi). Görüntüler `tests/ekran/adim30/`. Görünür tek fark paragraf
+bağlantılarının altı çizili olması.

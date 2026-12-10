@@ -766,6 +766,114 @@ def check_keyboard(browser, problems):
         page.close()
 
 
+def _hex_lum(value):
+    value = value.lstrip("#")
+    if len(value) == 3:
+        value = "".join(c * 2 for c in value)
+    parts = [int(value[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+
+    def kanal(c):
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+    r, g, b = (kanal(c) for c in parts)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(a, b):
+    la, lb = _hex_lum(a), _hex_lum(b)
+    if la < lb:
+        la, lb = lb, la
+    return (la + 0.05) / (lb + 0.05)
+
+
+def check_a11y(browser, problems):
+    """Kontrast, alt metinleri, başlık sırası ve erişilebilir adlar."""
+    # 1) Renk belirteçleri: metin/panel eşleşmeleri WCAG AA'yı geçmeli.
+    temel = (ROOT / "varliklar" / "temel.css").read_text(encoding="utf-8")
+    root = temel[:temel.find("}")]
+    tokens = dict(re.findall(r"--([a-z0-9-]+):\s*(#[0-9a-fA-F]{3,8})", root))
+    ciftler = [
+        ("text", "bg"), ("text", "panel"), ("text-body", "bg"), ("text-body", "panel"),
+        ("text-soft-3", "panel"), ("muted", "bg"), ("muted", "panel"),
+        ("muted-2", "bg"), ("nav-text", "bg-deep"), ("placeholder", "input-bg"),
+        ("accent", "bg"), ("accent", "panel"), ("accent-soft", "panel"),
+        ("on-accent", "accent"), ("primary-text", "primary-1"), ("primary-text", "primary-2"),
+        ("ok-text-2", "ok-bg"), ("bad-text-2", "bad-bg"),
+    ]
+    for fg, bg in ciftler:
+        if fg not in tokens or bg not in tokens:
+            problems.append("erişilebilirlik: %s/%s belirteci bulunamadı" % (fg, bg))
+            continue
+        oran = _contrast(tokens[fg], tokens[bg])
+        if oran < 4.5:
+            problems.append(
+                "erişilebilirlik: %s üzerinde %s kontrastı %.2f (en az 4.5 olmalı)"
+                % (bg, fg, oran)
+            )
+
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    try:
+        for path in ("/", "/yamalar.html", "/oyun/scp-containment-breach/",
+                     "/indir/scp-containment-breach/scp-cb-turkce-yama/",
+                     "/ara.html", "/destek.html", "/kurulum.html", "/hakkinda.html", "/blog/"):
+            page.goto(BASE + path, wait_until="networkidle")
+            page.wait_for_timeout(300)
+            rapor = page.evaluate(
+                """() => {
+                    const gorunur = (el) => {
+                        const s = getComputedStyle(el);
+                        const r = el.getBoundingClientRect();
+                        return s.display !== 'none' && s.visibility !== 'hidden'
+                            && !el.closest('[hidden]') && (r.width > 0 || r.height > 0);
+                    };
+                    // Alt özniteliği hiç olmayan görseller (boş alt süsleme içindir).
+                    const altsiz = [];
+                    document.querySelectorAll('img').forEach((img) => {
+                        if (!gorunur(img)) return;
+                        if (!img.hasAttribute('alt')) altsiz.push(img.getAttribute('src') || '');
+                    });
+                    // Başlık sırası: tek h1, atlanan seviye yok.
+                    const basliklar = Array.from(document.querySelectorAll('h1,h2,h3,h4,h5,h6'))
+                        .filter(gorunur).map((h) => Number(h.tagName[1]));
+                    const h1 = basliklar.filter((n) => n === 1).length;
+                    const atlama = [];
+                    for (let i = 1; i < basliklar.length; i++) {
+                        if (basliklar[i] - basliklar[i - 1] > 1) atlama.push(basliklar[i - 1] + '→' + basliklar[i]);
+                    }
+                    // Paragraf içi bağlantılar altı çizili olmalı (yalnızca renk yetmez).
+                    const altcizgisiz = [];
+                    document.querySelectorAll('p a[href]').forEach((a) => {
+                        if (!gorunur(a)) return;
+                        const s = getComputedStyle(a);
+                        if (s.textDecorationLine.indexOf('underline') === -1) {
+                            altcizgisiz.push((a.textContent || '').trim().slice(0, 30));
+                        }
+                    });
+                    // Erişilebilir adı olmayan düğme/bağlantı.
+                    const adsiz = [];
+                    document.querySelectorAll('button, a[href]').forEach((el) => {
+                        if (!gorunur(el)) return;
+                        if (el.getAttribute('aria-hidden') === 'true' || el.closest('[aria-hidden="true"]')) return;
+                        const ad = (el.getAttribute('aria-label') || el.textContent || '').trim();
+                        if (!ad) adsiz.push(el.tagName.toLowerCase() + '.' + String(el.className || ''));
+                    });
+                    return { altsiz, h1, atlama, altcizgisiz, adsiz };
+                }"""
+            )
+            if rapor["altsiz"]:
+                problems.append("%s: alt metni eksik görseller: %s" % (path, ", ".join(rapor["altsiz"][:4])))
+            if rapor["h1"] != 1:
+                problems.append("%s: tam olarak bir h1 olmalı (%d var)" % (path, rapor["h1"]))
+            if rapor["atlama"]:
+                problems.append("%s: başlık seviyesi atlanıyor (%s)" % (path, ", ".join(rapor["atlama"])))
+            if rapor["altcizgisiz"]:
+                problems.append("%s: paragraf içi bağlantı altı çizgisiz: %s" % (path, ", ".join(rapor["altcizgisiz"][:4])))
+            if rapor["adsiz"]:
+                problems.append("%s: erişilebilir adı olmayan öğe: %s" % (path, ", ".join(rapor["adsiz"][:4])))
+    finally:
+        page.close()
+
+
 def check_seo(problems):
     """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
     site = "https://yakupakn.github.io/yamalik/"
@@ -1034,6 +1142,7 @@ def run(shots=None, update_baseline=False):
             check_gallery(browser, problems)
             check_nojs(browser, problems)
             check_keyboard(browser, problems)
+            check_a11y(browser, problems)
             browser.close()
     finally:
         server.terminate()
