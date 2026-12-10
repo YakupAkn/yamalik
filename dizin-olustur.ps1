@@ -1636,7 +1636,7 @@ foreach ($post in $posts) {
     [void]$article.AppendLine('      <div class="blog-tags">' + (Get-BlogTags $post.etiketler 6) + '</div>')
     [void]$article.AppendLine('    </header>')
     if ($post.kapak) {
-        [void]$article.AppendLine('    ' + (Get-ImgHtml ([string]$post.kapak) ([string]$post.baslik) 'blog-cover' $kok ''))
+        [void]$article.AppendLine('    ' + (Get-ImgHtml ([string]$post.kapak) ([string]$post.baslik) 'blog-cover' $kok 'loading="eager"'))
     }
     [void]$article.AppendLine('    <div class="blog-content">')
     [void]$article.Append((Convert-BlogContent $post.icerik $kok))

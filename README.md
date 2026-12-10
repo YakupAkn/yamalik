@@ -58,6 +58,7 @@ tests/
   ekran/               adım adım tam sayfa ekran görüntüleri
 araclar/
   webp-olustur.py      JPEG görsellerden WebP kopyası üretir
+  blog-kapak.py        blog yazıları için sosyal paylaşım kapağı üretir
 dizin-olustur.ps1      klasör tarayıcı / sayfa ve JSON üretici
 sunucu.py              yerel önizleme sunucusu
 ```
@@ -130,7 +131,17 @@ Notlar:
 1. `blogu/<yazi-slug>/` klasörü aç ve içine `yazi.json` koy.
 2. Alanlar: `baslik`, `tarih` (`YYYY-MM-DD`), `ozet`, `etiketler`, `icerik`
    (paragraf dizisi). İsteğe bağlı `kapak.jpg`.
-3. `dizin-olustur.ps1` çalıştır; `/blog/<yazi>/` sayfası ve blog listesi
+3. Blog kapak görseli yoksa üret:
+
+   ```powershell
+   python araclar/blog-kapak.py           # eksik kapakları yazar
+   python araclar/blog-kapak.py --zorla   # hepsini yeniden üretir
+   ```
+
+   Betik 1200×630 JPEG üretir (başlık + tarih + ilk etiket, sitenin koyu
+   zemin/amber paleti). Ardından `python araclar/webp-olustur.py` çalıştır;
+   kapaklar da WebP'ye çevrilir.
+4. `dizin-olustur.ps1` çalıştır; `/blog/<yazi>/` sayfası ve blog listesi
    kendiliğinden üretilir.
 
 ### Yerel sunucu

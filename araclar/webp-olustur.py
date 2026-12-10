@@ -31,6 +31,8 @@ def resimler():
             yollar.append(oyun["kapak"])
         for gorsel in oyun.get("galeri") or []:
             yollar.append(gorsel)
+    for kapak in sorted((ROOT / "blogu").glob("*/kapak.jpg")):
+        yollar.append(kapak.relative_to(ROOT).as_posix())
     return list(dict.fromkeys(yollar))
 
 

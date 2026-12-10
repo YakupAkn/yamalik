@@ -1,6 +1,6 @@
 {
     "surum":  1,
-    "guncelleme":  "2026-12-10 15:15",
+    "guncelleme":  "2026-12-10 15:45",
     "yazilar":  [
                     {
                         "slug":  "yamalik-nedir",
@@ -39,7 +39,7 @@
                                        "## Özet",
                                        "Yamalık, oyun verisini değiştiren Türkçe yama paketleri yayınlar. Süreç; metin çıkarma, çeviri, yeniden paketleme, test ve hash ile yayınlama adımlarından oluşur. Amaç, oyunu bozmadan metinleri Türkçeye çevirmek ve bunu doğrulanabilir şekilde sunmaktır."
                                    ],
-                        "kapak":  ""
+                        "kapak":  "blogu/yamalik-nedir/kapak.jpg"
                     },
                     {
                         "slug":  "turkce-yama-nasil-kurulur",
@@ -79,7 +79,7 @@
                                        "## Özet",
                                        "Oyunu kapat, yedek al, doğru sürümü indir, zip\u0027i çıkar, dosyaları hedef klasöre kopyala ve oyunun dil ayarını kontrol et. Bu beş adım neredeyse tüm yamalar için geçerlidir. Sorun çıkarsa yedekten geri dönmek en hızlı çözümdür."
                                    ],
-                        "kapak":  ""
+                        "kapak":  "blogu/turkce-yama-nasil-kurulur/kapak.jpg"
                     },
                     {
                         "slug":  "turkce-yama-neden-calismiyor",
@@ -116,7 +116,7 @@
                                        "## Özet",
                                        "Yama çalışmıyorsa önce oyunun kapalı olduğundan, dosyaların doğru klasöre gittiğinden ve dil ayarının Türkçe olduğundan emin ol. Sonra sürüm uyumluluğunu, antivirüs karantinasını ve dosya bütünlüğünü kontrol et. Bu sıra, sorunların çoğunu ilk üç adımda çözer."
                                    ],
-                        "kapak":  ""
+                        "kapak":  "blogu/turkce-yama-neden-calismiyor/kapak.jpg"
                     },
                     {
                         "slug":  "steam-dosya-dogrulama-yama",
@@ -154,7 +154,7 @@
                                        "## Özet",
                                        "Steam dosya doğrulaması, değiştirilmiş tüm dosyaları orijinaliyle değiştirdiği için Türkçe yamayı siler. Bu bir hata değil, beklenen davranıştır. Çözüm, yama paketini yeniden uygulamaktır. Zip dosyasını ve orijinal dosya yedeğini saklarsan bu işlem birkaç dakika sürer."
                                    ],
-                        "kapak":  ""
+                        "kapak":  "blogu/steam-dosya-dogrulama-yama/kapak.jpg"
                     },
                     {
                         "slug":  "steam-epic-gog-yama-farklari",
@@ -195,7 +195,7 @@
                                        "## Özet",
                                        "Yama dosyaları aynıdır; fark klasörü bulma, doğrulama ve güncelleme davranışındadır. Steam ve GOG\u0027da doğrulama yamayı siler, Epic\u0027te güncelleme tüm klasörü yenileyebilir. Her durumda çözüm aynıdır: yama paketini yeniden uygula."
                                    ],
-                        "kapak":  ""
+                        "kapak":  "blogu/steam-epic-gog-yama-farklari/kapak.jpg"
                     },
                     {
                         "slug":  "turkce-yama-virus-mu",
@@ -243,7 +243,7 @@
                                        "Türkçe yama, oyunun metin dosyalarını değiştiren bir veri paketidir. Antivirüs uyarıları çoğunlukla imza farkından kaynaklanan yanlış pozitiftir. Gerçek güvenlik, kaynağın şeffaflığı, paket içeriğinin bilinmesi ve SHA-256 doğrulamasıyla sağlanır. Bu üç adımı uyguladığında \"virüs mü?\" sorusu tahmine değil, doğrulanabilir bir sonuca dönüşür.",
                                        "Daha fazla soru için [Hakkında ve SSS](@/hakkinda.html#sss) bölümüne, adım adım kurulum için [kurulum rehberine](@/kurulum.html) bakabilirsin."
                                    ],
-                        "kapak":  ""
+                        "kapak":  "blogu/turkce-yama-virus-mu/kapak.jpg"
                     },
                     {
                         "slug":  "windows-defender-turkce-yama-engeli",
@@ -285,7 +285,7 @@
                                        "## Özet",
                                        "Defender ve SmartScreen uyarıları, imzasız ve az bilinen dosyalara karşı verilen savunmacı tepkilerdir. Yamalarda bunlar çoğunlukla yanlış pozitiftir. Güvenli yol; hash doğrulaması, çok motorlu tarama, paket içeriğini kontrol etme ve yedek alma adımlarından geçer. Bu adımları atlamadan uyarıyı geçici olarak kapatmak ise en riskli seçenektir."
                                    ],
-                        "kapak":  ""
+                        "kapak":  "blogu/windows-defender-turkce-yama-engeli/kapak.jpg"
                     },
                     {
                         "slug":  "sha256-ile-turkce-yama-dogrulama",
@@ -332,7 +332,7 @@
                                        "## Özet",
                                        "SHA-256, indirdiğin dosyanın yayınlanan dosyayla aynı olduğunu gösteren 64 karakterlik parmak izidir. Windows\u0027ta `Get-FileHash` veya `certutil` ile saniyeler içinde hesaplanır. Hash eşleşmiyorsa dosyayı kurma; eşleşiyorsa gönül rahatlığıyla kuruluma geçebilirsin."
                                    ],
-                        "kapak":  ""
+                        "kapak":  "blogu/sha256-ile-turkce-yama-dogrulama/kapak.jpg"
                     },
                     {
                         "slug":  "mind-scanners-kurulum",
@@ -351,7 +351,7 @@
                                        "Oyunu açtıktan sonra Ayarlar menüsünden Dil bölümüne gir ve Türkçe seç. Arayüz ve diyaloglar artık Türkçe görünecek.",
                                        "Steam üzerinden dosya doğrulaması yaparsan yama silinir; bu durumda zip paketini yeniden uygulaman yeterli. `system_sheet.csv` kaynak çeviri tablosudur, doğrudan oyuna kopyalanmaz."
                                    ],
-                        "kapak":  ""
+                        "kapak":  "blogu/mind-scanners-kurulum/kapak.jpg"
                     },
                     {
                         "slug":  "scp-belgeler-v2",
@@ -369,7 +369,7 @@
                                        "Metin paketi değişmedi. Menü, altyazı, eşya adları, ölüm mesajları ve SCP-294 içecek metinleri aynı sürümde kalıyor. Harfler bozuk görünürse metin paketindeki ASCII yedek sürümü kullanabilirsin.",
                                        "Belgeler (v2) paketini oyunun detay sayfasındaki indirme bölümünden alabilirsin. Kurulumdan önce `GFX\\items` klasörünün bir yedeğini almanı öneririz."
                                    ],
-                        "kapak":  ""
+                        "kapak":  "blogu/scp-belgeler-v2/kapak.jpg"
                     }
                 ]
 }

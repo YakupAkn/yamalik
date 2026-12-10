@@ -89,6 +89,56 @@
       "w": 1920,
       "h": 1080,
       "webp": "oyunlar/scp-containment-breach/galeri/3.webp"
+    },
+    "blogu/mind-scanners-kurulum/kapak.jpg": {
+      "w": 1200,
+      "h": 630,
+      "webp": "blogu/mind-scanners-kurulum/kapak.webp"
+    },
+    "blogu/scp-belgeler-v2/kapak.jpg": {
+      "w": 1200,
+      "h": 630,
+      "webp": "blogu/scp-belgeler-v2/kapak.webp"
+    },
+    "blogu/sha256-ile-turkce-yama-dogrulama/kapak.jpg": {
+      "w": 1200,
+      "h": 630,
+      "webp": "blogu/sha256-ile-turkce-yama-dogrulama/kapak.webp"
+    },
+    "blogu/steam-dosya-dogrulama-yama/kapak.jpg": {
+      "w": 1200,
+      "h": 630,
+      "webp": "blogu/steam-dosya-dogrulama-yama/kapak.webp"
+    },
+    "blogu/steam-epic-gog-yama-farklari/kapak.jpg": {
+      "w": 1200,
+      "h": 630,
+      "webp": "blogu/steam-epic-gog-yama-farklari/kapak.webp"
+    },
+    "blogu/turkce-yama-nasil-kurulur/kapak.jpg": {
+      "w": 1200,
+      "h": 630,
+      "webp": "blogu/turkce-yama-nasil-kurulur/kapak.webp"
+    },
+    "blogu/turkce-yama-neden-calismiyor/kapak.jpg": {
+      "w": 1200,
+      "h": 630,
+      "webp": "blogu/turkce-yama-neden-calismiyor/kapak.webp"
+    },
+    "blogu/turkce-yama-virus-mu/kapak.jpg": {
+      "w": 1200,
+      "h": 630,
+      "webp": "blogu/turkce-yama-virus-mu/kapak.webp"
+    },
+    "blogu/windows-defender-turkce-yama-engeli/kapak.jpg": {
+      "w": 1200,
+      "h": 630,
+      "webp": "blogu/windows-defender-turkce-yama-engeli/kapak.webp"
+    },
+    "blogu/yamalik-nedir/kapak.jpg": {
+      "w": 1200,
+      "h": 630,
+      "webp": "blogu/yamalik-nedir/kapak.webp"
     }
   }
 }

@@ -1210,3 +1210,44 @@ Değişen dosyalar: `dizin-olustur.ps1`, üretilen sayfalar,
 `tests/kontrol.py`, `ILERLEME.md`.
 Test sonucu: Tüm kontroller geçti.
 
+## Denetim turu 3 — Blog kapak görselleri
+
+**Bulgu — Blog yazılarının kapak görseli yoktu.** `blog.json` içindeki
+`kapak` alanı tüm yazılarda boştu; blog listesi kartları görselsiz, sosyal
+paylaşımda ise hep genel site görseli çıkıyordu. Bu bir kod eksiği değil,
+içerik eksikliğiydi.
+
+- `araclar/blog-kapak.py` eklendi. Her `blogu/<yazi>/yazi.json` için
+  1200×630 JPEG kapak üretir:
+  - sitenin koyu zemin (`#111318`/`#171a20`) ve tek amber (`#f2b544`)
+    paleti; slug'a göre üç farklı soyut vurgu (halka, yuvarlak köşe,
+    diyagonal),
+  - başlık otomatik sarılır, taşarsa punto küçülür (en fazla 3 satır),
+  - üstte "YAMALIK BLOG", altta tarih + ilk etiket, en altta amber şerit.
+  - `--zorla` verilmedikçe var olan kapak korunur.
+- 10 yazı için kapak üretildi ve `araclar/webp-olustur.py` ile WebP
+  kopyaları çıkarıldı (kapaklar toplam ~500 KB JPEG, ~210 KB WebP).
+- `araclar/webp-olustur.py`: `blogu/*/kapak.jpg` dosyaları da taranacak
+  şekilde genişletildi; `veriler/gorseller.json` 18 → 28 kayıt.
+- `varliklar/sayfalar.css`: `.blog-card img` için `height: auto` eklendi.
+  Kapakların `width`/`height` özniteliği 16:9 kutuyla çakışıp kart
+  görselini 630 px yüksekliğe çıkarıyordu; artık kart 16:9 kalıyor.
+- `dizin-olustur.ps1`: blog yazısı kapağı `loading="eager"` (sayfanın üst
+  görseli) olarak işaretlendi.
+- `README.md`: blog kapak üretimi ve `blog-kapak.py` belgelendi.
+
+Doğrulama:
+
+- Blog listesi 1440 px: kartlar 16:9 kapaklı, başlık/tarih/etiket düzeni
+  bozulmadan; yazı sayfasında kapak başlığın altında.
+- `og:image` ve `BlogPosting.image` artık her yazıda kendi kapağını
+  gösteriyor.
+- Kontrol betiği geçti (27 sayfa, 360/768/1440 px; görsel boyut/WebP
+  denetimi dâhil).
+
+Değişen dosyalar: `araclar/blog-kapak.py`, `araclar/webp-olustur.py`,
+`dizin-olustur.ps1`, `varliklar/sayfalar.css`, `blogu/*/kapak.jpg`,
+`blogu/*/kapak.webp`, `veriler/gorseller.json`, üretilen blog sayfaları,
+`README.md`, `ILERLEME.md`.
+Test sonucu: Tüm kontroller geçti.
+
