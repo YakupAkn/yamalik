@@ -242,7 +242,10 @@ def check_nav(browser, problems):
                     return {
                         var: !!link,
                         kesik: nav.scrollWidth > nav.clientWidth + 1,
-                        disarida: !!(kutu && (kutu.right > window.innerWidth + 1 || kutu.left < -1))
+                        disarida: !!(kutu && (kutu.right > window.innerWidth + 1 || kutu.left < -1)),
+                        aramaLinki: !!nav.querySelector('a[href*="ara.html"]'),
+                        aramaKutusu: document.querySelectorAll('.searchbox').length,
+                        temaRengi: (document.querySelector('meta[name="theme-color"]') || {}).content || ''
                     };
                 }"""
             )
@@ -252,6 +255,12 @@ def check_nav(browser, problems):
                 problems.append("%s %spx: üst menüde statik 'Destek' bağlantısı yok" % (path, width))
             elif info["kesik"] or info["disarida"]:
                 problems.append("%s %spx: üst menü taşıyor, 'Destek' kesiliyor" % (path, width))
+            if not info.get("yok") and info["aramaLinki"]:
+                problems.append("%s %spx: menüde ayrıca 'Arama' bağlantısı var (arama kutusuyla tekrar)" % (path, width))
+            if not info.get("yok") and info["aramaKutusu"] != 1:
+                problems.append("%s %spx: üst çubukta %d arama kutusu var (1 olmalı)" % (path, width, info["aramaKutusu"]))
+            if not info.get("yok") and info["temaRengi"] != "#111318":
+                problems.append("%s %spx: theme-color palete uymuyor (%s)" % (path, width, info["temaRengi"]))
         page.close()
 
 

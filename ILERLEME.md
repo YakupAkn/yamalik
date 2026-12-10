@@ -522,3 +522,28 @@ Değişen dosyalar: `oyunlar/mind-scanners/oyun.json`, `dizin-olustur.ps1`,
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; sürüm
 denetimi). Görüntüler `tests/ekran/adim22/`.
+
+## Adım 23 — Menü tutarlılığı, arama tekrarı ve theme-color
+
+Yapılan iş: Üst menü tüm sayfalarda aynı, arama tekrarı kaldırıldı ve
+tarayıcı rengi yeni palete uyduruldu.
+
+- Menüdeki ayrı "Arama" bağlantısı kaldırıldı; arama zaten üst çubuktaki
+  kutudan (ve 404/ara sayfalarındaki formlardan) erişiliyor. Menü artık
+  Mağaza · Yamalar · Destek · Blog · Hakkında. Böylece "⌕" düğmesi ile
+  "Arama" bağlantısı çiftlenmiyor.
+- Değişiklik 29 HTML dosyasında uygulandı ve üretici (`Get-Header`) de
+  güncellendi; bir sonraki üretimde menü aynı kalır. Elle yazılan
+  sayfalar ile üretilen sayfalar arasında fark yok.
+- `theme-color` ve `manifest.webmanifest` içindeki `theme_color`
+  `#1b2838` (eski Steam mavisi) yerine yeni zemin rengi `#111318`.
+- Kontrol betiğindeki `check_nav` genişletildi: menüde ayrıca "Arama"
+  bağlantısı olmamalı, üst çubukta tam olarak 1 arama kutusu olmalı ve
+  tema rengi paletle aynı olmalı (360/414/768/1024 px).
+
+Değişen dosyalar: `dizin-olustur.ps1`, `sablonlar/sayfa.html`, tüm HTML
+sayfaları, `manifest.webmanifest`, `tests/kontrol.py`, üretilen
+`veriler/*.json`, `feed.xml`, `sitemap.xml`, `ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; menü/arama/
+tema denetimi). Görüntüler `tests/ekran/adim23/`.

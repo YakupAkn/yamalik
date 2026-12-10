@@ -601,7 +601,6 @@ function Get-Header([string]$kok, [string]$current, [string]$anchor) {
         @{ k = 'yamalar';  t = 'Yamalar';  h = 'yamalar.html' },
         @{ k = 'destek';   t = 'Destek';   h = 'destek.html' },
         @{ k = 'blog';     t = 'Blog';     h = 'blog/' },
-        @{ k = 'ara';      t = 'Arama';    h = 'ara.html' },
         @{ k = 'hakkinda'; t = 'Hakkında'; h = 'hakkinda.html' }
     )
     $nav = New-Object System.Text.StringBuilder
