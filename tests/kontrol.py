@@ -600,6 +600,35 @@ def check_nojs(browser, problems):
         ctx.close()
 
 
+CSS_LAYERS = ["temel.css", "duzen.css", "bilesenler.css", "sayfalar.css"]
+
+
+def check_styles(problems):
+    """CSS dört katmana bölünmüş olmalı ve her sayfa doğru sırada yüklemeli."""
+    for name in CSS_LAYERS:
+        if not (ROOT / "varliklar" / name).is_file():
+            problems.append("stil: varliklar/%s yok" % name)
+    if (ROOT / "varliklar" / "stil.css").exists():
+        problems.append("stil: eski varliklar/stil.css hâlâ duruyor")
+
+    for path in sorted(ROOT.rglob("*.html")):
+        rel = path.relative_to(ROOT)
+        if "taslaklar" in rel.parts:
+            continue
+        metin = path.read_text(encoding="utf-8")
+        if not re.match(r"\s*(<!doctype html|<html)", metin, re.I):
+            continue
+        if re.search(r"stil\.css", metin):
+            problems.append("%s: hâlâ stil.css bağlantısı var" % rel.as_posix())
+            continue
+        hrefs = re.findall(r'<link rel="stylesheet" href="([^"]+)"', metin)
+        bizim = [h.rsplit("/", 1)[-1] for h in hrefs if h.rsplit("/", 1)[-1] in CSS_LAYERS]
+        if bizim != CSS_LAYERS:
+            problems.append(
+                "%s: CSS katmanları eksik/yanlış sırada (%s)" % (rel.as_posix(), bizim)
+            )
+
+
 def check_seo(problems):
     """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
     site = "https://yakupakn.github.io/yamalik/"
@@ -806,6 +835,7 @@ def check_versions(problems):
 
 def run(shots=None, update_baseline=False):
     problems = []
+    check_styles(problems)
     check_seo(problems)
     check_sitemap(problems)
     check_home_text(problems)

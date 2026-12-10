@@ -12,7 +12,10 @@
 <link rel="icon" href="/yamalik/varliklar/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/yamalik/varliklar/apple-touch-icon.png">
 <link rel="manifest" href="/yamalik/manifest.webmanifest">
-<link rel="stylesheet" href="/yamalik/varliklar/stil.css" data-kok-css>
+<link rel="stylesheet" href="/yamalik/varliklar/temel.css" data-kok-css data-css-ad="temel.css">
+<link rel="stylesheet" href="/yamalik/varliklar/duzen.css" data-kok-css data-css-ad="duzen.css">
+<link rel="stylesheet" href="/yamalik/varliklar/bilesenler.css" data-kok-css data-css-ad="bilesenler.css">
+<link rel="stylesheet" href="/yamalik/varliklar/sayfalar.css" data-kok-css data-css-ad="sayfalar.css">
 <script>
   // GitHub Pages serves this file for any missing path under /yamalik/,
   // while local previews run from the site root. Detect the prefix once.
@@ -20,8 +23,8 @@
     var kok = location.pathname.indexOf('/yamalik/') === 0 ? '/yamalik/' : '/';
     window.__YAMALIK_KOK = kok;
     if (kok !== '/yamalik/') {
-      var css = document.querySelector('link[data-kok-css]');
-      if (css) css.href = kok + 'varliklar/stil.css';
+      var css = document.querySelectorAll('link[data-kok-css]');
+      css.forEach(function (c) { c.href = kok + 'varliklar/' + c.dataset.cssAd; });
     }
     document.write('<script src="' + kok + 'varliklar/site.js" defer><\/script>');
   })();

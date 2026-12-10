@@ -681,3 +681,40 @@ tüm HTML sayfaları, `tests/kontrol.py`, `veriler/*.json`, `feed.xml`,
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; JS'siz
 denetim). Görüntüler `tests/ekran/adim27/`.
+
+## Adım 28 — `stil.css` dört katmana bölündü
+
+Yapılan iş: Tek parça `varliklar/stil.css` (1841 satır) `temel`, `duzen`,
+`bilesenler` ve `sayfalar` katmanlarına ayrıldı. Görünüm birebir aynı kaldı.
+
+- `varliklar/temel.css`: renk belirteçleri (`:root`), yazı tipi yüzleri ve
+  temel öğe/sıfırlama kuralları.
+- `varliklar/duzen.css`: sayfa iskeleti — üst çubuk, kapak, sayfa başlığı,
+  bölüm başlığı, alt bilgi.
+- `varliklar/bilesenler.css`: yeniden kullanılan parçalar — kartlar,
+  düğmeler, panel, galeri, büyütme, arama durumları, filtre çubuğu, ilgili
+  oyunlar, uyumluluk, sayaç, SHA doğrulama, JS'siz durumlar, SSS ve destek
+  tablosu.
+- `varliklar/sayfalar.css`: sayfaya özel yerleşimler — yamalar, oyun detayı,
+  arama, indirme, blog, oyun SSS şeridi, 404 ve tüm duyarlı (responsive)
+  kurallar. Responsive blok her zaman en sonda kalıyor.
+- `stil.css` silindi. Tüm sayfalar ve `sablonlar/sayfa.html` dört dosyayı
+  bu sırayla yüklüyor; `404.html` yerel önizleme için dört bağlantıyı da
+  `data-kok-css` ile düzeltiyor.
+- Bölme betiği kaynak satırları yorumlar ve boş satırlar dışında aynen
+  taşıdı: normalleştirilmiş CSS uzunluğu önce/sonra 42.839 karakter,
+  parantez sayıları dengeli.
+- Görünüm değişmediği, ana sayfa, yamalar, oyun detayı, indirme, blog,
+  destek ve kurulum sayfalarının 360/768/1440 px tam sayfa görüntüleri
+  bölme öncesi/sonrası piksel piksel karşılaştırılarak doğrulandı (21/21
+  görüntü birebir aynı).
+- Kontrol betiğine `check_styles` eklendi: dört katman dosyası var mı,
+  eski `stil.css` kalmış mı, her sayfa katmanları doğru sırada yüklüyor mu.
+
+Değişen dosyalar: `varliklar/temel.css`, `varliklar/duzen.css`,
+`varliklar/bilesenler.css`, `varliklar/sayfalar.css` (yeni),
+`varliklar/stil.css` (silindi), `sablonlar/sayfa.html`, doğrudan HTML
+sayfaları, üretilen sayfalar, `tests/kontrol.py`, `ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; CSS katman
+denetimi). Görüntüler `tests/ekran/adim28/`.
