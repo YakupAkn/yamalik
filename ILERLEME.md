@@ -1110,3 +1110,48 @@ Doğrulama:
 Değişen dosyalar: `README.md`, `ILERLEME.md`.
 Test sonucu: Tüm kontroller geçti.
 
+## Adım 40 — Tüm testler, son ekran görüntüleri ve özet rapor
+
+Yapılan iş: PLAN'daki 40 adımın son kapanış turu. Tüm kontroller yeniden
+çalıştırıldı, 27 sayfanın 360/768/1440 px tam sayfa görüntüleri
+`tests/ekran/adim40/` altına alındı ve site bütün olarak özetlendi.
+
+Son durum:
+
+- **İçerik:** 4 oyun, 6 indirme paketi, 10 blog yazısı.
+- **Sayfalar:** 27 dizine açık sayfa (sitemap.xml), ayrıca `noindex`
+  `404.html` ve `detay.html`; ikisi de sitemap dışında.
+- **Görseller:** 18 kapak/galeri görseli; JPEG 5,46 MB → WebP 2,11 MB
+  (%61 küçülme). Her görselde WebP + JPEG yedeği, `width`/`height`,
+  `loading="lazy"` (hero hariç) ve `decoding="async"` var.
+- **Test kapsamı:** 19 ayrı denetim — bağlantı/görsel/konsol, taşma
+  (360/768/1440), kart rayı, menü, filtre, arama (Türkçe karakter),
+  indirme + SHA-256, galeri/lightbox, JS'siz görünüm, erişilebilirlik
+  (kontrast, alt metin, başlık sırası, odak), `prefers-reduced-motion`,
+  404, breadcrumb/ilgili bağlantılar, SEO, sitemap, ana sayfa metni,
+  sürüm ayrımı.
+- **Sonuç:** `Tüm kontroller geçti (27 sayfa, 360, 768, 1440 px).`
+
+Öne çıkan iyileştirmeler (adım özeti):
+
+| Alan | Yapılan |
+| --- | --- |
+| Tasarım | Palet + Manrope, 4:5 kartlar, tek amber vurgu, 4 CSS katmanı |
+| Gezinme | Yatay kart rayı (ok/klavye/sürükleme), mobil menü, kırıntılar |
+| İçerik | Tek kaynaktan oyun/paket sayısı, yama–oyun sürümü ayrımı, SSS akordeonu |
+| İndirme | SHA-256 paneli, mobil sabit çubuk, ikinci indir düğmesi, dosya özeti |
+| Erişilebilirlik | Skip-link, odak halkası, axe 0 ihlal, `prefers-reduced-motion` |
+| Performans | WebP + boyut + lazy, self-hosted font, kullanılmayan CSS/JS temizliği |
+| SEO | Benzersiz meta/canonical, `og:*`, JSON-LD (WebPage, VideoGame, SoftwareApplication, FAQPage, BlogPosting, BreadcrumbList), sitemap/robots, ilgili içerik bağlantıları |
+| Dayanıklılık | JS kapalıyken tam içerik ve doğrudan indirme bağlantısı, gerçek 404 |
+
+Doğrulama:
+
+- Tüm testler geçti; 27 sayfa × 3 genişlik, arama/404/görsel/SHA dâhil.
+- Son ekran görüntüleri `tests/ekran/adim40/` (27 dosya) altında.
+- `main` dalına dokunulmadı; çalışma `yenileme` dalında, `PLAN.md`
+  sürüm kontrolü dışında bırakıldı.
+
+Değişen dosyalar: `ILERLEME.md`, `tests/ekran/adim40/`.
+Test sonucu: Tüm kontroller geçti.
+
