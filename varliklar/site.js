@@ -274,6 +274,28 @@
     return 'Türkçe ' + parts.join(' + ');
   }
 
+  // "YENİ" / "YENİ GÜNCELLEME" etiketi: son 7 güne bakılarak tarayıcıda
+  // hesaplanır, böylece site yeniden üretilmeden de tarih güncel kalır.
+  function yeniEtiketi(game) {
+    function gunFarki(deger) {
+      if (!deger) return null;
+      const parca = String(deger).slice(0, 10).split('-');
+      if (parca.length !== 3) return null;
+      const tarih = new Date(Number(parca[0]), Number(parca[1]) - 1, Number(parca[2]));
+      if (isNaN(tarih.getTime())) return null;
+      const bugun = new Date();
+      bugun.setHours(0, 0, 0, 0);
+      return Math.round((bugun - tarih) / 86400000);
+    }
+    const guncel = gunFarki(game.guncelleme);
+    const yayin = gunFarki(Array.isArray(game.yayin) ? game.yayin[0] : game.yayin);
+    const guncelYeni = guncel !== null && guncel >= 0 && guncel <= 7;
+    const yayinYeni = yayin !== null && yayin >= 0 && yayin <= 7;
+    if (guncelYeni) return (yayinYeni && guncel === yayin) ? 'YENİ' : 'YENİ GÜNCELLEME';
+    if (yayinYeni) return 'YENİ';
+    return game.yeniEtiket || '';
+  }
+
   function gameCard(game) {
     const card = el('article', 'game-card');
     const coverLink = el('a', 'card-cover');
@@ -301,6 +323,8 @@
 
     const patches = Array.isArray(game.yamalar) ? game.yamalar : [];
     const meta = el('div', 'card-meta');
+    const yeni = yeniEtiketi(game);
+    if (yeni) meta.appendChild(el('span', 'yeni-etiket', yeni));
     // En fazla 3 etiket: paket sayısı etiketi varsa türlerden 2 tanesi gösterilir.
     addTags(meta, game.turler, patches.length > 1 ? 2 : 3);
     if (patches.length > 1) meta.appendChild(el('span', 'tag', patches.length + ' paket'));
@@ -703,6 +727,8 @@
           const headLink = el('a', null, game.ad);
           headLink.href = detailHref(game.slug);
           headTitle.appendChild(headLink);
+          const yeni = yeniEtiketi(game);
+          if (yeni) headTitle.appendChild(el('span', 'yeni-etiket', yeni));
           headText.appendChild(headTitle);
           const count = game.yamalar.length;
           const version = game.surum ? ' • v' + game.surum : '';

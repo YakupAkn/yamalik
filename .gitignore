@@ -1,3 +1,4 @@
-# Yama dosyalari GitHub Releases'te yayinlanir.
+# Yama dosyalari GitHub Releases'de yayinlanir.
 # Yerel kopyalar onizleme icin diskte kalabilir, depoya girmez.
 oyunlar/*/yamalar/*
+PLAN.md

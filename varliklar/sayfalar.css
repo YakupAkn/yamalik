@@ -43,6 +43,7 @@
   flex: none;
 }
 .patch-group-head h2 { margin: 0; font-size: var(--fs-20); }
+.patch-group-head h2 .yeni-etiket { margin-left: 8px; }
 .patch-group-head p { margin: 2px 0 0; color: var(--muted); font-size: var(--fs-12); }
 .patch-group-head .to-detail { margin-left: auto; flex: none; }
 
