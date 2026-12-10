@@ -967,6 +967,51 @@ def check_images_live(browser, problems):
         page.close()
 
 
+def check_reduced_motion(browser, problems):
+    """Hareket azaltma tercihi: CSS bloğu ve tarayıcıda uygulanması."""
+    css = (ROOT / "varliklar" / "sayfalar.css").read_text(encoding="utf-8")
+    if "@media (prefers-reduced-motion: reduce)" not in css:
+        problems.append("hareket: prefers-reduced-motion bloğu yok")
+    else:
+        blok = css.split("@media (prefers-reduced-motion: reduce)", 1)[1]
+        for gerekli in ("transition: none", "animation: none", "scroll-behavior: auto"):
+            if gerekli not in blok:
+                problems.append("hareket: azaltma bloğunda '%s' eksik" % gerekli)
+
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    try:
+        page.emulate_media(reduced_motion="reduce")
+        page.goto(BASE + "/", wait_until="networkidle")
+        page.wait_for_timeout(400)
+        deger = page.evaluate(
+            """() => {
+                const kart = document.querySelector('.game-card');
+                return {
+                    kaydirma: getComputedStyle(document.documentElement).scrollBehavior,
+                    gecis: kart ? getComputedStyle(kart).transitionDuration : null,
+                    medya: matchMedia('(prefers-reduced-motion: reduce)').matches
+                };
+            }"""
+        )
+        if not deger["medya"]:
+            problems.append("hareket: tarayıcı azaltma tercihi uygulanmadı")
+        if deger["kaydirma"] != "auto":
+            problems.append("hareket: html scroll-behavior 'auto' değil (%s)" % deger["kaydirma"])
+        if deger["gecis"] not in (None, "0s"):
+            problems.append("hareket: kart geçişi kapalı değil (%s)" % deger["gecis"])
+
+        if page.locator(".game-card").count():
+            page.hover(".game-card")
+            page.wait_for_timeout(120)
+            transform = page.evaluate(
+                "() => { const e = document.querySelector('.card-art'); return e ? getComputedStyle(e).transform : null; }"
+            )
+            if transform not in (None, "none"):
+                problems.append("hareket: hover yakınlaştırması kapanmadı (%s)" % transform)
+    finally:
+        page.close()
+
+
 def check_seo(problems):
     """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
     site = "https://yakupakn.github.io/yamalik/"
@@ -1237,6 +1282,7 @@ def run(shots=None, update_baseline=False):
             check_nojs(browser, problems)
             check_keyboard(browser, problems)
             check_a11y(browser, problems)
+            check_reduced_motion(browser, problems)
             check_images_live(browser, problems)
             browser.close()
     finally:

@@ -637,4 +637,8 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
+  .card-rail { scroll-behavior: auto; }
+  /* Yakınlaştırma hareketi de kapansın. */
+  .game-card:hover .card-cover .card-art,
+  .gallery button:hover img { transform: none; }
 }

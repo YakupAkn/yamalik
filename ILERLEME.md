@@ -876,3 +876,36 @@ Değişen dosyalar: `varliklar/bilesenler.css`, `varliklar/temel.css`,
 `varliklar/site.js`, `ILERLEME.md`, `tests/ekran/adim32/`.
 Test sonucu: Tüm kontroller geçti. Görünüm değişmedi.
 
+## Adım 33 — `prefers-reduced-motion` desteği
+
+Yapılan iş: Hareket azaltma tercihi hem CSS hem JavaScript tarafında
+tam hâle getirildi.
+
+- `varliklar/sayfalar.css`: zaten var olan `@media (prefers-reduced-motion:
+  reduce)` bloğu genişletildi. Geçiş ve animasyonların yanında
+  `html` ve `.card-rail` için `scroll-behavior: auto`; kart ve galeri
+  yakınlaştırma hareketleri (`transform: none`) de kapatılıyor.
+- `varliklar/site.js`: `matchMedia('(prefers-reduced-motion: reduce)')`
+  üzerinden `kaydirmaDavranisi()` yardımcısı eklendi. Kart rayının ok
+  düğmeleri ve Home/End tuşları artık tercih açıkken `behavior: 'auto'`
+  ile anında kaydırıyor; tercih kapalıyken eskisi gibi yumuşak.
+- `tests/kontrol.py`: `check_reduced_motion` eklendi. CSS bloğunda
+  `transition: none`, `animation: none` ve `scroll-behavior: auto`
+  kurallarını; tarayıcıda Playwright'ın `reduced_motion="reduce"`
+  emülasyonuyla `html` kaydırma davranışını, kart geçiş süresinin `0s`
+  olduğunu, hover yakınlaştırmasının kapandığını ve rayın Home/End ile
+  anında kaydığını doğruluyor.
+
+Doğrulama:
+
+- Emülasyonla: `medya: True`, `scroll-behavior: auto`, kart
+  `transition-duration: 0s`, hover `transform: none`, ray `End` ile
+  anında kaydı.
+- Tercih kapalıyken 21 tam sayfa ekran görüntüsü (7 sayfa × 360/768/1440)
+  değişiklik öncesi ve sonrası karşılaştırıldı: 21/21 aynı.
+- Kontrol betiği geçti (27 sayfa, 360/768/1440 px).
+
+Değişen dosyalar: `varliklar/sayfalar.css`, `varliklar/site.js`,
+`tests/kontrol.py`, `ILERLEME.md`, `tests/ekran/adim33/`.
+Test sonucu: Tüm kontroller geçti. Normal görünüm değişmedi.
+

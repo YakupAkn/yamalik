@@ -15,6 +15,14 @@
   const INDEX_URL = KOK + 'veriler/arama.json';
   const BLOG_URL = KOK + 'veriler/blog.json';
 
+  // Hareket azaltma tercihi: yumuşak kaydırma yerine anında atla.
+  const azHareket = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+  function kaydirmaDavranisi() {
+    return azHareket && azHareket.matches ? 'auto' : 'smooth';
+  }
+
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -1924,7 +1932,7 @@
     }
 
     function kaydir(yon) {
-      list.scrollBy({ left: yon * step(), behavior: 'smooth' });
+      list.scrollBy({ left: yon * step(), behavior: kaydirmaDavranisi() });
     }
 
     prev.addEventListener('click', function () { kaydir(-1); });
@@ -1933,8 +1941,8 @@
     list.addEventListener('keydown', function (event) {
       if (event.key === 'ArrowRight') { event.preventDefault(); kaydir(1); }
       else if (event.key === 'ArrowLeft') { event.preventDefault(); kaydir(-1); }
-      else if (event.key === 'Home') { event.preventDefault(); list.scrollTo({ left: 0, behavior: 'smooth' }); }
-      else if (event.key === 'End') { event.preventDefault(); list.scrollTo({ left: maxScroll(), behavior: 'smooth' }); }
+      else if (event.key === 'Home') { event.preventDefault(); list.scrollTo({ left: 0, behavior: kaydirmaDavranisi() }); }
+      else if (event.key === 'End') { event.preventDefault(); list.scrollTo({ left: maxScroll(), behavior: kaydirmaDavranisi() }); }
     });
     window.addEventListener('resize', update);
     if ('MutationObserver' in window) {
