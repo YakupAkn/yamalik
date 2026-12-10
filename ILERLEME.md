@@ -1049,3 +1049,30 @@ Değişen dosyalar: `kurulum.html`, `hakkinda.html`, `destek.html`,
 `tests/ekran/adim37/`.
 Test sonucu: Tüm kontroller geçti.
 
+## Adım 38 — 360 px'te tüm sayfaların tek tek görsel kontrolü
+
+Yapılan iş: 28 sayfa (ana sayfa, 4 oyun, 6 indirme, 10 blog yazısı, blog
+listesi, yamalar, destek, kurulum, hakkında, arama, 404) 360 px
+genişlikte tek tek açıldı, tam sayfa ekran görüntüsü alındı ve incelendi.
+
+- Her sayfada yatay taşma ölçüldü: **28/28 sayfada 0 px**.
+- Görsel incelemede düzeltme gerektiren yeni bir sorun bulunmadı:
+  - Kırıntı, başlık, panel ve düğmeler 360 px'te okunaklı ve hizalı.
+  - Oyun sayfası galerisi 2 sütuna iniyor, "İlgili rehberler" tek sütun
+    akıyor; sürüm uyumluluğu ve uyarı kutusu taşmıyor.
+  - İndirme sayfasında sabit "İndir" çubuğu içerikle çakışmıyor, SHA-256
+    paneli kapalı hâlde tek satırda duruyor.
+  - Blog listesi ve yazıları tek sütun; etiketler satır sonunda sarıyor.
+  - Destek sayfası arama kutusu ve filtre düğmeleri ekrana sığıyor.
+  - Arama sayfası sonuç kartları ve 404 öneri kartları taşmıyor.
+- Ekran görüntüleri `tests/ekran/adim38/` altına kaydedildi.
+
+Doğrulama:
+
+- Kontrol betiği geçti (27 sayfa, 360/768/1440 px; 404 ve arama
+  denetimleri dâhil).
+- 360 px tam sayfa görüntüleri: 28 dosya, taşma yok.
+
+Değişen dosyalar: `ILERLEME.md`, `tests/ekran/adim38/`.
+Test sonucu: Tüm kontroller geçti.
+
