@@ -446,6 +446,19 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
   padding: 4px 2px 22px;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Fare ile çekerken snap ve yumuşak kaydırma devre dışı */
+.card-rail.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.card-rail img {
+  -webkit-user-drag: none;
+  user-drag: none;
 }
 .card-rail > .game-card {
   flex: 0 0 clamp(258px, 78vw, 340px);

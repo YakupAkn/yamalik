@@ -1870,6 +1870,55 @@
       new MutationObserver(update).observe(list, { childList: true });
     }
     update();
+
+    // Fare ile tutup çekme: yalnızca mouse için; dokunmatikte yerel kaydırma
+    // çalışmaya devam eder.
+    list.querySelectorAll('img').forEach(function (img) {
+      img.draggable = false;
+    });
+
+    const ESIK = 5;
+    let cekme = null;
+
+    function engelleTik(event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    function birak() {
+      if (!cekme) return;
+      window.removeEventListener('pointermove', hareket);
+      window.removeEventListener('pointerup', birak);
+      window.removeEventListener('pointercancel', birak);
+      const surukledi = cekme.surukledi;
+      cekme = null;
+      list.classList.remove('is-dragging');
+      if (surukledi) {
+        // Sürükleme bittiğinde kartın bağlantısı açılmasın.
+        list.addEventListener('click', engelleTik, { capture: true, once: true });
+        setTimeout(function () { list.removeEventListener('click', engelleTik, true); }, 60);
+      }
+    }
+
+    function hareket(event) {
+      if (!cekme) return;
+      const dx = event.clientX - cekme.x;
+      if (!cekme.surukledi && Math.abs(dx) <= ESIK) return;
+      if (!cekme.surukledi) {
+        cekme.surukledi = true;
+        list.classList.add('is-dragging');
+      }
+      event.preventDefault();
+      list.scrollLeft = cekme.kaydirma - dx;
+    }
+
+    list.addEventListener('pointerdown', function (event) {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      cekme = { x: event.clientX, kaydirma: list.scrollLeft, surukledi: false };
+      window.addEventListener('pointermove', hareket);
+      window.addEventListener('pointerup', birak);
+      window.addEventListener('pointercancel', birak);
+    });
   }
 
   function initHeaderSearch() {

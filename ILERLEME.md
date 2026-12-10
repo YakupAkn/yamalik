@@ -206,3 +206,28 @@ Tarayıcıda ölçüm: 360 px'te kaydırma 855 px; "sonraki" bir tıkla 301 px
 kaydırıyor, sonda "sonraki" pasif, başta "önceki" pasif; klavye ile sağ ok
 aynı adımı atıyor. 1440 px'te taşma 344 px, ok davranışı aynı. Görüntüler
 	ests/ekran/adim10/.
+
+## Adım 11 — Fare ile tutup çekme
+
+Yapılan iş: Oyun sırası fare ile tutup çekilerek kaydırılabiliyor.
+
+- site.js initCardRail içine pointer olayları eklendi: yalnızca
+  `pointerType === "mouse"` ve sol tuş için çekme başlıyor; dokunmatikte
+  yerel kaydırma bozulmuyor.
+- 5 px'ten fazla yatay hareket "sürükleme" sayılıyor: `is-dragging` sınıfı
+  ekleniyor (`scroll-snap-type: none`, `cursor: grabbing`), sıra fareyi
+  takip ediyor.
+- Sürükleme bittiğinde kartın bağlantısı açılmıyor: tek seferlik yakalama
+  dinleyicisi tıklamayı engelliyor. Sürüklemeden yapılan normal tık oyun
+  sayfasını açmaya devam ediyor.
+- Kart görsellerinin tarayıcı sürüklemesi kapatıldı (`draggable = false`,
+  CSS `-webkit-user-drag: none`); sıra üzerinde metin seçimi kapalı.
+- Kontrol betiğine `check_rail` testi eklendi: okların uçlarda pasifleşmesi,
+  taşma yoksa gizlenmesi, klavye oku, fare ile çekince sayfanın açılmaması ve
+  sıranın kayması, normal tıkla oyun sayfasının açılması sınanıyor.
+
+Değişen dosyalar: arliklar/site.js, arliklar/stil.css,
+	ests/kontrol.py, ILERLEME.md.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px) ve yeni
+`check_rail` testleri dahil tümü yeşil. Görüntüler 	ests/ekran/adim11/.

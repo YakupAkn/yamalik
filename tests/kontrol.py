@@ -133,6 +133,99 @@ def url_ok(url):
         return False
 
 
+def check_rail(browser, problems):
+    """Ana sayfadaki yatay oyun sırasını sınar: oklar, klavye, fare ile çekme."""
+    page = browser.new_page(viewport={"width": 360, "height": 900})
+    try:
+        page.goto(BASE + "/", wait_until="networkidle")
+        page.wait_for_timeout(250)
+
+        def state():
+            return page.evaluate(
+                """() => {
+                    const list = document.getElementById('cardlist');
+                    const prev = document.querySelector('[data-rail="prev"]');
+                    const next = document.querySelector('[data-rail="next"]');
+                    return {
+                        sol: Math.round(list.scrollLeft),
+                        azami: list.scrollWidth - list.clientWidth,
+                        onceki: prev.disabled,
+                        sonraki: next.disabled,
+                        oklarGorunur: getComputedStyle(prev).display !== 'none'
+                    };
+                }"""
+            )
+
+        ilk = state()
+        if ilk["azami"] <= 2:
+            problems.append("ana sayfa: oyun sırası taşmıyor, ok testi yapılamadı")
+        else:
+            if not ilk["oklarGorunur"]:
+                problems.append("ana sayfa: taşma var ama ok butonları gizli")
+            if not ilk["onceki"]:
+                problems.append("ana sayfa: başlangıçta 'önceki' ok pasif değil")
+            if ilk["sonraki"]:
+                problems.append("ana sayfa: başlangıçta 'sonraki' ok pasif")
+
+            page.click('[data-rail="next"]')
+            page.wait_for_timeout(700)
+            kaydi = state()
+            if kaydi["sol"] <= ilk["sol"]:
+                problems.append("ana sayfa: 'sonraki' ok sırayı kaydırmadı")
+            if kaydi["onceki"]:
+                problems.append("ana sayfa: kaydırdıktan sonra 'önceki' ok etkin değil")
+
+            page.evaluate("document.getElementById('cardlist').scrollTo({left: 1e6})")
+            page.wait_for_timeout(450)
+            son = state()
+            if not son["sonraki"]:
+                problems.append("ana sayfa: sıra sonunda 'sonraki' ok pasif değil")
+            if son["onceki"]:
+                problems.append("ana sayfa: sıra sonunda 'önceki' ok pasif")
+
+            page.evaluate("document.getElementById('cardlist').scrollTo({left: 0})")
+            page.wait_for_timeout(350)
+            page.focus("#cardlist")
+            page.keyboard.press("ArrowRight")
+            page.wait_for_timeout(750)
+            if state()["sol"] <= 0:
+                problems.append("ana sayfa: klavye sağ oku sırayı kaydırmadı")
+
+        # Fare ile tutup çekme: sayfa açılmamalı, sıra kaymalı.
+        page.goto(BASE + "/", wait_until="networkidle")
+        page.wait_for_timeout(250)
+        page.locator(".game-card").first.scroll_into_view_if_needed()
+        page.wait_for_timeout(200)
+        kutu = page.locator(".game-card").first.bounding_box()
+        x = kutu["x"] + kutu["width"] / 2
+        y = kutu["y"] + kutu["height"] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        for adim in range(1, 9):
+            page.mouse.move(x - 22 * adim, y)
+            page.wait_for_timeout(25)
+        page.mouse.up()
+        page.wait_for_timeout(450)
+        if page.url.rstrip("/") != BASE.rstrip("/"):
+            problems.append("ana sayfa: fare ile çektikten sonra oyun sayfası açıldı (%s)" % page.url)
+        if state()["sol"] < 20:
+            problems.append("ana sayfa: fare ile çekme sırayı kaydırmadı")
+
+        # Sürüklemeden normal tık oyun sayfasını açmalı.
+        page.goto(BASE + "/", wait_until="networkidle")
+        page.wait_for_timeout(250)
+        page.locator(".game-card").first.scroll_into_view_if_needed()
+        page.wait_for_timeout(200)
+        kutu = page.locator(".game-card").first.bounding_box()
+        page.mouse.click(kutu["x"] + kutu["width"] / 2, kutu["y"] + kutu["height"] / 2)
+        try:
+            page.wait_for_url("**/oyun/**", timeout=5000)
+        except Exception:
+            problems.append("ana sayfa: karta normal tık oyun sayfasını açmadı (%s)" % page.url)
+    finally:
+        page.close()
+
+
 def run(shots=None, update_baseline=False):
     problems = []
     base_problems = check_baseline(update=update_baseline)
@@ -185,6 +278,7 @@ def run(shots=None, update_baseline=False):
                     )
                     if overflow > 1:
                         problems.append("%s %spx yatay taşma: %spx" % (path, width, overflow))
+            check_rail(browser, problems)
             browser.close()
     finally:
         server.terminate()
