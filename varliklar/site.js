@@ -2051,10 +2051,26 @@
       if (!input || !button) return;
 
       const suggest = el('div', 'search-suggest');
-      suggest.setAttribute('role', 'listbox');
+      suggest.setAttribute('aria-label', 'Arama önerileri');
       form.appendChild(suggest);
       input.setAttribute('aria-autocomplete', 'list');
       input.setAttribute('autocomplete', 'off');
+      let aktif = -1;
+      let sonKapatma = 0;
+
+      function oneriler() {
+        return Array.prototype.filter.call(
+          suggest.querySelectorAll('a[href]'),
+          function (a) { return a.tabIndex !== -1; }
+        );
+      }
+
+      function oneriOdakla(index) {
+        const links = oneriler();
+        if (!links.length) return;
+        aktif = (index + links.length) % links.length;
+        links[aktif].focus();
+      }
 
       function hideSuggest() {
         clear(suggest);
@@ -2063,6 +2079,7 @@
 
       function close() {
         hideSuggest();
+        sonKapatma = Date.now();
         form.classList.remove('open');
         button.setAttribute('aria-expanded', 'false');
         button.setAttribute('aria-label', 'Aramayı aç');
@@ -2089,6 +2106,7 @@
         all.href = action + (action.indexOf('?') === -1 ? '?' : '&') + 'q=' + encodeURIComponent(term);
         suggest.appendChild(all);
         suggest.classList.add('visible');
+        aktif = -1;
       }
 
       async function update() {
@@ -2123,10 +2141,47 @@
 
       input.addEventListener('input', function () { update(); });
       input.addEventListener('focus', function () {
+        if (Date.now() - sonKapatma < 250) return;
         if (input.value.trim()) update();
       });
       input.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') close();
+        if (event.key === 'Escape') {
+          close();
+          return;
+        }
+        if (event.key === 'ArrowDown' && suggest.classList.contains('visible')) {
+          event.preventDefault();
+          oneriOdakla(aktif + 1);
+        } else if (event.key === 'ArrowUp' && suggest.classList.contains('visible')) {
+          event.preventDefault();
+          oneriOdakla(aktif <= 0 ? oneriler().length - 1 : aktif - 1);
+        }
+      });
+
+      suggest.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          close();
+          input.focus();
+        } else if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          oneriOdakla(aktif + 1);
+        } else if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          oneriOdakla(aktif - 1);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          oneriOdakla(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          oneriOdakla(oneriler().length - 1);
+        }
+      });
+
+      suggest.addEventListener('focusin', function (event) {
+        const links = oneriler();
+        const index = links.indexOf(event.target);
+        if (index !== -1) aktif = index;
       });
 
       document.addEventListener('click', function (event) {

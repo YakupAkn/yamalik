@@ -718,3 +718,41 @@ sayfaları, üretilen sayfalar, `tests/kontrol.py`, `ILERLEME.md`.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; CSS katman
 denetimi). Görüntüler `tests/ekran/adim28/`.
+
+## Adım 29 — Klavye ile gezinme ve görünür odak
+
+Yapılan iş: Sitenin tamamı klavyeyle gezilebiliyor; her odaklanan öğe
+görünür bir odak halkası gösteriyor.
+
+- "İçeriğe atla" bağlantısı artık gerçekten çalışıyor: `main` öğelerine
+  `tabindex="-1"` eklendi (ana, oyun detayı, indirme, blog, destek, 404,
+  `detay.html`). Enter'a basınca hedefe kaydırılıyor ve odak `main`'e
+  taşınıyor, böylece ekran okuyucu ve klavye kullanıcısı menüyü atlıyor.
+  `main:focus` çerçevesiz, böylece sayfa içeriğinde yanlış bir halka yok.
+- Üst çubuktaki arama kutusu odaklandığında yalnızca kenarlık değil,
+  amber bir odak halkası (`box-shadow`) da görünüyor; eski haliyle
+  `:focus-within` çerçevesi tek başına zayıftı.
+- Arama önerileri klavyeyle geziliyor: aşağı/yukarı ok öneriler arasında
+  ilerliyor, Home/End ilk/son öneriye gidiyor, Esc önerileri kapatıp
+  odağı arama girdisine döndürüyor (kapatma sonrası `focus` dinleyicisi
+  önerileri yeniden açmıyor).
+- Kart sırası zaten ok tuşları, Home/End ve fare sürüklemesini
+  destekliyordu; odak halkası korunuyor.
+- SHA özeti (`summary`) Enter/Boşluk ile açılıp kapanıyor ve odak
+  halkası görünüyor.
+- Klavye ile gezilen on iki öğede görünür halka taraması yapıldı:
+  geri kalan öğeler `:focus-visible` genel kuralından halka alıyor.
+- Kontrol betiğine `check_keyboard` eklendi: ilk Tab atla bağlantısına
+  gidiyor ve görünüyor mu, Enter içeriğe odak taşıyor mu, ilk on iki
+  odakta halka var mı, kart sırası sağ okla kayıyor mu, öneriler açılıp
+  ok tuşlarıyla geziliyor ve Esc odağı girdiye döndürüyor mu, SHA özeti
+  Enter ile açılıp kapanıyor mu, detay sayfası atla bağlantısı
+  `#detail-root`'a odak taşıyor mu.
+
+Değişen dosyalar: `varliklar/site.js`, `varliklar/temel.css`,
+`varliklar/duzen.css`, `dizin-olustur.ps1`, doğrudan HTML sayfaları,
+üretilen sayfalar, `tests/kontrol.py`, `veriler/*.json`, `feed.xml`,
+`ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; klavye
+denetimi). Görüntüler `tests/ekran/adim29/`.

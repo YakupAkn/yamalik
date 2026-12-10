@@ -198,6 +198,9 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
 }
 .skip-link:focus { left: 16px; }
 
+/* Atla bağlantısının hedefi odak aldığında çerçeve çizmesin (sayfa içeriği). */
+main:focus { outline: none; }
+
 .sr-only {
   position: absolute;
   width: 1px;

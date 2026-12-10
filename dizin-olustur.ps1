@@ -188,7 +188,7 @@ function Get-GameDetailHtml($game, [string]$kok) {
     $sb = New-Object System.Text.StringBuilder
     $slug = Html ([string]$game.slug)
 
-    [void]$sb.AppendLine('<main id="detail-root" data-statik="1">')
+    [void]$sb.AppendLine('<main id="detail-root" data-statik="1" tabindex="-1">')
     [void]$sb.AppendLine('  <div class="wrap">')
     [void]$sb.AppendLine('    <nav class="breadcrumb" aria-label="Sayfa yolu">')
     [void]$sb.AppendLine('      <a href="' + $kok + 'index.html">Mağaza</a>')
@@ -1272,7 +1272,7 @@ Write-Utf8NoBom $indexPath $indexHtml
 # Pass 3: generate pages
 # ---------------------------------------------------------------------------
 $detailBody = @'
-<main id="detail-root">
+<main id="detail-root" tabindex="-1">
   <div class="wrap" style="padding-top:24px">
     <div class="skeleton"></div>
   </div>
@@ -1280,7 +1280,7 @@ $detailBody = @'
 '@
 
 $downloadBody = @'
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
   <nav class="breadcrumb" aria-label="Sayfa yolu">
     <a id="dl-crumb-oyun" href="#">Mağaza</a>
     <span class="sep">/</span>
@@ -1355,7 +1355,7 @@ $downloadBody = @'
 '@
 
 $blogListBody = @'
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
   <div class="page-head">
     <h1>Blog</h1>
     <p>Türkçe yama sürüm notları, kurulum rehberleri ve site haberleri.</p>
@@ -1367,7 +1367,7 @@ $blogListBody = @'
 '@
 
 $blogPostBody = @'
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
   <nav class="breadcrumb" aria-label="Sayfa yolu">
     <a id="yazi-crumb-blog" href="#">Blog</a>
     <span class="sep">/</span>
@@ -1470,7 +1470,7 @@ foreach ($post in $posts) {
     $postJsonLd = Get-JsonLd $postTitle $post.ozet $postCanonical $(if ($post.kapak) { "$siteUrl/$($post.kapak)" } else { '' }) (Get-PostGraph $post $siteUrl)
 
     $article = New-Object System.Text.StringBuilder
-    [void]$article.AppendLine('<main class="wrap" id="main">')
+    [void]$article.AppendLine('<main class="wrap" id="main" tabindex="-1">')
     [void]$article.AppendLine('  <nav class="breadcrumb" aria-label="Sayfa yolu">')
     [void]$article.AppendLine('    <a href="' + $kok + 'blog/">Blog</a>')
     [void]$article.AppendLine('    <span class="sep">/</span>')
@@ -1545,7 +1545,7 @@ if ($destekData) {
 
     $db = New-Object System.Text.StringBuilder
     [void]$db.AppendLine('<link rel="stylesheet" href="varliklar/destek-ek.css">')
-    [void]$db.AppendLine('<main class="wrap destek-page" id="main">')
+    [void]$db.AppendLine('<main class="wrap destek-page" id="main" tabindex="-1">')
     [void]$db.AppendLine('  <nav class="breadcrumb destek-breadcrumb" aria-label="Sayfa yolu">')
     [void]$db.AppendLine('    <a href="index.html">Anasayfa</a>')
     [void]$db.AppendLine('    <span class="sep" aria-hidden="true">&gt;</span>')

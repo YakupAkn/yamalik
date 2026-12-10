@@ -62,7 +62,10 @@
   min-width: 230px;
   border: 1px solid var(--input-border);
 }
-.searchbox:focus-within { border-color: var(--accent); }
+.searchbox:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-32);
+}
 .searchbox input {
   border: 0;
   outline: 0;

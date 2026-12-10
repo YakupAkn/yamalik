@@ -629,6 +629,143 @@ def check_styles(problems):
             )
 
 
+def check_keyboard(browser, problems):
+    """Klavye: atla bağlantısı, görünür odak, kart sırası, arama ve SHA özeti."""
+    page = browser.new_page(viewport={"width": 1280, "height": 900})
+    try:
+        page.goto(BASE + "/", wait_until="networkidle")
+        page.evaluate("document.activeElement && document.activeElement.blur()")
+        page.keyboard.press("Tab")
+        ilk = page.evaluate(
+            """() => {
+                const a = document.activeElement;
+                const s = getComputedStyle(a);
+                const r = a.getBoundingClientRect();
+                return {
+                    sinif: String(a.className || ''),
+                    gorunur: s.visibility !== 'hidden' && s.display !== 'none' && r.left >= 0 && r.width > 0,
+                    cerceve: s.outlineStyle !== 'none' && s.outlineWidth !== '0px'
+                };
+            }"""
+        )
+        if "skip-link" not in ilk["sinif"]:
+            problems.append("klavye: ilk Tab atla bağlantısına gitmiyor (%s)" % ilk["sinif"])
+        elif not ilk["gorunur"]:
+            problems.append("klavye: atla bağlantısı odakta görünmüyor")
+        elif not ilk["cerceve"]:
+            problems.append("klavye: atla bağlantısında görünür odak halkası yok")
+
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(200)
+        hedef = page.evaluate(
+            """() => {
+                const m = document.getElementById('main');
+                return { odak: !!m && document.activeElement === m, hash: location.hash };
+            }"""
+        )
+        if not hedef["odak"]:
+            problems.append("klavye: atla bağlantısı içeriğe odak taşımıyor (%s)" % hedef["hash"])
+
+        # İlk on iki odaklanabilir öğede görünür halka olmalı.
+        page.goto(BASE + "/", wait_until="networkidle")
+        page.evaluate("document.activeElement && document.activeElement.blur()")
+        halkasiz = []
+        for _ in range(12):
+            page.keyboard.press("Tab")
+            bilgi = page.evaluate(
+                """() => {
+                    const a = document.activeElement;
+                    if (!a || a === document.body) return null;
+                    const s = getComputedStyle(a);
+                    const kutu = a.closest('.searchbox');
+                    const ks = kutu ? getComputedStyle(kutu) : null;
+                    return {
+                        etiket: a.tagName.toLowerCase() + '.' + String(a.className || ''),
+                        halka: (s.outlineStyle !== 'none' && s.outlineWidth !== '0px') ||
+                               s.boxShadow !== 'none' ||
+                               (ks ? ks.boxShadow !== 'none' : false)
+                    };
+                }"""
+            )
+            if bilgi and not bilgi["halka"]:
+                halkasiz.append(bilgi["etiket"])
+        if halkasiz:
+            problems.append("klavye: görünür odak halkası olmayan öğeler: %s" % ", ".join(halkasiz))
+
+        # Kart sırası ok tuşlarıyla kayar.
+        page.goto(BASE + "/", wait_until="networkidle")
+        page.wait_for_timeout(250)
+        once = page.evaluate("document.getElementById('cardlist').scrollLeft")
+        page.focus("#cardlist")
+        page.keyboard.press("ArrowRight")
+        page.wait_for_timeout(700)
+        sonra = page.evaluate("document.getElementById('cardlist').scrollLeft")
+        if sonra <= once:
+            problems.append("klavye: kart sırası sağ okla kaymıyor (%s → %s)" % (once, sonra))
+
+        # Arama önerileri ok tuşlarıyla gezilir, Esc odağı girdiye döndürür.
+        page.evaluate("document.activeElement && document.activeElement.blur()")
+        page.fill(".searchbox input", "mind")
+        page.wait_for_timeout(600)
+        if not page.evaluate("document.querySelector('.search-suggest').classList.contains('visible')"):
+            problems.append("klavye: arama önerileri açılmıyor")
+        else:
+            page.keyboard.press("ArrowDown")
+            page.wait_for_timeout(150)
+            odak = page.evaluate(
+                """() => {
+                    const a = document.activeElement;
+                    return {
+                        icerde: !!(a && a.closest && a.closest('.search-suggest')),
+                        metin: (a ? a.textContent : '').trim().slice(0, 40)
+                    };
+                }"""
+            )
+            if not odak["icerde"]:
+                problems.append("klavye: aşağı ok arama önerisine odak taşımıyor")
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(150)
+            geri = page.evaluate(
+                """() => ({
+                    odak: document.activeElement === document.querySelector('.searchbox input'),
+                    gizli: !document.querySelector('.search-suggest').classList.contains('visible')
+                })"""
+            )
+            if not geri["odak"] or not geri["gizli"]:
+                problems.append("klavye: Esc aramayı kapatıp odağı girdiye döndürmüyor")
+
+        # SHA özeti Enter ile açılıp kapanır.
+        page.goto(BASE + "/indir/scp-containment-breach/scp-cb-turkce-yama/", wait_until="networkidle")
+        page.wait_for_timeout(300)
+        page.locator(".hash-ozet").scroll_into_view_if_needed()
+        page.focus(".hash-ozet")
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(200)
+        if not page.evaluate("document.querySelector('.hash-panel').open"):
+            problems.append("klavye: SHA özeti Enter ile açılmıyor")
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(200)
+        if page.evaluate("document.querySelector('.hash-panel').open"):
+            problems.append("klavye: SHA özeti Enter ile kapanmıyor")
+
+        # Detay sayfasında atla bağlantısı #detail-root'a odak taşır.
+        page.goto(BASE + "/oyun/scp-containment-breach/", wait_until="networkidle")
+        page.evaluate("document.activeElement && document.activeElement.blur()")
+        page.keyboard.press("Tab")
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(200)
+        detay = page.evaluate(
+            """() => {
+                const m = document.getElementById('detail-root');
+                return { odak: !!m && document.activeElement === m, hash: location.hash };
+            }"""
+        )
+        if not detay["odak"]:
+            problems.append("klavye: detay sayfasında atla bağlantısı #detail-root'a odak taşımıyor (%s)" % detay["hash"])
+    finally:
+        page.close()
+
+
 def check_seo(problems):
     """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
     site = "https://yakupakn.github.io/yamalik/"
@@ -896,6 +1033,7 @@ def run(shots=None, update_baseline=False):
             check_download(browser, problems)
             check_gallery(browser, problems)
             check_nojs(browser, problems)
+            check_keyboard(browser, problems)
             browser.close()
     finally:
         server.terminate()
