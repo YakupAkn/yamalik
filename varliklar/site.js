@@ -77,6 +77,19 @@
     return String(value || '').toLocaleLowerCase('tr-TR');
   }
 
+  // Arama için sadeleştirme: Türkçe harfleri ASCII karşılığına indirger.
+  // Böylece "i have" ile "I Have", "siddet" ile "şiddet", "yapim" ile
+  // "yapım" aynı sonucu verir. Yalnızca karşılaştırmada kullanılır.
+  function aramaMetni(value) {
+    return String(value || '')
+      .toLocaleLowerCase('tr-TR')
+      .replace(/[ıİi̇]/g, 'i')
+      .replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g')
+      .replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/â/g, 'a')
+      .replace(/î/g, 'i').replace(/û/g, 'u')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
   async function getJSON(url) {
     const response = await fetch(url, { cache: 'no-store' });
     if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -363,7 +376,7 @@
   function gameMatchesQuery(game, term) {
     if (!term) return true;
     const text = [game.ad, game.kisa, game.gelistirici].filter(Boolean).join(' ');
-    return trLower(text).indexOf(trLower(term)) !== -1;
+    return aramaMetni(text).indexOf(aramaMetni(term)) !== -1;
   }
 
   function readQuery() {
@@ -1256,10 +1269,10 @@
     let kategori = 'tum';
 
     function apply() {
-      const term = trLower(input ? input.value.trim() : '');
+      const term = aramaMetni(input ? input.value.trim() : '');
       let shown = 0;
       items.forEach(function (item) {
-        const metin = trLower(item.getAttribute('data-arama') || item.textContent);
+        const metin = aramaMetni(item.getAttribute('data-arama') || item.textContent);
         const kat = item.getAttribute('data-kategori') || '';
         const okKategori = kategori === 'tum' || kat === kategori;
         const okTerm = !term || metin.indexOf(term) !== -1;
@@ -1373,12 +1386,13 @@
     let tip = 'tum';
 
     function run(updateUrl) {
-      const term = trLower(input.value.trim());
+      const yazilan = input.value.trim();
+      const term = aramaMetni(yazilan);
       const matches = records.filter(function (record) {
         const tur = record.tur || 'oyun';
         if (tip !== 'tum' && tur !== tip) return false;
         if (!term) return true;
-        return trLower(record.metin).includes(term) || trLower(record.ad).includes(term);
+        return aramaMetni(record.metin).includes(term) || aramaMetni(record.ad).includes(term);
       });
 
       chips.forEach(function (chip) {
@@ -1390,11 +1404,16 @@
       if (meta) {
         if (!records.length) meta.textContent = 'Arama dizininde kayıt yok.';
         else if (!term) meta.textContent = matches.length + ' kayıt listeleniyor. Aramak için yazmaya başla.';
-        else meta.textContent = matches.length + ' sonuç: “' + input.value.trim() + '”';
+        else meta.textContent = matches.length + ' sonuç: “' + yazilan + '”';
       }
 
       if (!matches.length) {
-        showState(list, 'Sonuç bulunamadı', 'Farklı bir oyun adı, tür, blog başlığı veya destek sorusu dene.');
+        showState(
+          list,
+          'Sonuç bulunamadı',
+          '“' + yazilan + '” için eşleşme yok. Yazımı kısaltmayı, Türkçe karakterleri atlamayı ' +
+          '(ş→s, ı→i) veya farklı bir oyun adı, tür ya da blog başlığı denemeyi dene.'
+        );
       }
 
       if (updateUrl) {
@@ -2096,9 +2115,9 @@
         }
         const list = await loadRecords();
         if (input.value.trim() !== term) return;
-        const needle = trLower(term);
+        const needle = aramaMetni(term);
         const matches = list.filter(function (record) {
-          return trLower(record.metin).includes(needle) || trLower(record.ad).includes(needle);
+          return aramaMetni(record.metin).includes(needle) || aramaMetni(record.ad).includes(needle);
         });
         renderSuggest(term, matches);
       }

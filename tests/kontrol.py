@@ -1060,6 +1060,68 @@ def check_404(browser, problems):
         page.close()
 
 
+def check_search(browser, problems):
+    """Arama Türkçe karakterlerden bağımsız eşleşmeli; sonuçsuz durum görünmeli."""
+    page = browser.new_page(viewport={"width": 1280, "height": 900})
+    try:
+        def ara(terim):
+            page.goto(BASE + "/ara.html?q=" + urllib.parse.quote(terim), wait_until="networkidle")
+            page.wait_for_timeout(500)
+            return page.evaluate(
+                """() => ({
+                    adet: document.querySelectorAll('#search-results .search-result').length,
+                    basliklar: Array.from(document.querySelectorAll('#search-results .search-result-title'))
+                        .map(n => n.textContent.trim()).slice(0, 3),
+                    meta: (document.getElementById('result-meta') || {}).textContent || '',
+                    durum: !!document.querySelector('#search-results .state-box')
+                })"""
+            )
+
+        # Büyük/küçük harf ve ASCII karşılıkları aynı sonucu vermeli.
+        ciftler = [
+            ("i have", "I Have No Mouth, and I Must Scream"),
+            ("I HAVE", "I Have No Mouth, and I Must Scream"),
+            ("kabus", "I Have No Mouth, and I Must Scream"),
+            ("kâbus", "I Have No Mouth, and I Must Scream"),
+            ("kapidan", "Round and Round Inc."),
+            ("KAPIDAN", "Round and Round Inc."),
+            ("tarama", "Mind Scanners"),
+        ]
+        for terim, beklenen in ciftler:
+            sonuc = ara(terim)
+            if not sonuc["adet"]:
+                problems.append("arama: '%s' için sonuç yok" % terim)
+                continue
+            if not any(beklenen in b for b in sonuc["basliklar"]):
+                problems.append(
+                    "arama: '%s' beklenen kaydı bulamadı (%s)" % (terim, "; ".join(sonuc["basliklar"]))
+                )
+
+        bos = ara("zzzz-olmayan-kayit")
+        if bos["adet"]:
+            problems.append("arama: sonuçsuz terimde %d sonuç listelendi" % bos["adet"])
+        if not bos["durum"]:
+            problems.append("arama: sonuçsuz durumda 'Sonuç bulunamadı' kutusu yok")
+        if "0 sonuç" not in bos["meta"]:
+            problems.append("arama: sonuçsuz durumda meta '0 sonuç' yazmıyor (%s)" % bos["meta"])
+
+        # Üst arama önerileri de aynı sadeleştirmeyi kullanmalı.
+        page.goto(BASE + "/", wait_until="networkidle")
+        page.wait_for_timeout(400)
+        kutu = page.locator(".searchbox input[name='q']").first
+        kutu.click()
+        kutu.type("kabus", delay=40)
+        page.wait_for_timeout(700)
+        oneriler = page.evaluate(
+            """() => Array.from(document.querySelectorAll('.search-suggest .search-result-title'))
+                .map(n => n.textContent.trim()).slice(0, 6)"""
+        )
+        if not any("I Have No Mouth" in o for o in oneriler):
+            problems.append("arama: üst arama önerileri 'kabus' ile eşleşmedi")
+    finally:
+        page.close()
+
+
 def check_seo(problems):
     """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
     site = "https://yakupakn.github.io/yamalik/"
@@ -1329,6 +1391,7 @@ def run(shots=None, update_baseline=False):
             check_gallery(browser, problems)
             check_nojs(browser, problems)
             check_404(browser, problems)
+            check_search(browser, problems)
             check_keyboard(browser, problems)
             check_a11y(browser, problems)
             check_reduced_motion(browser, problems)

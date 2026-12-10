@@ -940,3 +940,37 @@ Değişen dosyalar: `404.html`, `tests/kontrol.py`, `ILERLEME.md`,
 `tests/ekran/adim34/`.
 Test sonucu: Tüm kontroller geçti.
 
+## Adım 35 — Aramada Türkçe karakter duyarlılığı ve "sonuç yok"
+
+Yapılan iş: Arama artık yazılan Türkçe karakterlerden ve büyük/küçük
+harften bağımsız eşleşiyor; sonuçsuz durum daha yardımcı bir kutu
+gösteriyor.
+
+- `varliklar/site.js`: `aramaMetni()` yardımcısı eklendi. Metni
+  `tr-TR` küçük harfe çevirip `ı/İ/i` → `i`, `ş→s`, `ç→c`, `ğ→g`,
+  `ü→u`, `ö→o`, `â→a`, `î→i`, `û→u` yapıyor ve kalan aksanları NFD ile
+  ayıklıyor. Yalnızca karşılaştırmada kullanılıyor; ekranda yazılan metin
+  `trLower` ile aynen korunuyor.
+- Aynı sadeleştirme üç yerde uygulanıyor: `ara.html` sayfa araması
+  (`initSearch`), üst menü önerileri (`initHeaderSearch`) ve mağaza
+  filtresinin metin araması (`gameMatchesQuery`).
+- Sonuçsuz durum: meta satırı artık `0 sonuç: “…”` yazıyor (eskiden
+  yazılan terim gösterilmiyordu) ve kutuda aranan terim, kısaltma ve
+  Türkçe karakter atlama (`ş→s`, `ı→i`) önerisi yer alıyor.
+- `tests/kontrol.py`: `check_search` eklendi. `i have` / `I HAVE`,
+  `kabus` / `kâbus`, `kapidan` / `KAPIDAN`, `tarama` çiftlerinin aynı
+  kaydı bulduğunu; anlamsız terimde 0 sonuç, "Sonuç bulunamadı" kutusu ve
+  `0 sonuç` meta satırını; üst arama önerilerinin de `kabus` ile
+  eşleştiğini doğruluyor.
+
+Doğrulama:
+
+- Elle: `i have` (1), `I HAVE` (1), `kabus` (1), `kâbus` (1),
+  `kapidan` (1), `KAPIDAN` (1), `tarama` (4), `zzzz-olmayan-kayit`
+  (0 + durum kutusu). Üst öneri: "I Have No Mouth…".
+- Kontrol betiği geçti (27 sayfa, 360/768/1440 px; arama denetimi dâhil).
+
+Değişen dosyalar: `varliklar/site.js`, `tests/kontrol.py`, `ILERLEME.md`,
+`tests/ekran/adim35/`.
+Test sonucu: Tüm kontroller geçti.
+
