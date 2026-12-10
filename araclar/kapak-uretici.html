@@ -1,0 +1,528 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Yamalık Kapak Üretici</title>
+<meta name="claude:search" content="Yamalık blog yazıları için kapak görseli üreten bir araç. Başlık, kategori, tarih ve etiket girilir; araç başlığın adresinden türetilen desen, renk ve yerleşimle 1200x630 boyutunda benzersiz bir kapak çizer. Koyu temalı, og:image ve sosyal medya önizlemesi için hazır görsel verir.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: block; src: url(kapak-fontlar/inter-400-latin-ext.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: block; src: url(kapak-fontlar/inter-500-latin-ext.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: block; src: url(kapak-fontlar/inter-600-latin-ext.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: block; src: url(kapak-fontlar/inter-700-latin-ext.woff2) format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 500; font-display: block; src: url(kapak-fontlar/space-grotesk-500-latin-ext.woff2) format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; font-display: block; src: url(kapak-fontlar/space-grotesk-700-latin-ext.woff2) format('woff2'); }
+</style>
+<style>
+/* Layout: araç çubuğu solda (form), büyük önizleme sağda; altında aynı motorla çizilmiş örnek kapaklar. Tek koyu tema, Yamalık sitesiyle aynı zemin. */
+:root {
+  color-scheme: dark;
+  --bg: #111318;
+  --panel: #181b22;
+  --line: #2a2f3a;
+  --fg: #e8eaf0;
+  --muted: #8d94a5;
+  --accent: #f5b83d;
+  --focus: #7fb2ff;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.logo { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: .04em; }
+.logo b { color: var(--accent); font-weight: 700; }
+header p { margin: 0; color: var(--muted); }
+.main { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); } }
+form { display: grid; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+label { display: grid; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+label small { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 12px; }
+input, select, textarea {
+  font: 15px/1.4 var(--body); color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; width: 100%; min-width: 0;
+}
+textarea { resize: vertical; min-height: 78px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.variant { display: flex; gap: 8px; align-items: center; }
+.variant output { font-family: var(--mono); font-size: 13px; color: var(--fg); min-width: 3ch; }
+button {
+  font: 600 14px var(--body); cursor: pointer; border-radius: 6px; padding: 9px 14px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+}
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #17140c; }
+.preview { display: grid; gap: 12px; min-width: 0; }
+.preview img { width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 8px; border: 1px solid var(--line); display: block; background: var(--panel); }
+.hint { margin: 0; color: var(--muted); font-size: 13px; }
+.meta { display: grid; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.meta dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: 13px; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; font-family: var(--mono); overflow-wrap: anywhere; }
+.meta .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 18px; margin: 0; }
+.gallery-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.gallery button { padding: 0; border: 1px solid var(--line); background: none; border-radius: 8px; overflow: hidden; text-align: left; }
+.gallery button:hover { border-color: var(--accent); }
+.gallery img { width: 100%; display: block; aspect-ratio: 1200 / 630; height: auto; }
+.gallery span { display: block; padding: 8px 10px; font: 500 12px var(--body); color: var(--muted); }
+code { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="logo">YAMA<b>LIK</b> · kapak üretici</div>
+    <p>Başlığı yaz, kapak anında çizilsin. Aynı başlık her zaman aynı kapağı verir.</p>
+  </header>
+
+  <div class="main">
+    <form id="f" autocomplete="off">
+      <label for="title">Başlık
+        <textarea id="title">Diğer siteler *güvenli* mi? Türkçe yama indirirken nelere dikkat etmeli?</textarea>
+        <small>İlk "?" veya ":" işaretinden sonrası alt başlık olur. Vurgulamak istediğin kelimeyi *yıldız* içine al.</small>
+      </label>
+      <label for="cat">Kategori
+        <select id="cat">
+          <option value="guvenlik">Güvenlik</option>
+          <option value="rehber">Rehber</option>
+          <option value="yama">Yama / Oyun</option>
+          <option value="ceviri">Çeviri</option>
+          <option value="duyuru">Duyuru</option>
+        </select>
+      </label>
+      <div class="row">
+        <label for="date">Tarih<input id="date" type="date" value="2026-12-10"></label>
+        <label for="variant">Varyasyon
+          <span class="variant">
+            <button type="button" id="prev" aria-label="Önceki varyasyon">−</button>
+            <output id="variant">0</output>
+            <button type="button" id="next" aria-label="Sonraki varyasyon">+</button>
+          </span>
+        </label>
+      </div>
+      <label for="tags">Etiketler <small>(virgülle ayır)</small>
+        <input id="tags" value="güvenlik, SHA-256">
+      </label>
+      <button type="button" class="primary" id="shuffle">Başka bir tasarım dene</button>
+    </form>
+
+    <div class="preview">
+      <img id="out" alt="Oluşturulan kapak görseli">
+      <p class="hint">Kaydetmek için görsele sağ tıkla (telefonda basılı tut) ve “Resmi farklı kaydet”i seç. Dosya 1200×630 JPG.</p>
+      <div class="meta">
+        <dl>
+          <dt>Slug</dt><dd id="m-slug"></dd>
+          <dt>Dosya yolu</dt><dd id="m-path"></dd>
+          <dt>Tasarım</dt><dd id="m-design"></dd>
+        </dl>
+        <div class="tools"><button type="button" id="copy">og:image etiketini kopyala</button></div>
+      </div>
+    </div>
+  </div>
+
+  <section style="display:grid;gap:14px">
+    <div class="gallery-head">
+      <h2>Aynı motorla örnekler</h2>
+      <p class="hint">Bloğundaki yazıların başlıkları. Birine tıklayıp düzenleyebilirsin.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</div>
+
+<script>
+const ICONS = {
+  kalkan:   "M12 2.5l7.5 3v5.8c0 4.8-3.2 8.6-7.5 10.2-4.3-1.6-7.5-5.4-7.5-10.2V5.5z M8.8 12l2.2 2.2 4.4-4.6",
+  kilit:    "M6 11h12a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 18 21H6a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 6 11z M8 11V7.5a4 4 0 0 1 8 0V11 M12 15v2.5",
+  anahtar:  "M10.5 8.5a5 5 0 1 0 10 0a5 5 0 1 0-10 0 M11.9 12.1L3.5 20.5 M6 18l2 2 M8.5 15.5l2 2 M17 7h.01",
+  parmakizi:"M5 12a7 7 0 0 1 14 0v1 M8 20c.8-1.6 1-3.3 1-5v-3a3 3 0 0 1 6 0v2 M12 12v3c0 2.4-.6 4.6-1.7 6.5 M15 17.5c-.2 1.3-.6 2.5-1.1 3.6 M19 16.5c-.1.7-.3 1.4-.5 2",
+  bocek:    "M8 9h8v6a4 4 0 0 1-8 0z M9.5 9V7.5a2.5 2.5 0 0 1 5 0V9 M12 11v8 M4 13h4 M16 13h4 M5 8l3 2 M19 8l-3 2 M5 19l3-2 M19 19l-3-2",
+  tarama:   "M3 8V5a2 2 0 0 1 2-2h3 M16 3h3a2 2 0 0 1 2 2v3 M21 16v3a2 2 0 0 1-2 2h-3 M8 21H5a2 2 0 0 1-2-2v-3 M6 12s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4z M12 12h.01",
+  kitap:    "M3 5.5c2.6-1 5.4-1 8 .8v13c-2.6-1.6-5.4-1.6-8-.8z M21 5.5c-2.6-1-5.4-1-8 .8v13c2.6-1.6 5.4-1.6 8-.8z",
+  pusula:   "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M15.5 8.5l-2 5-5 2 2-5z",
+  ampul:    "M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z",
+  liste:    "M10 6h10 M10 12h10 M10 18h10 M3.5 6l1.5 1.5L7.5 5 M3.5 12l1.5 1.5L7.5 11 M3.5 18l1.5 1.5L7.5 17",
+  tabela:   "M12 3v18 M5 5.5h11l3 2.5-3 2.5H5z M19 13H8l-3 2.5L8 18h11z",
+  harita:   "M3 6l6-2.5 6 2.5 6-2.5v14.5l-6 2.5-6-2.5-6 2.5z M9 3.5v14.5 M15 6v14.5",
+  gamepad:  "M7 8h10a4.5 4.5 0 0 1 4.5 4.5v.5a3.5 3.5 0 0 1-6.3 2.1L14.5 14h-5l-.7 1.1A3.5 3.5 0 0 1 2.5 13v-.5A4.5 4.5 0 0 1 7 8z M7 10.5v3.5 M5.25 12.25h3.5 M16 11.2h.01 M18 13.2h.01",
+  joystick: "M12 3a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z M12 8v7 M4 15h16a1 1 0 0 1 1 1v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a1 1 0 0 1 1-1z M7 18h3",
+  kilic:    "M20.5 3.5v5L10 19l-5-5L15.5 3.5z M7 17l-3.5 3.5 M5 13l6 6",
+  kalp:     "M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10z",
+  kupa:     "M8 4h8v5a4 4 0 0 1-8 0z M8 6H5a3 3 0 0 0 3 4 M16 6h3a3 3 0 0 1-3 4 M12 13v4 M10 17h4v3.5h-4z M8 20.5h8",
+  yapboz:   "M4 8h3.5a2 2 0 1 1 4 0H15v3.5a2 2 0 1 1 0 4V19H4v-3.5a2 2 0 1 0 0-4z",
+  dil:      "M3.5 5.5h9 M8 3.5v2 M5 5.5c1 3.8 3.6 6.6 7 7.8 M11 5.5c-1 3.8-3.6 6.6-7 7.8 M13 21l4-9.5 4 9.5 M14.4 17.8h5.2",
+  balon:    "M4 4.5h11a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 15 13.5H9l-4 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 12V6A1.5 1.5 0 0 1 4 4.5z M19 9h1a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 20 18h-1v3l-3.5-3H11",
+  dunya:    "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M3 12h18 M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z",
+  harf:     "M3 19l5-14 5 14 M5 14h6 M17.5 12a3 3 0 1 0 0 6a3 3 0 1 0 0-6z M20.5 12v7",
+  tirnak:   "M5 17c2.5 0 4-1.8 4-4.5V7H4v5.5h4 M15 17c2.5 0 4-1.8 4-4.5V7h-5v5.5h4",
+  kalem:    "M15.5 4.5l4 4L8 20H4v-4z M13.5 6.5l4 4",
+  megafon:  "M3.5 10v4a1 1 0 0 0 1 1h3l6 4.5v-15l-6 4.5h-3a1 1 0 0 0-1 1z M17 9a4.5 4.5 0 0 1 0 6 M19.5 6.5a8 8 0 0 1 0 11",
+  zil:      "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0",
+  parilti:  "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z",
+  roket:    "M14 4c3-1.5 6-1 6-1s.5 3-1 6l-6.5 6.5-5-5z M9.5 10.5L6 10l-3 3 4 1 M13.5 14.5L14 18l-3 3-1-4 M15.5 8.5h.01 M5 19l2-2",
+  takvim:   "M5 5h14a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 5 5z M3.5 10h17 M8 3v4 M16 3v4",
+};
+const CATS = {
+  guvenlik: { name: "GÜVENLİK", hue: 6,   icons: ["kalkan", "kilit", "anahtar", "parmakizi", "bocek", "tarama"] },
+  rehber:   { name: "REHBER",   hue: 212, icons: ["kitap", "pusula", "ampul", "liste", "tabela", "harita"] },
+  yama:     { name: "YAMA",     hue: 148, icons: ["gamepad", "joystick", "kilic", "kalp", "kupa", "yapboz"] },
+  ceviri:   { name: "ÇEVİRİ",   hue: 272, icons: ["dil", "balon", "dunya", "harf", "tirnak", "kalem"] },
+  duyuru:   { name: "DUYURU",   hue: 38,  icons: ["megafon", "zil", "parilti", "roket", "takvim", "kupa"] },
+};
+const PATTERNS = ["ışık", "ızgara", "dalga", "pikseller", "ikon deseni"];
+const LAYOUTS = ["sol", "orta", "alt"];
+const W = 1200, H = 630;
+
+const $ = id => document.getElementById(id);
+const slugify = s => s.replace(/\*/g, "").toLocaleLowerCase("tr")
+  .replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u")
+  .normalize("NFD").replace(/[̀-ͯ]/g,"")
+  .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").split("-").slice(0, 6).join("-");
+function hash(str) { let h = 2166136261; for (const c of str) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const hsl = (h, s, l, a = 1) => `hsla(${h},${s}%,${l}%,${a})`;
+const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+function shuffled(r, arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function splitTitle(t) {
+  t = t.trim().replace(/\s+/g, " ");
+  const m = t.match(/^(.+?[?:])\s+(.+)$/);
+  return m ? { main: m[1], sub: m[2] } : { main: t, sub: "" };
+}
+function parseAccents(text) {
+  const out = []; let on = false;
+  for (const raw of text.split(" ").filter(Boolean)) {
+    const starts = raw.startsWith("*"), ends = raw.endsWith("*") && raw.length > 1;
+    if (starts) on = true;
+    out.push({ text: raw.replace(/\*/g, ""), acc: on });
+    if (ends || (starts && raw.slice(1).includes("*"))) on = false;
+  }
+  return out;
+}
+function wrap(ctx, ws, maxW) {
+  const lines = []; let line = [], w = 0; const sp = ctx.measureText(" ").width;
+  for (const word of ws) {
+    const ww = ctx.measureText(word.text).width;
+    if (line.length && w + sp + ww > maxW) { lines.push(line); line = []; w = 0; }
+    line.push(word); w += (line.length > 1 ? sp : 0) + ww;
+  }
+  if (line.length) lines.push(line);
+  return lines;
+}
+const lineWidth = (ctx, line) => line.reduce((s, wd, i) => s + ctx.measureText(wd.text).width + (i ? ctx.measureText(" ").width : 0), 0);
+
+let grain;
+function grainCanvas() {
+  if (grain) return grain;
+  grain = document.createElement("canvas"); grain.width = grain.height = 160;
+  const g = grain.getContext("2d"), img = g.createImageData(160, 160), r = rng(7);
+  for (let i = 0; i < img.data.length; i += 4) { const v = r() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+  g.putImageData(img, 0, 0); return grain;
+}
+function blob(ctx, x, y, rad, color) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+  g.addColorStop(0, color); g.addColorStop(1, color.replace(/[\d.]+\)$/, "0)"));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function strokeIcon(ctx, name, x, y, size, color, lw, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(size / 24, size / 24); ctx.translate(-12, -12);
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.stroke(new Path2D(ICONS[name])); ctx.restore();
+}
+
+function drawBackground(ctx, kind, r, hue, cat) {
+  const ang = r() * Math.PI * 2, gx = Math.cos(ang) * 700, gy = Math.sin(ang) * 400;
+  const bg = ctx.createLinearGradient(W / 2 - gx, H / 2 - gy, W / 2 + gx, H / 2 + gy);
+  bg.addColorStop(0, hsl(hue, 32, 7)); bg.addColorStop(1, hsl((hue + 28) % 360, 40, 13));
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  // yumuşak ışık lekeleri her tasarımda var
+  blob(ctx, W * (.55 + r() * .45), H * r(), 520, hsl(hue, 80, 50, .22));
+  blob(ctx, W * r() * .5, H * (.6 + r() * .4), 420, hsl((hue + 40) % 360, 75, 45, .14));
+
+  ctx.save();
+  if (kind === "ışık") {
+    blob(ctx, W * (.7 + r() * .3), H * (.2 + r() * .3), 340, hsl((hue - 25 + 360) % 360, 90, 60, .2));
+    for (let i = 0; i < 5; i++) {
+      const x = W * (.5 + r() * .5), y = H * r(), rad = 30 + r() * 110;
+      ctx.strokeStyle = hsl(hue, 80, 75, .07); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.stroke();
+    }
+  } else if (kind === "ızgara") {
+    const hy = H * (.5 + r() * .12), vx = W * (.55 + r() * .3);
+    const fade = ctx.createLinearGradient(0, hy, 0, H);
+    fade.addColorStop(0, hsl(hue, 85, 65, 0)); fade.addColorStop(.35, hsl(hue, 85, 65, .22)); fade.addColorStop(1, hsl(hue, 85, 65, .32));
+    ctx.strokeStyle = fade; ctx.lineWidth = 1.4;
+    for (let i = -24; i <= 24; i++) { ctx.beginPath(); ctx.moveTo(vx, hy); ctx.lineTo(vx + i * 110, H + 40); ctx.stroke(); }
+    for (let k = 1; k < 14; k++) { const y = hy + Math.pow(k / 13, 2.2) * (H - hy + 20); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    const glow = ctx.createLinearGradient(0, hy - 60, 0, hy + 4);
+    glow.addColorStop(0, hsl(hue, 90, 60, 0)); glow.addColorStop(1, hsl(hue, 90, 65, .25));
+    ctx.fillStyle = glow; ctx.fillRect(0, hy - 60, W, 64);
+    ctx.fillStyle = hsl(hue, 90, 70, .5); ctx.fillRect(0, hy, W, 1.5);
+  } else if (kind === "dalga") {
+    const f1 = .003 + r() * .003, f2 = .008 + r() * .006, p1 = r() * 6, p2 = r() * 6, amp = 26 + r() * 30;
+    const start = H * (.15 + r() * .3);
+    for (let i = 0; i < 26; i++) {
+      const base = start + i * 17;
+      ctx.strokeStyle = hsl(hue + i * 1.5, 75, 68, .04 + (i % 5 === 0 ? .08 : .03));
+      ctx.lineWidth = i % 5 === 0 ? 1.8 : 1;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 12) {
+        const y = base + amp * Math.sin(x * f1 + p1 + i * .08) + amp * .45 * Math.sin(x * f2 + p2 - i * .05);
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+    }
+  } else if (kind === "pikseller") {
+    const s = 18 + Math.floor(r() * 3) * 4, cx = W * (.65 + r() * .3), cy = H * r();
+    for (let x = 0; x < W; x += s) for (let y = 0; y < H; y += s) {
+      const d = Math.hypot(x - cx, y - cy) / 520;
+      if (d < 1 && r() < (1 - d) * .55) {
+        const lit = r() < .07;
+        ctx.fillStyle = lit ? hsl(hue, 90, 70, .55 * (1 - d)) : hsl(hue + (r() - .5) * 24, 65, 60, .06 + (1 - d) * .12);
+        ctx.fillRect(x + 1.5, y + 1.5, s - 3, s - 3);
+      }
+    }
+  } else {
+    const step = 92, names = cat.icons;
+    let n = 0;
+    for (let y = 40; y < H + 40; y += step) for (let x = (Math.floor(y / step) % 2) * step / 2 + 20; x < W + 40; x += step) {
+      strokeIcon(ctx, names[n++ % names.length], x, y, 34, hsl(hue, 70, 72, .07), 1.4, (r() - .5) * .6);
+    }
+  }
+  ctx.restore();
+
+  // vinyet + gren
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, W * .75);
+  v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.5)");
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = .05; ctx.globalCompositeOperation = "overlay";
+  ctx.fillStyle = ctx.createPattern(grainCanvas(), "repeat"); ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+
+function badge(ctx, name, cx, cy, size, hue, rot) {
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  ctx.shadowColor = hsl(hue, 90, 45, .55); ctx.shadowBlur = size * .35; ctx.shadowOffsetY = size * .06;
+  const g = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
+  g.addColorStop(0, hsl((hue + 12) % 360, 85, 62)); g.addColorStop(1, hsl((hue + 345) % 360, 75, 36));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.roundRect(-size / 2, -size / 2, size, size, size * .26); ctx.fill();
+  ctx.shadowColor = "transparent";
+  const sheen = ctx.createLinearGradient(0, -size / 2, 0, size * .1);
+  sheen.addColorStop(0, "rgba(255,255,255,.28)"); sheen.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = sheen;
+  ctx.beginPath(); ctx.roundRect(-size / 2, -size / 2, size, size, size * .26); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.3)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(-size / 2 + 1, -size / 2 + 1, size - 2, size - 2, size * .26); ctx.stroke();
+  ctx.restore();
+  strokeIcon(ctx, name, cx, cy, size * .58, "rgba(255,255,255,.96)", 1.7, rot);
+}
+function chip(ctx, name, cx, cy, size, hue, rot, alpha = 1) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(cx, cy); ctx.rotate(rot);
+  ctx.fillStyle = hsl(hue, 60, 55, .14); ctx.strokeStyle = hsl(hue, 75, 70, .35); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(-size / 2, -size / 2, size, size, size * .3); ctx.fill(); ctx.stroke();
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = alpha;
+  strokeIcon(ctx, name, cx, cy, size * .56, hsl(hue, 85, 78, .9), 1.6, rot);
+  ctx.restore();
+}
+
+function drawIcons(ctx, layout, r, hue, icons) {
+  const [main, ...rest] = icons;
+  const tilt = () => (r() - .5) * .28;
+  if (layout === "sol") {
+    const cx = 985, cy = 320;
+    badge(ctx, main, cx, cy, 210, hue, tilt());
+    const spots = shuffled(r, [[-150, -150], [150, -140], [160, 150], [-145, 160], [5, -205]]).slice(0, 2 + Math.floor(r() * 2));
+    spots.forEach(([dx, dy], i) => chip(ctx, rest[i], cx + dx, cy + dy, 64 + r() * 22, hue, tilt()));
+  } else if (layout === "alt") {
+    badge(ctx, main, 1040, 215, 160, hue, tilt());
+    chip(ctx, rest[0], 1135, 95, 62, hue, tilt());
+    chip(ctx, rest[1], 1125, 345, 58, hue, tilt(), .8);
+    if (r() > .5) chip(ctx, rest[2], 925, 105, 50, hue, tilt(), .6);
+  } else {
+    const spots = [[95, 220], [130, 420], [1105, 210], [1070, 420]];
+    spots.forEach(([x, y], i) => chip(ctx, icons[i], x, y, 60 + r() * 14, hue, tilt(), .75));
+  }
+}
+
+function render(canvas, o) {
+  const ctx = canvas.getContext("2d");
+  const cat = CATS[o.cat] || CATS.rehber;
+  const slug = slugify(o.title) || "yazi";
+  const r = rng(hash(slug + "|" + o.variant));
+  const hue = (cat.hue + Math.round((r() - .5) * 36) + 360) % 360;
+  const pattern = pick(r, PATTERNS);
+  const layout = pick(r, LAYOUTS);
+  const icons = shuffled(r, cat.icons);
+  const accent = hsl(hue, 88, 68);
+
+  drawBackground(ctx, pattern, r, hue, cat);
+  drawIcons(ctx, layout, r, hue, icons);
+
+  // marka satırı
+  const pad = 72;
+  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  ctx.font = '700 30px "Space Grotesk", sans-serif';
+  ctx.fillStyle = "#f2f3f7"; ctx.fillText("YAMA", pad, 92);
+  let bx = pad + ctx.measureText("YAMA").width;
+  ctx.fillStyle = "#f5b83d"; ctx.fillText("LIK", bx, 92);
+  bx += ctx.measureText("LIK").width + 16;
+  ctx.font = '600 16px Inter, sans-serif';
+  const pill = cat.name, pw = ctx.measureText(pill).width + 26;
+  ctx.fillStyle = hsl(hue, 70, 55, .2); ctx.strokeStyle = hsl(hue, 75, 68, .5); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(bx, 67, pw, 32, 16); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = accent; ctx.fillText(pill, bx + 13, 89);
+
+  // başlık — marka satırı ile alt bilgi arasındaki güvenli alana sığdır
+  const { main, sub } = splitTitle(o.title);
+  const mw = parseAccents(main);
+  const subWords = sub ? parseAccents(sub) : [];
+  const maxW = layout === "sol" ? 690 : layout === "orta" ? 830 : 800;
+  const ustSinir = 148;              // marka satırının hemen altı
+  const altSinir = H - 104;          // tarih/etiket şeridinin üstü
+  const enFazlaSatir = 3;
+  let size = 88, lines = [], subSize = 30, subLines = [], blockH = 0;
+  for (; size >= 38; size -= 2) {
+    ctx.font = `700 ${size}px "Space Grotesk", sans-serif`;
+    lines = wrap(ctx, mw, maxW);
+    subSize = Math.max(22, Math.min(32, Math.round(size * .38)));
+    ctx.font = `500 ${subSize}px Inter, sans-serif`;
+    subLines = sub ? wrap(ctx, subWords, maxW).slice(0, 2) : [];
+    const lh = size * 1.04;
+    const subLh = subSize * 1.3;
+    blockH = lines.length * lh + (subLines.length ? 28 + subLines.length * subLh : 0);
+    if (lines.length <= enFazlaSatir && blockH <= altSinir - ustSinir) break;
+  }
+  const lh = size * 1.04;
+  const subLh = subSize * 1.3;
+  const center = layout === "orta";
+  let top = layout === "alt"
+    ? altSinir - blockH
+    : ustSinir + (altSinir - ustSinir - blockH) / 2;
+  top = Math.min(Math.max(ustSinir, top), altSinir - blockH);
+
+  ctx.font = `700 ${size}px "Space Grotesk", sans-serif`;
+  ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 4;
+  let y = top + size * .84;
+  for (const line of lines) {
+    let x = center ? (W - lineWidth(ctx, line)) / 2 : pad;
+    for (const wd of line) {
+      const ww = ctx.measureText(wd.text).width;
+      if (wd.acc) {
+        const tg = ctx.createLinearGradient(x, 0, x + ww, 0);
+        tg.addColorStop(0, hsl((hue + 15) % 360, 95, 72)); tg.addColorStop(1, hsl((hue + 340) % 360, 90, 62));
+        ctx.fillStyle = tg;
+      } else ctx.fillStyle = "#f7f8fb";
+      ctx.fillText(wd.text, x, y);
+      x += ww + ctx.measureText(" ").width;
+    }
+    y += lh;
+  }
+  ctx.shadowColor = "transparent";
+  if (subLines.length) {
+    y = y - lh + 28 + subSize * 0.8;
+    ctx.font = `500 ${subSize}px Inter, sans-serif`;
+    for (const line of subLines) {
+      let x = center ? (W - lineWidth(ctx, line)) / 2 : pad;
+      for (const wd of line) {
+        ctx.fillStyle = wd.acc ? accent : "rgba(228,232,242,.76)";
+        ctx.fillText(wd.text, x, y);
+        x += ctx.measureText(wd.text).width + ctx.measureText(" ").width;
+      }
+      y += subLh;
+    }
+  }
+
+  // alt bilgi
+  ctx.font = '500 18px Inter, sans-serif';
+  const tags = (o.tags || "").split(",").map(s => s.trim()).filter(Boolean).slice(0, 3);
+  let fx = pad;
+  if (o.date) { ctx.fillStyle = "rgba(215,220,232,.62)"; ctx.fillText(o.date, fx, H - 52); fx += ctx.measureText(o.date).width + 18; }
+  for (const t of tags) {
+    const label = "#" + t.toLocaleLowerCase("tr").replace(/\s+/g, ""), tw = ctx.measureText(label).width;
+    ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.beginPath(); ctx.roundRect(fx - 10, H - 75, tw + 20, 32, 8); ctx.fill();
+    ctx.fillStyle = "rgba(215,220,232,.72)"; ctx.fillText(label, fx, H - 52); fx += tw + 30;
+  }
+  ctx.textAlign = "left";
+  const bar = ctx.createLinearGradient(0, 0, W, 0);
+  bar.addColorStop(0, accent); bar.addColorStop(1, hsl((hue + 40) % 360, 85, 60, 0));
+  ctx.fillStyle = bar; ctx.fillRect(0, H - 6, W, 6);
+
+  return { slug, pattern, layout, hue, icon: icons[0] };
+}
+
+// Otomasyon API'si: verilen başlık/kategori/tarih/etiket için JPEG data URL döndürür.
+window.__kapak = function (o) {
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const info = render(c, {
+    title: String(o.title || ""),
+    cat: String(o.cat || "rehber"),
+    date: String(o.date || ""),
+    tags: String(o.tags || ""),
+    variant: Number(o.variant || 0),
+  });
+  return { data: c.toDataURL("image/jpeg", 0.92), info };
+};
+
+const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
+let variant = 0, timer;
+function current() { return { title: $("title").value, cat: $("cat").value, date: $("date").value, tags: $("tags").value, variant }; }
+function update() {
+  const info = render(canvas, current());
+  $("out").src = canvas.toDataURL("image/jpeg", .92);
+  $("variant").textContent = variant;
+  $("m-slug").textContent = info.slug;
+  $("m-path").textContent = `blog/${info.slug}/kapak.jpg`;
+  $("m-design").textContent = `desen: ${info.pattern} · yerleşim: ${info.layout} · ana simge: ${info.icon} · ton: ${info.hue}°`;
+}
+const schedule = () => { clearTimeout(timer); timer = setTimeout(update, 60); };
+["title", "cat", "date", "tags"].forEach(id => $(id).addEventListener("input", schedule));
+$("f").addEventListener("submit", e => e.preventDefault());
+$("next").onclick = () => { variant++; update(); };
+$("prev").onclick = () => { variant = Math.max(0, variant - 1); update(); };
+$("shuffle").onclick = () => { variant++; update(); };
+$("copy").onclick = async () => {
+  const s = $("m-slug").textContent;
+  const tag = `<meta property="og:image" content="https://yakupakn.github.io/yamalik/blog/${s}/kapak.jpg">`;
+  try { await navigator.clipboard.writeText(tag); $("copy").textContent = "Kopyalandı"; }
+  catch { $("copy").textContent = tag; }
+  setTimeout(() => $("copy").textContent = "og:image etiketini kopyala", 1800);
+};
+
+const SAMPLES = [
+  ["Türkçe yama *virüs* mü? Antivirüs uyarıları ve dosya güvenliği", "guvenlik", "virüs, güvenlik"],
+  ["İndirdiğin Türkçe yamanın bozulmadığını *SHA-256* ile doğrula", "rehber", "SHA-256, rehber"],
+  ["Türkçe yama nasıl *kurulur*? Baştan sona kurulum rehberi", "rehber", "kurulum"],
+  ["Diğer siteler *güvenli* mi? Türkçe yama indirirken nelere dikkat etmeli?", "guvenlik", "güvenlik, SHA-256"],
+  ["Oyun çevirisi nasıl yapılır? İlk yamanı hazırlamak", "ceviri", "çeviri, araçlar"],
+  ["Aralık güncellemesi: 12 yeni yama yayında", "duyuru", "duyuru"],
+];
+function buildGallery() {
+  const g = $("gallery"); g.innerHTML = "";
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  for (const [title, cat, tags] of SAMPLES) {
+    const info = render(c, { title, cat, tags, date: "2026-12-10", variant: 0 });
+    const b = document.createElement("button"); b.type = "button";
+    const img = new Image(); img.src = c.toDataURL("image/jpeg", .8); img.alt = title.replace(/\*/g, "");
+    const span = document.createElement("span"); span.textContent = `${info.pattern} · ${info.layout} · ${info.icon}`;
+    b.append(img, span);
+    b.onclick = () => { $("title").value = title; $("cat").value = cat; $("tags").value = tags; variant = 0; update(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    g.append(b);
+  }
+}
+function boot() { update(); if (!/api=1/.test(location.search)) buildGallery(); }
+update();
+Promise.all([
+  document.fonts.load('700 80px "Space Grotesk"', "ÇĞİÖŞÜ"),
+  document.fonts.load('500 30px Inter', "ÇĞİÖŞÜ"),
+  document.fonts.load('600 17px Inter', "ÇĞİÖŞÜ"),
+]).then(boot, boot);
+</script>
+
+</body></html>

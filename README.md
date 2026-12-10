@@ -59,6 +59,9 @@ tests/
 araclar/
   webp-olustur.py      JPEG görsellerden WebP kopyası üretir
   blog-kapak.py        blog yazıları için sosyal paylaşım kapağı üretir
+  kapak-uretici.html   kapak tasarım motoru (tarayıcıda önizleme)
+  kapak-ayarlari.json  yazı bazında kapak başlığı/kategori/varyasyon
+  kapak-fontlar/       kapak üretiminde kullanılan yerel yazı tipleri
 dizin-olustur.ps1      klasör tarayıcı / sayfa ve JSON üretici
 sunucu.py              yerel önizleme sunucusu
 ```
@@ -136,13 +139,24 @@ Notlar:
 3. Blog kapak görseli yoksa üret:
 
    ```powershell
-   python araclar/blog-kapak.py           # eksik kapakları yazar
-   python araclar/blog-kapak.py --zorla   # hepsini yeniden üretir
+   python araclar/blog-kapak.py                       # eksik kapakları yazar
+   python araclar/blog-kapak.py --zorla               # hepsini yeniden üretir
+   python araclar/blog-kapak.py --zorla --sadece <slug>  # tek kapak
    ```
 
-   Betik 1200×630 JPEG üretir (başlık + tarih + ilk etiket, sitenin koyu
-   zemin/amber paleti). Ardından `python araclar/webp-olustur.py` çalıştır;
-   kapaklar da WebP'ye çevrilir.
+   Kapaklar `araclar/kapak-uretici.html` içindeki canvas motoruyla üretilir:
+   başlığın adresinden türetilen desen, renk, yerleşim ve simgeyle 1200×630
+   JPEG çizilir (koyu zemin + yeşil mor turuncu duyuru paleti, kategoriye göre
+   ton). Aynı başlık her zaman aynı kapağı verir. `araclar/kapak-ayarlari.json`
+   içinde yazı bazında kısa başlık, kategori (`guvenlik`, `rehber`, `yama`,
+   `ceviri`, `duyuru`), etiket ve `varyasyon` ayarlanabilir; tanımsız yazılarda
+   başlık ve etiketler `yazi.json`'dan alınır. Tasarımı tarayıcıda denemek için
+   `araclar/kapak-uretici.html` dosyasını aç.
+
+   Ardından `python araclar/webp-olustur.py` çalıştır; kapaklar da WebP'ye
+   çevrilir. Betik Playwright/Chromium kullanır; yazı tipleri
+   `araclar/kapak-fontlar/` içindeki yerel WOFF2 dosyalarından yüklenir, bu
+   yüzden internet bağlantısı gerekmez.
 4. `dizin-olustur.ps1` çalıştır; `/blog/<yazi>/` sayfası ve blog listesi
    kendiliğinden üretilir.
 

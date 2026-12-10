@@ -1,0 +1,111 @@
+{
+  "diger-siteler-guvenli-mi": {
+    "baslik": "Diğer siteler *güvenli* mi? Türkçe yama indirirken dikkat edilecekler",
+    "kategori": "guvenlik",
+    "etiketler": [
+      "güvenlik",
+      "SHA-256"
+    ],
+    "varyasyon": 0
+  },
+  "mind-scanners-kurulum": {
+    "baslik": "Mind Scanners Türkçe yama *nasıl* kurulur? İki dosyalık rehber",
+    "kategori": "rehber",
+    "etiketler": [
+      "Mind Scanners",
+      "kurulum"
+    ],
+    "varyasyon": 0
+  },
+  "scp-belgeler-v2": {
+    "baslik": "SCP belgeleri *v2* yayında: 42 belge orijinal çözünürlükte",
+    "kategori": "duyuru",
+    "etiketler": [
+      "SCP",
+      "güncelleme"
+    ],
+    "varyasyon": 0
+  },
+  "scp-multiplayer-turkce-yama": {
+    "baslik": "SCP Multiplayer Türkçe *yaması* yayında: 1.470 metin ve 46 belge",
+    "kategori": "duyuru",
+    "etiketler": [
+      "SCP Multiplayer",
+      "duyuru"
+    ],
+    "varyasyon": 0
+  },
+  "sha256-ile-turkce-yama-dogrulama": {
+    "baslik": "İndirdiğin yamanın bozulmadığını *SHA-256* ile doğrula",
+    "kategori": "guvenlik",
+    "etiketler": [
+      "SHA-256",
+      "doğrulama"
+    ],
+    "varyasyon": 0
+  },
+  "steam-dosya-dogrulama-yama": {
+    "baslik": "Steam dosya doğrulaması yamayı *siler* mi? Ne yapmalı?",
+    "kategori": "rehber",
+    "etiketler": [
+      "Steam",
+      "kurulum"
+    ],
+    "varyasyon": 0
+  },
+  "steam-epic-gog-yama-farklari": {
+    "baslik": "Steam, Epic ve GOG'ta yama *farkları*: Kurulum neden değişir?",
+    "kategori": "rehber",
+    "etiketler": [
+      "Steam",
+      "Epic",
+      "GOG"
+    ],
+    "varyasyon": 0
+  },
+  "turkce-yama-nasil-kurulur": {
+    "baslik": "Türkçe yama nasıl *kurulur*? Baştan sona kurulum rehberi",
+    "kategori": "rehber",
+    "etiketler": [
+      "kurulum",
+      "rehber"
+    ],
+    "varyasyon": 0
+  },
+  "turkce-yama-neden-calismiyor": {
+    "baslik": "Türkçe yama neden *çalışmıyor*? 9 yaygın sebep ve çözümü",
+    "kategori": "rehber",
+    "etiketler": [
+      "sorun giderme",
+      "rehber"
+    ],
+    "varyasyon": 0
+  },
+  "turkce-yama-virus-mu": {
+    "baslik": "Türkçe yama *virüs* mü? Antivirüs uyarıları ve dosya güvenliği",
+    "kategori": "guvenlik",
+    "etiketler": [
+      "virüs",
+      "güvenlik"
+    ],
+    "varyasyon": 0
+  },
+  "windows-defender-turkce-yama-engeli": {
+    "baslik": "Windows Defender Türkçe yamayı *engelliyor* mu? Güvenli çözümler",
+    "kategori": "guvenlik",
+    "etiketler": [
+      "Defender",
+      "güvenlik"
+    ],
+    "varyasyon": 0
+  },
+  "yamalik-nedir": {
+    "baslik": "Yamalık *nedir*? Türkçe yama arşivi nasıl çalışır?",
+    "kategori": "rehber",
+    "etiketler": [
+      "Yamalık",
+      "rehber"
+    ],
+    "varyasyon": 0
+  }
+}

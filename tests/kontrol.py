@@ -615,7 +615,7 @@ def check_styles(problems):
 
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT)
-        if "taslaklar" in rel.parts:
+        if "taslaklar" in rel.parts or "araclar" in rel.parts:
             continue
         metin = path.read_text(encoding="utf-8")
         if not re.match(r"\s*(<!doctype html|<html)", metin, re.I):
@@ -901,7 +901,7 @@ def check_images(problems):
     # Statik HTML: her <img> boyutlu, <picture> içinde WebP kaynağı var.
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT)
-        if "taslaklar" in rel.parts:
+        if "taslaklar" in rel.parts or "araclar" in rel.parts:
             continue
         metin = path.read_text(encoding="utf-8")
         if not re.match(r"\s*(<!doctype html|<html)", metin, re.I):
