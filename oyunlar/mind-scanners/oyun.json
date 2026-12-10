@@ -65,6 +65,7 @@
         "surum": "Mind Scanners v1.0.4",
         "platform": "Steam (PC, Windows)",
         "uyari": "Oyunun sürümü 1.0.4 değilse paket çalışmayabilir. Steam oyunu güncellerse dosyaların üzerine yazılması gerekir.",
+        "etiket": "Oyun v1.0.4 uyumlu",
         "kontrol": ""
     },
     "degisiklikler": [
@@ -94,7 +95,7 @@
         "system_sheet.csv": "Çeviri Tablosu"
     },
     "yamaAciklamalari": {
-        "Mind-Scanners-Turkce-Yama.zip": "v1.0.4 uyumlu resources.assets + level1 kurulum paketi.",
+        "Mind-Scanners-Turkce-Yama.zip": "Oyun v1.0.4 uyumlu resources.assets + level1 kurulum paketi.",
         "system_sheet.csv": "5.854 satırlık kaynak çeviri tablosu; id, en ve tr sütunları."
     },
     "platformlar": [

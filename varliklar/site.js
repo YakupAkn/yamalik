@@ -25,6 +25,16 @@
     while (node && node.firstChild) node.removeChild(node.firstChild);
   }
 
+  // Paket adındaki "(v1.0.4)" oyun uyumluluğunu gösteriyorsa (yama sürümü
+  // değilse) adı temizle; uyumluluk ayrı etiketle gösterilir.
+  function patchAd(game, patch) {
+    let ad = String(patch.ad || patch.dosya || 'Yama');
+    if (game && game.uyumluluk && game.uyumluluk.etiket) {
+      ad = ad.replace(/\s*\(v[0-9][0-9.]*\)\s*$/, '');
+    }
+    return ad;
+  }
+
   function safePath(value) {
     if (typeof value !== 'string') return '';
     const path = value.trim();
@@ -520,9 +530,12 @@
     const info = el('div');
     const name = el('h3', 'patch-name');
     name.appendChild(el('span', 'ext', patch.uzanti || 'dosya'));
-    name.appendChild(document.createTextNode(patch.ad || patch.dosya || 'Yama'));
+    name.appendChild(document.createTextNode(patchAd(game, patch)));
     info.appendChild(name);
-    if (patch.dosya) info.appendChild(el('p', 'patch-file', patch.dosya));
+    if (patch.dosya) {
+      const fileText = game.uyumluluk && game.uyumluluk.etiket ? patch.dosya + ' • ' + game.uyumluluk.etiket : patch.dosya;
+      info.appendChild(el('p', 'patch-file', fileText));
+    }
     if (patch.aciklama) info.appendChild(el('p', 'patch-desc', patch.aciklama));
     row.appendChild(info);
 
@@ -530,7 +543,7 @@
     action.appendChild(el('span', 'patch-size', patch.boyut || ''));
     const download = el('a', 'btn btn-primary btn-sm', 'İndir');
     download.href = downloadHref(game.slug, patch);
-    download.setAttribute('aria-label', 'İndir: ' + (patch.ad || patch.dosya));
+    download.setAttribute('aria-label', 'İndir: ' + patchAd(game, patch));
     action.appendChild(download);
     row.appendChild(action);
     return row;
@@ -1032,8 +1045,9 @@
       downloads.id = 'indir';
       patches.forEach(function (patch) {
         const card = el('div', 'download-card');
-        card.appendChild(el('h3', null, patch.ad || patch.dosya || 'Yama'));
-        const metaText = [patch.dosya, patch.boyut].filter(Boolean).join(' • ');
+        card.appendChild(el('h3', null, patchAd(game, patch)));
+        const uyumEtiket = game.uyumluluk && game.uyumluluk.etiket ? game.uyumluluk.etiket : '';
+        const metaText = [patch.dosya, patch.boyut, uyumEtiket].filter(Boolean).join(' • ');
         card.appendChild(el('p', 'meta', metaText));
         if (patch.aciklama) card.appendChild(el('p', null, patch.aciklama));
         const count = el('p', 'meta download-count');
@@ -1041,7 +1055,7 @@
         fillCounts(patch, [count]);
         const download = el('a', 'btn btn-primary', 'İndir');
         download.href = downloadHref(game.slug, patch);
-        download.title = patch.ad || patch.dosya || 'Yamayı indir';
+        download.title = patchAd(game, patch) || 'Yamayı indir';
         card.appendChild(download);
         downloads.appendChild(card);
       });
@@ -1529,11 +1543,11 @@
         return;
       }
 
-      document.title = (patch.ad || patch.dosya) + ' — ' + game.ad + ' | Yamalık';
+      document.title = patchAd(game, patch) + ' — ' + game.ad + ' | Yamalık';
       // Statik HTML başlığı ve açıklamayı zaten içeriyor; yalnızca eksikse yeniden yaz.
       const statik = document.body.dataset.statik === '1';
       const titleNode = document.getElementById('dl-baslik');
-      if (titleNode && !statik) titleNode.textContent = patch.ad || patch.dosya;
+      if (titleNode && !statik) titleNode.textContent = patchAd(game, patch);
       const alt = document.getElementById('dl-alt');
       if (alt && !statik) alt.textContent = game.ad + (game.surum ? ' • Yama v' + game.surum : '') + (patch.boyut ? ' • ' + patch.boyut : '');
       const crumbGame = document.getElementById('dl-crumb-oyun-ad');
@@ -1542,7 +1556,7 @@
         crumbGame.href = detailHref(game.slug);
       }
       const crumbPatch = document.getElementById('dl-crumb-paket');
-      if (crumbPatch) crumbPatch.textContent = patch.ad || 'İndirme';
+      if (crumbPatch) crumbPatch.textContent = patchAd(game, patch) || 'İndirme';
       const back = document.getElementById('dl-geri');
       if (back) back.href = detailHref(game.slug);
 

@@ -491,3 +491,34 @@ Değişen dosyalar: `dizin-olustur.ps1`, `index.html`, `tests/kontrol.py`,
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; oyun listesi
 denetimi). Görüntüler `tests/ekran/adim21/`.
+
+## Adım 22 — Yama sürümü ile oyun sürümünü ayır
+
+Yapılan iş: Mind Scanners'ta paket adındaki "(v1.0.4)" artık yama sürümü
+değil oyun uyumluluğu olarak sunuluyor.
+
+- `oyunlar/mind-scanners/oyun.json` içindeki `uyumluluk` bloğuna
+  `etiket: "Oyun v1.0.4 uyumlu"` eklendi. Paket adı "Türkçe Yama (v1.0.4)"
+  olarak korundu (veri kaynağı değişmedi); görünen adda yama sürümü ile
+  karışmaması için üretici temizliyor.
+- Yeni `Get-PatchAd` yardımcısı (PowerShell) ve `patchAd` (JS): oyunun
+  uyumluluk etiketi varsa paket adının sonundaki "(vX.Y.Z)" kırpılıyor ve
+  yerine ayrı "Oyun v1.0.4 uyumlu" etiketi gösteriliyor. Etiket; oyun detay
+  sayfasındaki indirme kartlarında, "Yamalar" listesinde, indirme
+  sayfasının üst bilgi çiplerinde ve meta açıklamada görünüyor.
+- `softwareVersion` (JSON-LD) artık paket adı yerine gerçek yama sürümünü
+  (`game.surum`) taşıyor; böylece yapısal veri de doğru.
+- Diğer üç oyun kontrol edildi: IHNMAIMS/round-and-round paketlerindeki
+  `v1.0.0` oyunun `surum` alanıyla aynı ve gerçekten yama sürümü; SCP
+  paketlerinde sürüm eki yok ("Belgeler (v2)" belge setinin sürümü).
+  Emin olunmayan sürümler değiştirilmedi.
+- Kontrol betiğine `check_versions` eklendi: uyumluluk etiketi varsa detay
+  ve indirme sayfalarında bulunmalı, paket adındaki sürüm yama sürümünden
+  farklıysa etiket zorunlu, temiz ad sayfada görünmeli.
+
+Değişen dosyalar: `oyunlar/mind-scanners/oyun.json`, `dizin-olustur.ps1`,
+`varliklar/site.js`, üretilen oyun/indirme sayfaları, `yamalar.html`,
+`veriler/*.json`, `feed.xml`, `tests/kontrol.py`, `ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; sürüm
+denetimi). Görüntüler `tests/ekran/adim22/`.

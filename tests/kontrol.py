@@ -425,11 +425,46 @@ def check_home_text(problems):
             problems.append("ana sayfa: SSS yapısal verisinde oyun eksik (%s)" % name)
 
 
+def check_versions(problems):
+    """Yama sürümü ile oyun uyumluluk sürümü karışmamalı."""
+    data = json.loads((ROOT / "veriler" / "oyunlar.json").read_text(encoding="utf-8"))
+    for game in data.get("oyunlar", []):
+        surum = str(game.get("surum") or "")
+        uyum = game.get("uyumluluk") or {}
+        etiket = str(uyum.get("etiket") or "")
+        for patch in game.get("yamalar", []):
+            ad = str(patch.get("ad") or "")
+            found = re.search(r"\(v([0-9]+\.[0-9.]+)\)", ad)
+            if found and surum and found.group(1) != surum and not etiket:
+                problems.append(
+                    "%s: paket adındaki sürüm yama sürümüyle uyuşmuyor (%s, yama v%s)"
+                    % (game.get("slug"), ad, surum)
+                )
+        if not etiket:
+            continue
+        detail = ROOT / "oyun" / str(game.get("slug")) / "index.html"
+        if not detail.is_file() or etiket not in detail.read_text(encoding="utf-8"):
+            problems.append("%s: oyun uyumluluk etiketi detay sayfasında yok (%s)" % (game.get("slug"), etiket))
+        for patch in game.get("yamalar", []):
+            ad = str(patch.get("ad") or "")
+            page = ROOT / "indir" / str(game.get("slug")) / str(patch.get("slug")) / "index.html"
+            if not page.is_file():
+                continue
+            html = page.read_text(encoding="utf-8")
+            if etiket not in html:
+                problems.append("%s/%s: uyumluluk etiketi indirme sayfasında yok" % (game.get("slug"), patch.get("slug")))
+            if re.search(r"\(v[0-9]+\.[0-9.]+\)", ad):
+                clean = re.sub(r"\s*\(v[0-9][0-9.]*\)\s*$", "", ad)
+                if clean and clean not in html:
+                    problems.append("%s/%s: temiz paket adı indirme sayfasında yok (%s)" % (game.get("slug"), patch.get("slug"), clean))
+
+
 def run(shots=None, update_baseline=False):
     problems = []
     check_seo(problems)
     check_sitemap(problems)
     check_home_text(problems)
+    check_versions(problems)
     base_problems = check_baseline(update=update_baseline)
     problems.extend(base_problems)
     if shots:

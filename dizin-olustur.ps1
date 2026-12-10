@@ -40,6 +40,16 @@ function Html([string]$value) {
     return $value.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;').Replace('"', '&quot;').Replace("'", '&#39;')
 }
 
+# Görünen yama adı. Paket adındaki "(v1.0.4)" oyun uyumluluğunu gösteriyorsa
+# (yani yama sürümü değilse) ad temizlenir, uyumluluk ayrı etiketle verilir.
+function Get-PatchAd($game, $patch) {
+    $ad = [string]$patch.ad
+    if ($game.uyumluluk -and $game.uyumluluk.etiket) {
+        $ad = [regex]::Replace($ad, '\s*\(v[0-9][0-9.]*\)\s*$', '')
+    }
+    return $ad
+}
+
 # Bağlantı hedefi doğrulaması (XSS koruması).
 # Yalnızca http(s), mailto ve site içi göreli yollar kabul edilir;
 # javascript:, data:, vbscript: ve benzeri şemalar reddedilir.
@@ -293,12 +303,13 @@ function Get-GameDetailHtml($game, [string]$kok) {
         [void]$sb.AppendLine('        <div class="indir-yapiskan">')
         [void]$sb.AppendLine('        <div class="dl-list" id="indir">')
         foreach ($patch in $patches) {
+            $pAd = Get-PatchAd $game $patch
             [void]$sb.AppendLine('          <div class="download-card">')
-            [void]$sb.AppendLine('            <h3>' + (Html ([string]$patch.ad)) + '</h3>')
-            $metaText = (@([string]$patch.dosya, [string]$patch.boyut) | Where-Object { $_ }) -join ' • '
+            [void]$sb.AppendLine('            <h3>' + (Html $pAd) + '</h3>')
+            $metaText = (@([string]$patch.dosya, [string]$patch.boyut, $(if ($game.uyumluluk -and $game.uyumluluk.etiket) { [string]$game.uyumluluk.etiket } else { '' })) | Where-Object { $_ }) -join ' • '
             [void]$sb.AppendLine('            <p class="meta">' + (Html $metaText) + '</p>')
             if ($patch.aciklama) { [void]$sb.AppendLine('            <p>' + (Html ([string]$patch.aciklama)) + '</p>') }
-            [void]$sb.AppendLine('            <a class="btn btn-primary" href="' + $kok + (Html (SafeHref ([string]$patch.sayfa) '')) + '" title="' + (Html ([string]$patch.ad)) + '">İndir</a>')
+            [void]$sb.AppendLine('            <a class="btn btn-primary" href="' + $kok + (Html (SafeHref ([string]$patch.sayfa) '')) + '" title="' + (Html $pAd) + '">İndir</a>')
             [void]$sb.AppendLine('          </div>')
         }
         [void]$sb.AppendLine('        </div>')
@@ -336,19 +347,20 @@ function Get-GameFaqHtml($game, [string]$kok) {
 }
 
 function Get-DownloadGraph($game, $patch, [string]$siteUrl) {
+    $pAd = Get-PatchAd $game $patch
     $crumbs = New-Object System.Collections.ArrayList
     [void]$crumbs.Add([ordered]@{ '@type' = 'ListItem'; 'position' = 1; 'name' = 'Mağaza'; 'item' = "$siteUrl/" })
     [void]$crumbs.Add([ordered]@{ '@type' = 'ListItem'; 'position' = 2; 'name' = [string]$game.ad; 'item' = "$siteUrl/oyun/$($game.slug)/" })
-    [void]$crumbs.Add([ordered]@{ '@type' = 'ListItem'; 'position' = 3; 'name' = [string]$patch.ad; 'item' = "$siteUrl/indir/$($game.slug)/$($patch.slug)/" })
+    [void]$crumbs.Add([ordered]@{ '@type' = 'ListItem'; 'position' = 3; 'name' = $pAd; 'item' = "$siteUrl/indir/$($game.slug)/$($patch.slug)/" })
 
     $app = [ordered]@{
         '@type'             = 'SoftwareApplication'
-        'name'              = "$($patch.ad) — $($game.ad) Türkçe Yama"
+        'name'              = "$pAd — $($game.ad) Türkçe Yama"
         'url'               = "$siteUrl/indir/$($game.slug)/$($patch.slug)/"
         'applicationCategory' = 'GameApplication'
         'operatingSystem'   = 'Windows'
         'inLanguage'        = 'tr'
-        'softwareVersion'   = [string]$patch.ad
+        'softwareVersion'   = [string]$game.surum
         'offers'            = [ordered]@{ '@type' = 'Offer'; 'price' = '0'; 'priceCurrency' = 'TRY'; 'availability' = 'https://schema.org/InStock' }
     }
     if ($patch.aciklama) { $app['description'] = [string]$patch.aciklama }
@@ -395,6 +407,7 @@ function Get-DownloadStatic($game, $patch, [string]$kok) {
     $sb = New-Object System.Text.StringBuilder
 
     # Hero chips
+    if ($game.uyumluluk -and $game.uyumluluk.etiket) { [void]$sb.AppendLine('<span class="dl-chip">' + (Html ([string]$game.uyumluluk.etiket)) + '</span>') }
     [void]$sb.AppendLine('<span class="dl-chip">' + (Html ([string]$patch.boyut)) + '</span>')
     [void]$sb.AppendLine('<span class="dl-chip">' + (Html ([string]$patch.dosya)) + '</span>')
     if ($patch.dogrulama -eq 'ok') { [void]$sb.AppendLine('<span class="dl-chip">✓ Doğrulandı</span>') }
@@ -494,12 +507,13 @@ function Get-GameCardHtml($game, [string]$kok) {
     [void]$sb.AppendLine('      <a class="btn btn-ghost btn-sm" href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">Detay</a>')
     if ($patchCount) {
         $first = @($game.yamalar)[0]
+        $pAd = Get-PatchAd $game $first
         if ($patchCount -gt 1) {
             $href = $kok + 'oyun/' + (Html ([string]$game.slug)) + '/#indir'
-            $title = $patchCount.ToString() + ' paket: ' + [string]$first.ad
+            $title = $patchCount.ToString() + ' paket: ' + $pAd
         } else {
             $href = $kok + (Html (SafeHref ([string]$first.sayfa) ''))
-            $title = [string]$first.ad
+            $title = $pAd
         }
         [void]$sb.AppendLine('      <a class="btn btn-primary btn-sm" href="' + $href + '" title="' + (Html $title) + '">İndir</a>')
     }
@@ -527,15 +541,20 @@ function Get-PatchGroupsHtml($games, [string]$kok) {
         [void]$sb.AppendLine('    <a class="btn btn-ghost btn-sm to-detail" href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">Oyun sayfası</a>')
         [void]$sb.AppendLine('  </div>')
         foreach ($patch in $patches) {
+            $pAd = Get-PatchAd $game $patch
             [void]$sb.AppendLine('  <div class="patch-row">')
             [void]$sb.AppendLine('    <div>')
-            [void]$sb.AppendLine('      <h3 class="patch-name"><span class="ext">' + (Html ([string]$patch.uzanti)) + '</span>' + (Html ([string]$patch.ad)) + '</h3>')
-            if ($patch.dosya) { [void]$sb.AppendLine('      <p class="patch-file">' + (Html ([string]$patch.dosya)) + '</p>') }
+            [void]$sb.AppendLine('      <h3 class="patch-name"><span class="ext">' + (Html ([string]$patch.uzanti)) + '</span>' + (Html $pAd) + '</h3>')
+            if ($patch.dosya) {
+                $fileLine = [string]$patch.dosya
+                if ($game.uyumluluk -and $game.uyumluluk.etiket) { $fileLine = $fileLine + ' • ' + [string]$game.uyumluluk.etiket }
+                [void]$sb.AppendLine('      <p class="patch-file">' + (Html $fileLine) + '</p>')
+            }
             if ($patch.aciklama) { [void]$sb.AppendLine('      <p class="patch-desc">' + (Html ([string]$patch.aciklama)) + '</p>') }
             [void]$sb.AppendLine('    </div>')
             [void]$sb.AppendLine('    <div class="patch-action">')
             [void]$sb.AppendLine('      <span class="patch-size">' + (Html ([string]$patch.boyut)) + '</span>')
-            [void]$sb.AppendLine('      <a class="btn btn-primary btn-sm" href="' + $kok + (Html (SafeHref ([string]$patch.sayfa) '')) + '" aria-label="İndir: ' + (Html ([string]$patch.ad)) + '">İndir</a>')
+            [void]$sb.AppendLine('      <a class="btn btn-primary btn-sm" href="' + $kok + (Html (SafeHref ([string]$patch.sayfa) '')) + '" aria-label="İndir: ' + (Html $pAd) + '">İndir</a>')
             [void]$sb.AppendLine('    </div>')
             [void]$sb.AppendLine('  </div>')
         }
@@ -1371,8 +1390,9 @@ foreach ($game in $games) {
     # --- download pages ---
     foreach ($patch in $game.yamalar) {
         $kok = '../../../'
-        $ptitlePlain = "$($patch.ad) — $($game.ad) Türkçe Yama | Yamalık"
-        $pdescPlain = "$($game.ad) için $($patch.ad) paketini indir. " + $(if ($patch.aciklama) { $patch.aciklama } else { 'Kurulum adımları ve dosya bilgileri.' })
+        $pAd = Get-PatchAd $game $patch
+        $ptitlePlain = "$pAd — $($game.ad) Türkçe Yama | Yamalık"
+        $pdescPlain = "$($game.ad) için $pAd paketini indir. " + $(if ($patch.aciklama) { $patch.aciklama } else { 'Kurulum adımları ve dosya bilgileri.' })
         $pcanonical = "$siteUrl/indir/$($game.slug)/$($patch.slug)/"
         $pogimage = ''
         if ($game.kapak) { $pogimage = "<meta property=""og:image"" content=""$siteUrl/$($game.kapak)"">" }
@@ -1380,8 +1400,8 @@ foreach ($game in $games) {
         $pcontent = (Get-Header $kok '' '#main') + "`n" + $downloadBody + "`n" + (Get-Footer $kok)
         $pcontent = $pcontent.Replace('<a id="dl-crumb-oyun" href="#">Mağaza</a>', '<a id="dl-crumb-oyun" href="' + $kok + 'index.html">Mağaza</a>')
         $pcontent = $pcontent.Replace('<a id="dl-crumb-oyun-ad" href="#"></a>', '<a id="dl-crumb-oyun-ad" href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">' + (Html ([string]$game.ad)) + '</a>')
-        $pcontent = $pcontent.Replace('<span id="dl-crumb-paket">İndirme</span>', '<span id="dl-crumb-paket">' + (Html ([string]$patch.ad)) + '</span>')
-        $pcontent = $pcontent.Replace('<h1 id="dl-baslik">Yama paketi</h1>', '<h1 id="dl-baslik">' + (Html ([string]$game.ad)) + ' — ' + (Html ([string]$patch.ad)) + '</h1>')
+        $pcontent = $pcontent.Replace('<span id="dl-crumb-paket">İndirme</span>', '<span id="dl-crumb-paket">' + (Html $pAd) + '</span>')
+        $pcontent = $pcontent.Replace('<h1 id="dl-baslik">Yama paketi</h1>', '<h1 id="dl-baslik">' + (Html ([string]$game.ad)) + ' — ' + (Html $pAd) + '</h1>')
         $pcontent = $pcontent.Replace('<p class="dl-alt" id="dl-alt"></p>', '<p class="dl-alt" id="dl-alt">' + (Html $pdescPlain) + '</p>')
         $pcontent = $pcontent.Replace('<p class="dl-geri"><a id="dl-geri" href="#">← Oyun sayfasına dön</a></p>', '<p class="dl-geri"><a id="dl-geri" href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">← ' + (Html ([string]$game.ad)) + ' sayfasına dön</a></p>')
         $pcontent = $pcontent.Replace('<button class="btn btn-primary btn-lg" id="dl-buton" type="button" disabled>İndir</button>', '<button class="btn btn-primary btn-lg" id="dl-buton" type="button" disabled>İndir</button>')

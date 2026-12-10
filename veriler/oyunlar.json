@@ -1,6 +1,6 @@
 {
     "surum":  2,
-    "guncelleme":  "2026-12-10 07:29",
+    "guncelleme":  "2026-12-10 07:58",
     "oyunlar":  [
                     {
                         "slug":  "i-have-no-mouth-and-i-must-scream",
@@ -194,6 +194,7 @@
                                           "surum":  "Mind Scanners v1.0.4",
                                           "platform":  "Steam (PC, Windows)",
                                           "uyari":  "Oyunun sürümü 1.0.4 değilse paket çalışmayabilir. Steam oyunu güncellerse dosyaların üzerine yazılması gerekir.",
+                                          "etiket":  "Oyun v1.0.4 uyumlu",
                                           "kontrol":  ""
                                       },
                         "degisiklikler":  [
@@ -216,7 +217,7 @@
                                             "boyut":  "2 MB",
                                             "bayt":  2121448,
                                             "uzanti":  "zip",
-                                            "aciklama":  "v1.0.4 uyumlu resources.assets + level1 kurulum paketi.",
+                                            "aciklama":  "Oyun v1.0.4 uyumlu resources.assets + level1 kurulum paketi.",
                                             "harici":  true,
                                             "sha256":  "e8ad2b8e3bdc3fd4365e11daf8636871bf606417ebdf24234b6f5fd9a6a01335",
                                             "dogrulama":  "",
