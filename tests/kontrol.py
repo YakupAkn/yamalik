@@ -330,9 +330,72 @@ def check_seo(problems):
             problems.append("ana sayfa: JSON-LD WebSite adı 'Yamalık' değil")
 
 
+def check_sitemap(problems):
+    """sitemap.xml yalnızca gerçek, canonical ve dizine açık sayfaları içermeli."""
+    site = "https://yakupakn.github.io/yamalik/"
+    sitemap = ROOT / "sitemap.xml"
+    if not sitemap.is_file():
+        problems.append("sitemap.xml yok")
+        return
+    xml = sitemap.read_text(encoding="utf-8")
+    locs = re.findall(r"<loc>(.*?)</loc>", xml)
+    if len(locs) != len(set(locs)):
+        problems.append("sitemap.xml: tekrarlanan adres var")
+
+    def dosya(url):
+        if not url.startswith(site):
+            return None
+        rel = url[len(site):]
+        if rel == "":
+            return ROOT / "index.html"
+        if rel.endswith("/"):
+            return ROOT / rel / "index.html"
+        return ROOT / rel
+
+    def canonical(url):
+        path = dosya(url)
+        if not path or not path.is_file():
+            return None
+        html = path.read_text(encoding="utf-8")
+        if re.search(r'<meta name="robots" content="[^"]*noindex', html):
+            return None
+        found = re.search(r'<link rel="canonical" href="(.*?)"', html)
+        return found.group(1) if found else None
+
+    for url in locs:
+        path = dosya(url)
+        if path is None:
+            problems.append("sitemap.xml: site dışı adres (%s)" % url)
+        elif not path.is_file():
+            problems.append("sitemap.xml: sayfa yok (%s)" % url)
+        else:
+            if canonical(url) is None:
+                problems.append("sitemap.xml: noindex/canonical'sız sayfa (%s)" % url)
+            elif canonical(url) != url:
+                problems.append("sitemap.xml: canonical uyuşmuyor (%s -> %s)" % (url, canonical(url)))
+
+    # Dizine açık her sayfa sitemap'te olmalı
+    beklenen = set()
+    for path in sorted(ROOT.glob("*.html")):
+        if path.name in ("404.html", "detay.html", "googledaf95a807b2cc74f.html"):
+            continue
+        html = path.read_text(encoding="utf-8")
+        if re.search(r'<meta name="robots" content="[^"]*noindex', html):
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        beklenen.add(site if rel == "index.html" else site + rel)
+    for base in ("oyun", "indir", "blog"):
+        for path in sorted((ROOT / base).rglob("index.html")):
+            rel = path.relative_to(ROOT).as_posix()
+            beklenen.add(site + rel[:-len("index.html")])
+    for url in sorted(beklenen - set(locs)):
+        problems.append("sitemap.xml: eksik sayfa (%s)" % url)
+
+
 def run(shots=None, update_baseline=False):
     problems = []
     check_seo(problems)
+    check_sitemap(problems)
     base_problems = check_baseline(update=update_baseline)
     problems.extend(base_problems)
     if shots:

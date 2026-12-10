@@ -406,3 +406,26 @@ ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; 28 dosyada
 SEO denetimi). Görüntüler 	ests/ekran/adim18/.
+
+## Adım 19 — sitemap.xml yalnızca gerçek sayfalar
+
+Yapılan iş: Site haritası ile sayfaların birebir uyuşması sağlandı ve
+denetimi otomatikleştirildi.
+
+- sitemap 26 adres içeriyordu; dizine açık olan `ara.html` eksikti.
+  Üretici (`dizin-olustur.ps1`) artık onu da ekliyor: 27 adres.
+- `404.html` (noindex), `detay.html` (noindex demo) ve Google
+  doğrulama dosyası bilinçli olarak site haritasında yok.
+- Her adres gerçek bir dosyaya karşılık geliyor, canonical'ı kendisini
+  gösteriyor ve site dışı adres yok; sonundaki eğik çizgi kuralı
+  (dizin sayfaları `/`, `.html` sayfaları dosya adı) canonical ile aynı.
+- Kontrol betiğine `check_sitemap` eklendi: eksik/fazla adres, kırık
+  adres, noindex sayfa, canonical uyuşmazlığı ve tekrar eden adres
+  durumlarını yakalıyor. Site haritası ile sayfalar bir daha sessizce
+  ayrışamaz.
+
+Değişen dosyalar: dizin-olustur.ps1, sitemap.xml, 	ests/kontrol.py,
+üretilen eriler/*.json, eed.xml, ILERLEME.md.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; sitemap
+denetimi 27 adres). Görüntüler 	ests/ekran/adim19/.

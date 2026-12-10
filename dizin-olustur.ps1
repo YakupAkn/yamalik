@@ -1626,7 +1626,7 @@ Write-Utf8NoBom (Join-Path $root 'feed.xml') $feed.ToString()
 # ---------------------------------------------------------------------------
 $urls = New-Object System.Collections.ArrayList
 [void]$urls.Add([pscustomobject]@{ loc = "$siteUrl/"; mod = (Get-Date).ToString('yyyy-MM-dd') })
-foreach ($page in @('yamalar.html', 'destek.html', 'hakkinda.html', 'kurulum.html', 'blog/')) {
+foreach ($page in @('yamalar.html', 'destek.html', 'hakkinda.html', 'kurulum.html', 'ara.html', 'blog/')) {
     [void]$urls.Add([pscustomobject]@{ loc = "$siteUrl/$page"; mod = (Get-Date).ToString('yyyy-MM-dd') })
 }
 foreach ($game in $games) {
