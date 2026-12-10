@@ -381,3 +381,28 @@ ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px + menü
 kontrolü). Görüntüler 	ests/ekran/adim17/.
+
+## Adım 18 — Title, açıklama, canonical, og:site_name ve favicon
+
+Yapılan iş: Sayfa başlıkları ve meta bilgileri denetlendi, eksikler
+tamamlandı ve bunlar test altına alındı.
+
+- 28 HTML sayfasının (404 ve Google doğrulama dosyası hariç) title ve
+  açıklaması tekil; canonical adresleri kendi sayfalarını gösteriyor
+  (`https://yakupakn.github.io/yamalik/...`). Üretilen sayfalarda bunlar
+  zaten `New-Page` üzerinden geliyordu.
+- `og:site_name` her sayfada "Yamalık"; ana sayfadaki `WebSite`
+  JSON-LD `name` alanı da "Yamalık".
+- Eksik olan iki sayfa tamamlandı: `detay.html` ve `404.html` artık
+  favicon, apple-touch-icon ve manifest bağlantılarını taşıyor; `404.html`
+  ayrıca `og:site_name` kazandı. 404 bilinçli olarak `noindex` ve
+  canonical'sız (var olmayan adreslere canonical verilmez).
+- Kontrol betiğine `check_seo` eklendi: her sayfada title/açıklama var mı,
+  tekil mi, canonical doğru mu, `og:site_name` "Yamalık" mı, favicon
+  bağlantısı var mı ve ana sayfa JSON-LD `WebSite` adı doğru mu.
+
+Değişen dosyalar: 404.html, detay.html, 	ests/kontrol.py,
+ILERLEME.md.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; 28 dosyada
+SEO denetimi). Görüntüler 	ests/ekran/adim18/.

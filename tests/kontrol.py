@@ -255,8 +255,84 @@ def check_nav(browser, problems):
         page.close()
 
 
+def check_seo(problems):
+    """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
+    site = "https://yakupakn.github.io/yamalik/"
+    skip = {"404.html", "googledaf95a807b2cc74f.html"}
+    pages_ = []
+    for path in sorted(ROOT.glob("*.html")):
+        if path.name not in skip:
+            pages_.append(path)
+    for base in ("oyun", "indir", "blog"):
+        pages_.extend(sorted((ROOT / base).rglob("index.html")))
+
+    def beklenen(path):
+        rel = path.relative_to(ROOT).as_posix()
+        if rel == "index.html":
+            return site
+        if path.name == "index.html":
+            return site + rel[:-len("index.html")]
+        return site + rel
+
+    titles = {}
+    descs = {}
+    for path in pages_:
+        rel = path.relative_to(ROOT).as_posix()
+        html = path.read_text(encoding="utf-8")
+        title = re.search(r"<title>(.*?)</title>", html, re.S)
+        desc = re.search(r'<meta name="description" content="(.*?)"', html, re.S)
+        canon = re.search(r'<link rel="canonical" href="(.*?)"', html)
+        ogsite = re.search(r'<meta property="og:site_name" content="(.*?)"', html)
+        icon = re.search(r'<link rel="icon"[^>]*>', html)
+
+        if not title or not title.group(1).strip():
+            problems.append("%s: title yok" % rel)
+        else:
+            titles.setdefault(title.group(1).strip(), []).append(rel)
+        if not desc or not desc.group(1).strip():
+            problems.append("%s: açıklama yok" % rel)
+        else:
+            descs.setdefault(desc.group(1).strip(), []).append(rel)
+        if not canon:
+            problems.append("%s: canonical yok" % rel)
+        elif canon.group(1) != beklenen(path):
+            problems.append("%s: canonical yanlış (%s)" % (rel, canon.group(1)))
+        if not ogsite:
+            problems.append("%s: og:site_name yok" % rel)
+        elif ogsite.group(1) != "Yamalık":
+            problems.append("%s: og:site_name 'Yamalık' değil (%s)" % (rel, ogsite.group(1)))
+        if not icon:
+            problems.append("%s: favicon bağlantısı yok" % rel)
+
+    for title, paths in titles.items():
+        if len(paths) > 1:
+            problems.append("Aynı title: %s -> %s" % (title, ", ".join(paths)))
+    for desc, paths in descs.items():
+        if len(paths) > 1:
+            problems.append("Aynı açıklama: %s -> %s" % (desc[:50], ", ".join(paths)))
+
+    # Ana sayfadaki WebSite yapısal verisi
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    block = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    if not block:
+        problems.append("ana sayfa: JSON-LD yok")
+    else:
+        try:
+            data = json.loads(block.group(1))
+        except ValueError as exc:
+            problems.append("ana sayfa: JSON-LD çözülemedi (%s)" % exc)
+            data = {}
+        graph = data.get("@graph") or [data]
+        site_node = next((n for n in graph if n.get("@type") == "WebSite"), None)
+        if not site_node:
+            problems.append("ana sayfa: JSON-LD içinde WebSite yok")
+        elif site_node.get("name") != "Yamalık":
+            problems.append("ana sayfa: JSON-LD WebSite adı 'Yamalık' değil")
+
+
 def run(shots=None, update_baseline=False):
     problems = []
+    check_seo(problems)
     base_problems = check_baseline(update=update_baseline)
     problems.extend(base_problems)
     if shots:
