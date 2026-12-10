@@ -1021,3 +1021,31 @@ Değişen dosyalar: `dizin-olustur.ps1`, `varliklar/bilesenler.css`,
 `tests/ekran/adim36/`.
 Test sonucu: Tüm kontroller geçti.
 
+## Adım 37 — Blog, kurulum, hakkında ve destek sayfalarını yeni tasarıma uydur
+
+Yapılan iş: Dört statik sayfanın sayfa yolu (breadcrumb) ve başlık düzeni
+mağaza/oyun/blog sayfalarıyla aynı kalıba getirildi.
+
+- `kurulum.html` ve `hakkinda.html`: sayfa başlığının üstüne
+  "Mağaza › Kurulum" ve "Mağaza › Hakkında" kırıntısı eklendi; `.page-head`
+  düzeni korundu.
+- `destek.html`: kırıntı `Anasayfa > Destek` (özel ayırıcı karakter, farklı
+  yazı boyutu) yerine diğer sayfalarla aynı `Mağaza / Destek` biçimine
+  getirildi. `dizin-olustur.ps1` içindeki üretici (satır ~1709) da aynı
+  biçime güncellendi; üretim sonrası sayfa birebir aynı kalıyor.
+- `varliklar/destek-ek.css`: artık kullanılmayan `.destek-breadcrumb`
+  kuralları sadeleştirildi; yalnızca `.destek-page .breadcrumb
+  [aria-current="page"]` kalınlığı kaldı, geri kalan görünüm ortak
+  `.breadcrumb` bileşeninden geliyor.
+
+Doğrulama:
+
+- Dört sayfa 360/768/1440 px'te gözden geçirildi; kırıntı, başlık, panel
+  ve düğme stilleri diğer sayfalarla tutarlı; yatay taşma yok.
+- Kontrol betiği geçti (27 sayfa, 360/768/1440 px).
+
+Değişen dosyalar: `kurulum.html`, `hakkinda.html`, `destek.html`,
+`dizin-olustur.ps1`, `varliklar/destek-ek.css`, `ILERLEME.md`,
+`tests/ekran/adim37/`.
+Test sonucu: Tüm kontroller geçti.
+

@@ -1706,9 +1706,9 @@ if ($destekData) {
     $db = New-Object System.Text.StringBuilder
     [void]$db.AppendLine('<link rel="stylesheet" href="varliklar/destek-ek.css">')
     [void]$db.AppendLine('<main class="wrap destek-page" id="main" tabindex="-1">')
-    [void]$db.AppendLine('  <nav class="breadcrumb destek-breadcrumb" aria-label="Sayfa yolu">')
-    [void]$db.AppendLine('    <a href="index.html">Anasayfa</a>')
-    [void]$db.AppendLine('    <span class="sep" aria-hidden="true">&gt;</span>')
+    [void]$db.AppendLine('  <nav class="breadcrumb" aria-label="Sayfa yolu">')
+    [void]$db.AppendLine('    <a href="index.html">Mağaza</a>')
+    [void]$db.AppendLine('    <span class="sep">/</span>')
     [void]$db.AppendLine('    <span aria-current="page">Destek</span>')
     [void]$db.AppendLine('  </nav>')
     [void]$db.AppendLine('  <section class="destek-hero">')

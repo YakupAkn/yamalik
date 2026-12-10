@@ -4,9 +4,7 @@
 .destek-page{--d-kenar:rgba(127,127,127,.3);--d-zemin:rgba(127,127,127,.09);--d-sag:36px;--d-dik:30px}
 
 /* Kırıntı */
-.destek-breadcrumb{display:flex;align-items:center;gap:10px;padding:16px 0 0;font-size:.92rem;opacity:.9}
-.destek-breadcrumb .sep{opacity:.6}
-.destek-breadcrumb [aria-current="page"]{font-weight:600}
+.destek-page .breadcrumb [aria-current="page"]{font-weight:600}
 
 /* Başlık + arama */
 .destek-hero{text-align:center;padding:clamp(28px,6vw,72px) 0 clamp(8px,2vw,24px)}
