@@ -1091,6 +1091,22 @@
 
     addStats(main, game.istatistikler, 4);
 
+    if (Array.isArray(game.ilgiliYazilar) && game.ilgiliYazilar.length) {
+      const panel = el('section', 'panel ilgili-panel');
+      panel.appendChild(el('h2', null, 'İlgili rehberler'));
+      const list = el('ul', 'ilgili-list');
+      game.ilgiliYazilar.forEach(function (yazi) {
+        const item = el('li');
+        const link = el('a', null, yazi.baslik);
+        link.href = KOK + 'blog/' + encodeURIComponent(yazi.slug) + '/';
+        item.appendChild(link);
+        if (yazi.ozet) item.appendChild(el('span', null, yazi.ozet));
+        list.appendChild(item);
+      });
+      panel.appendChild(list);
+      main.appendChild(panel);
+    }
+
     const compat = compatibilityPanel(game);
     if (compat) main.appendChild(compat);
 

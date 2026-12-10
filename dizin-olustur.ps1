@@ -163,6 +163,51 @@ function Get-BlogTags($tags, [int]$limit) {
     return $sb.ToString()
 }
 
+# Oyun sayfası için ilgili rehber yazıları. Önce oyunun adını/slug'ını
+# etiketinde ya da metninde geçen yazılar, sonra genel kurulum/doğrulama
+# rehberleri gelir. En fazla $limit yazı döner.
+function Get-IlgiliYazilar($game, $posts, [int]$limit = 3) {
+    $ad = ([string]$game.ad).ToLowerInvariant()
+    $slug = ([string]$game.slug).ToLowerInvariant()
+    $genel = @('kurulum', 'rehber', 'doğrulama', 'sorun giderme')
+    $puanli = @()
+    foreach ($post in @($posts)) {
+        $puan = 0
+        $etiketler = @($post.etiketler | ForEach-Object { ([string]$_).ToLowerInvariant() })
+        if ($etiketler -contains $ad) { $puan += 5 }
+        $metin = (([string]$post.baslik) + ' ' + ([string]$post.ozet) + ' ' + ((@($post.icerik) | ForEach-Object { [string]$_ }) -join ' ')).ToLowerInvariant()
+        if ($ad -and $metin.Contains($ad)) { $puan += 3 }
+        elseif ($slug -and $metin.Contains($slug)) { $puan += 2 }
+        foreach ($g in $genel) {
+            if ($etiketler -contains $g) { $puan += 1 }
+        }
+        if ($puan -gt 0) {
+            $puanli += [pscustomobject]@{ post = $post; puan = $puan }
+        }
+    }
+    return @($puanli |
+        Sort-Object -Property @{ Expression = 'puan'; Descending = $true }, @{ Expression = { $_.post.tarih }; Descending = $true } |
+        Select-Object -First $limit |
+        ForEach-Object { $_.post })
+}
+
+# Blog yazısı için ilgili oyunlar: yazının etiketlerinde oyunun adı varsa
+# (ör. "Mind Scanners") ya da yazı slug'ı oyun slug'ını içeriyorsa listelenir.
+# Böylece genel rehberlerde yalnızca örnek olarak geçen oyunlar bağlanmaz.
+function Get-IlgiliOyunlar($post, $games, [int]$limit = 3) {
+    $etiketler = @($post.etiketler | ForEach-Object { ([string]$_).ToLowerInvariant() })
+    $postSlug = ([string]$post.slug).ToLowerInvariant()
+    $sonuc = @()
+    foreach ($game in @($games)) {
+        $ad = ([string]$game.ad).ToLowerInvariant()
+        $slug = ([string]$game.slug).ToLowerInvariant()
+        if (($ad -and $etiketler -contains $ad) -or ($slug -and $postSlug.Contains($slug))) {
+            $sonuc += $game
+        }
+    }
+    return @($sonuc | Select-Object -First $limit)
+}
+
 function Get-GameFaq($game) {
     $ad = [string]$game.ad
     $steps = @($game.kurulum)
@@ -305,6 +350,16 @@ function Get-GameDetailHtml($game, [string]$kok) {
             [void]$sb.AppendLine('</div>')
         }
         [void]$sb.AppendLine('        </div></section>')
+    }
+    $yazilar = @($game.ilgiliYazilar)
+    if ($yazilar.Count) {
+        [void]$sb.AppendLine('        <section class="panel ilgili-panel"><h2>İlgili rehberler</h2>')
+        [void]$sb.AppendLine('        <ul class="ilgili-list">')
+        foreach ($yazi in $yazilar) {
+            [void]$sb.AppendLine('          <li><a href="' + $kok + 'blog/' + (Html ([string]$yazi.slug)) + '/">' + (Html ([string]$yazi.baslik)) + '</a>' +
+                $(if ($yazi.ozet) { '<span>' + (Html ([string]$yazi.ozet)) + '</span>' } else { '' }) + '</li>')
+        }
+        [void]$sb.AppendLine('        </ul></section>')
     }
     if ($game.uyumluluk) {
         [void]$sb.AppendLine('        <section class="panel compat-panel"><h2>Sürüm Uyumluluğu</h2><dl class="info-list">')
@@ -1189,6 +1244,19 @@ if (Test-Path $blogDir) {
 }
 $posts = @($posts | Sort-Object -Property tarih -Descending)
 
+# Her oyuna ilgili rehber yazılarını iliştir; hem statik HTML hem site.js
+# aynı listeyi kullanır.
+foreach ($g in $games) {
+    $ilgili = @(Get-IlgiliYazilar $g $posts | ForEach-Object {
+        [pscustomobject]@{
+            slug   = [string]$_.slug
+            baslik = [string]$_.baslik
+            ozet   = [string]$_.ozet
+        }
+    })
+    $g | Add-Member -NotePropertyName ilgiliYazilar -NotePropertyValue $ilgili -Force
+}
+
 # ---------------------------------------------------------------------------
 # Pass 3: destek SSS + blog kayıtlarını arama dizinine ekle
 # ---------------------------------------------------------------------------
@@ -1443,6 +1511,11 @@ $downloadBody = @'
 
 $blogListBody = @'
 <main class="wrap" id="main" tabindex="-1">
+  <nav class="breadcrumb" aria-label="Sayfa yolu">
+    <a href="../index.html">Mağaza</a>
+    <span class="sep">/</span>
+    <span>Blog</span>
+  </nav>
   <div class="page-head">
     <h1>Blog</h1>
     <p>Türkçe yama sürüm notları, kurulum rehberleri ve site haberleri.</p>
@@ -1450,19 +1523,6 @@ $blogListBody = @'
   <div class="blog-grid" id="blog-list">
     <div class="skeleton"></div>
   </div>
-</main>
-'@
-
-$blogPostBody = @'
-<main class="wrap" id="main" tabindex="-1">
-  <nav class="breadcrumb" aria-label="Sayfa yolu">
-    <a id="yazi-crumb-blog" href="#">Blog</a>
-    <span class="sep">/</span>
-    <span id="yazi-crumb">Yazı</span>
-  </nav>
-  <article class="blog-post" id="blog-root">
-    <div class="skeleton"></div>
-  </article>
 </main>
 '@
 
@@ -1559,6 +1619,8 @@ foreach ($post in $posts) {
     $article = New-Object System.Text.StringBuilder
     [void]$article.AppendLine('<main class="wrap" id="main" tabindex="-1">')
     [void]$article.AppendLine('  <nav class="breadcrumb" aria-label="Sayfa yolu">')
+    [void]$article.AppendLine('    <a href="' + $kok + 'index.html">Mağaza</a>')
+    [void]$article.AppendLine('    <span class="sep">/</span>')
     [void]$article.AppendLine('    <a href="' + $kok + 'blog/">Blog</a>')
     [void]$article.AppendLine('    <span class="sep">/</span>')
     [void]$article.AppendLine('    <span>' + (Html $post.baslik) + '</span>')
@@ -1596,6 +1658,17 @@ foreach ($post in $posts) {
         [void]$article.AppendLine('      <ul>')
         foreach ($item in $related) {
             [void]$article.AppendLine('        <li><a href="' + $kok + 'blog/' + (Html ([string]$item.post.slug)) + '/">' + (Html $item.post.baslik) + '</a></li>')
+        }
+        [void]$article.AppendLine('      </ul>')
+        [void]$article.AppendLine('    </nav>')
+    }
+    $ilgiliOyunlar = @(Get-IlgiliOyunlar $post $games)
+    if ($ilgiliOyunlar.Count) {
+        [void]$article.AppendLine('    <nav class="blog-ilgili" aria-label="İlgili oyunlar">')
+        [void]$article.AppendLine('      <h2>İlgili oyunlar</h2>')
+        [void]$article.AppendLine('      <ul>')
+        foreach ($oyun in $ilgiliOyunlar) {
+            [void]$article.AppendLine('        <li><a href="' + $kok + 'oyun/' + (Html ([string]$oyun.slug)) + '/">' + (Html ([string]$oyun.ad)) + ' Türkçe Yama</a></li>')
         }
         [void]$article.AppendLine('      </ul>')
         [void]$article.AppendLine('    </nav>')

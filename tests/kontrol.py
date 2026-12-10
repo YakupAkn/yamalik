@@ -15,6 +15,7 @@ Kontroller:
 """
 
 import argparse
+import html as html_module
 import json
 import os
 import re
@@ -1122,6 +1123,95 @@ def check_search(browser, problems):
         page.close()
 
 
+def _jsonld_nodes(metin):
+    """Sayfadaki tüm JSON-LD düğümlerini düz liste olarak döndürür."""
+    dugumler = []
+    for blok in re.findall(r'<script type="application/ld\+json">(.*?)</script>', metin, re.S):
+        try:
+            veri = json.loads(blok)
+        except ValueError:
+            continue
+        if isinstance(veri, dict) and "@graph" in veri:
+            dugumler.extend(veri["@graph"])
+        elif isinstance(veri, list):
+            dugumler.extend(veri)
+        else:
+            dugumler.append(veri)
+    return dugumler
+
+
+def _duz(metin):
+    return re.sub(r"\s+", " ", (metin or "")).strip()
+
+
+def check_related(problems):
+    """Breadcrumb yapılandırılmış verisi ve ilgili yazı/oyun bağlantıları."""
+    hedefler = []
+    hedefler.extend(sorted((ROOT / "oyun").glob("*/index.html")))
+    hedefler.extend(path for path in sorted((ROOT / "blog").glob("*/index.html")))
+    hedefler.append(ROOT / "blog" / "index.html")
+
+    for path in hedefler:
+        rel = path.relative_to(ROOT).as_posix()
+        metin = path.read_text(encoding="utf-8")
+        crumblar = [n for n in _jsonld_nodes(metin) if n.get("@type") == "BreadcrumbList"]
+        if len(crumblar) != 1:
+            problems.append("%s: tam bir BreadcrumbList yok (%d)" % (rel, len(crumblar)))
+            continue
+        maddeler = crumblar[0].get("itemListElement") or []
+        konumlar = [int(m.get("position", 0)) for m in maddeler]
+        if konumlar != list(range(1, len(maddeler) + 1)):
+            problems.append("%s: breadcrumb position sırası bozuk (%s)" % (rel, konumlar))
+
+        canonical = re.search(r'<link rel="canonical" href="([^"]+)"', metin)
+        if canonical and maddeler:
+            son = str(maddeler[-1].get("item") or "")
+            if son and son.rstrip("/") != canonical.group(1).rstrip("/"):
+                problems.append("%s: breadcrumb son öğesi canonical ile aynı değil" % rel)
+
+        # Görünen kırıntı ile yapılandırılmış veri adları eşleşmeli.
+        gorunen = re.search(r'<nav class="breadcrumb"[^>]*>(.*?)</nav>', metin, re.S)
+        if not gorunen:
+            problems.append("%s: görünen sayfa yolu (breadcrumb) yok" % rel)
+        else:
+            adlar = [html_module.unescape(_duz(a)) for a in re.findall(r">([^<>]+)<", gorunen.group(1))]
+            adlar = [a for a in adlar if a and a != "/"]
+            ld_adlar = [_duz(m.get("name")) for m in maddeler]
+            if adlar != ld_adlar:
+                problems.append(
+                    "%s: görünen kırıntı %s, yapılandırılmış veri %s" % (rel, adlar, ld_adlar)
+                )
+
+        # Bağlantılar gerçek dosyaya çıkmalı, kendine dönmemeli.
+        for blok in re.findall(
+            r'<(?:nav|section) class="(?:blog-ilgili[^"]*|panel ilgili-panel)"[^>]*>(.*?)</(?:nav|section)>',
+            metin, re.S,
+        ):
+            hrefler = re.findall(r'href="([^"]+)"', blok)
+            if not hrefler:
+                problems.append("%s: ilgili bağlantı bloğu boş" % rel)
+            for href in hrefler:
+                if href.startswith(("#", "http:", "https:", "mailto:")):
+                    continue
+                hedef = (path.parent / href).resolve()
+                if hedef.is_dir():
+                    hedef = hedef / "index.html"
+                if not hedef.exists():
+                    problems.append("%s: ilgili bağlantı kırık (%s)" % (rel, href))
+                if hedef.resolve() == path.resolve():
+                    problems.append("%s: ilgili bağlantı sayfanın kendisine dönüyor" % rel)
+
+        # Her oyun sayfası en az bir rehbere, her yazı en az bir oyuna bağlanmalı.
+        if rel.startswith("oyun/"):
+            if not re.search(r'<section class="panel ilgili-panel">', metin):
+                problems.append("%s: ilgili rehber bölümü yok" % rel)
+            if not re.search(r'class="ilgili-list"', metin):
+                problems.append("%s: ilgili rehber bağlantıları yok" % rel)
+        elif rel.startswith("blog/") and rel != "blog/index.html":
+            if not re.search(r'<nav class="blog-ilgili" aria-label="İlgili yazılar">', metin):
+                problems.append("%s: ilgili yazılar bölümü yok" % rel)
+
+
 def check_seo(problems):
     """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
     site = "https://yakupakn.github.io/yamalik/"
@@ -1330,6 +1420,7 @@ def run(shots=None, update_baseline=False):
     problems = []
     check_styles(problems)
     check_images(problems)
+    check_related(problems)
     check_seo(problems)
     check_sitemap(problems)
     check_home_text(problems)

@@ -974,3 +974,50 @@ Değişen dosyalar: `varliklar/site.js`, `tests/kontrol.py`, `ILERLEME.md`,
 `tests/ekran/adim35/`.
 Test sonucu: Tüm kontroller geçti.
 
+## Adım 36 — Detay ve blog: breadcrumb verisi, ilgili yazı/oyun linkleri
+
+Yapılan iş: Oyun sayfalarına ilgili rehber yazıları, blog yazılarına ilgili
+oyun bağlantıları eklendi; breadcrumb hem görünen HTML'de hem
+`BreadcrumbList` yapılandırılmış verisinde eksiksiz ve tutarlı hâle
+getirildi.
+
+- `dizin-olustur.ps1`:
+  - `Get-IlgiliYazilar`: oyunun adı yazının etiketlerinde ya da metninde
+    geçen yazıları (5/3/2 puan), ardından kurulum/rehber/doğrulama gibi
+    genel etiketli yazıları (1 puan) öne alır, tarihle ikinci sıralama
+    yapar, en fazla 3 yazı döndürür.
+  - `Get-IlgiliOyunlar`: yalnızca yazının etiketinde oyunun adı geçiyorsa
+    veya yazı slug'ı oyun slug'ını içeriyorsa bağlar. Genel rehberlerde
+    örnek olarak anılan oyunların yanlışlıkla "ilgili" sayılmaması için
+    ilk sürümdeki metin araması daraltıldı.
+  - Oyun detayına "İlgili rehberler" paneli (başlık + özet), blog yazısına
+    "İlgili oyunlar" bloğu eklendi.
+  - Blog listesine Mağaza › Blog kırıntısı eklendi; blog yazısı kırıntısı
+    Mağaza › Blog › Yazı oldu (önceden yalnızca Blog › Yazı).
+  - Kullanılmayan `$blogPostBody` şablonu kaldırıldı (statik blog yazıları
+    bu şablonu hiç kullanmıyordu).
+- `varliklar/bilesenler.css`: `.ilgili-list` (amber sol çizgi, başlık +
+  soluk özet).
+- `tests/kontrol.py`: `check_related` eklendi. Her oyun ve blog yazısında
+  tam bir `BreadcrumbList` (position 1..n), son öğenin canonical ile
+  eşleşmesi, görünen kırıntı adlarının yapılandırılmış veriyle birebir
+  aynı olması (HTML varlıkları çözülerek), ilgili bağlantıların var olan
+  dosyaya çıkması ve sayfanın kendisine dönmemesi, her oyun sayfasında
+  ilgili rehber, her yazıda ilgili yazı bölümü olması doğrulanıyor.
+
+Doğrulama:
+
+- Mind Scanners → "Mind Scanners Türkçe yama nasıl kurulur?" + genel
+  rehberler; SCP → "SCP belgeleri v2" + güvenlik yazıları.
+- Mind Scanners kurulum ve SCP belgeleri yazıları → ilgili oyun bağlantısı;
+  genel rehberlerde yalnızca etiket/slug eşleşen oyunlar bağlanıyor.
+- Kontrol betiği geçti (27 sayfa, 360/768/1440 px; breadcrumb ve ilgili
+  bağlantı denetimi dâhil).
+- 21 tam sayfa ekran görüntüsü önce/sonra: değişiklik yok (izlenen 7 sayfa
+  oyun/blog alt sayfalarını içermiyor).
+
+Değişen dosyalar: `dizin-olustur.ps1`, `varliklar/bilesenler.css`,
+`tests/kontrol.py`, üretilen sayfalar, `ILERLEME.md`,
+`tests/ekran/adim36/`.
+Test sonucu: Tüm kontroller geçti.
+

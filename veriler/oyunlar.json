@@ -1,6 +1,6 @@
 {
     "surum":  2,
-    "guncelleme":  "2026-12-10 11:22",
+    "guncelleme":  "2026-12-10 13:42",
     "oyunlar":  [
                     {
                         "slug":  "i-have-no-mouth-and-i-must-scream",
@@ -113,7 +113,24 @@
                                             "sayfa":  "indir/i-have-no-mouth-and-i-must-scream/ihnmaims-turkce-yama/"
                                         }
                                     ],
-                        "guncelleme":  "2026-12-09"
+                        "guncelleme":  "2026-12-09",
+                        "ilgiliYazilar":  [
+                                              {
+                                                  "slug":  "turkce-yama-neden-calismiyor",
+                                                  "baslik":  "Türkçe yama neden çalışmıyor? 9 yaygın sebep ve çözümü",
+                                                  "ozet":  "Yamayı kurdun ama metinler hâlâ İngilizce, oyun açılmıyor veya karakterler bozuk mu? En sık görülen sorunları ve tek tek çözümlerini listeliyoruz."
+                                              },
+                                              {
+                                                  "slug":  "steam-dosya-dogrulama-yama",
+                                                  "baslik":  "Steam dosya bütünlüğünü doğrula Türkçe yamayı siler mi?",
+                                                  "ozet":  "Steam\u0027de \"Dosya bütünlüğünü doğrula\" yaptığında Türkçe yama neden kaybolur, oyunu nasıl eski hâline döndürürsün ve yama kaybını nasıl önlersin?"
+                                              },
+                                              {
+                                                  "slug":  "turkce-yama-nasil-kurulur",
+                                                  "baslik":  "Türkçe yama nasıl kurulur? Baştan sona kurulum rehberi",
+                                                  "ozet":  "Oyun kapalı mı, yedek aldın mı, dosyalar nereye kopyalanır? Türkçe yama kurulumunu adım adım, oyun güncellemelerinde ne olacağını da anlatarak anlatıyoruz."
+                                              }
+                                          ]
                     },
                     {
                         "slug":  "mind-scanners",
@@ -240,7 +257,24 @@
                                             "sayfa":  "indir/mind-scanners/system-sheet/"
                                         }
                                     ],
-                        "guncelleme":  "2026-12-06"
+                        "guncelleme":  "2026-12-06",
+                        "ilgiliYazilar":  [
+                                              {
+                                                  "slug":  "mind-scanners-kurulum",
+                                                  "baslik":  "Mind Scanners Türkçe yama nasıl kurulur?",
+                                                  "ozet":  "v1.0.4 uyumlu kurulum paketi iki dosyadan oluşuyor: resources.assets ve level1. Adım adım kurulum rehberi."
+                                              },
+                                              {
+                                                  "slug":  "turkce-yama-neden-calismiyor",
+                                                  "baslik":  "Türkçe yama neden çalışmıyor? 9 yaygın sebep ve çözümü",
+                                                  "ozet":  "Yamayı kurdun ama metinler hâlâ İngilizce, oyun açılmıyor veya karakterler bozuk mu? En sık görülen sorunları ve tek tek çözümlerini listeliyoruz."
+                                              },
+                                              {
+                                                  "slug":  "turkce-yama-nasil-kurulur",
+                                                  "baslik":  "Türkçe yama nasıl kurulur? Baştan sona kurulum rehberi",
+                                                  "ozet":  "Oyun kapalı mı, yedek aldın mı, dosyalar nereye kopyalanır? Türkçe yama kurulumunu adım adım, oyun güncellemelerinde ne olacağını da anlatarak anlatıyoruz."
+                                              }
+                                          ]
                     },
                     {
                         "slug":  "round-and-round-inc",
@@ -355,7 +389,24 @@
                                             "sayfa":  "indir/round-and-round-inc/round-and-round-inc-turkce-yama/"
                                         }
                                     ],
-                        "guncelleme":  "2026-12-09"
+                        "guncelleme":  "2026-12-09",
+                        "ilgiliYazilar":  [
+                                              {
+                                                  "slug":  "turkce-yama-neden-calismiyor",
+                                                  "baslik":  "Türkçe yama neden çalışmıyor? 9 yaygın sebep ve çözümü",
+                                                  "ozet":  "Yamayı kurdun ama metinler hâlâ İngilizce, oyun açılmıyor veya karakterler bozuk mu? En sık görülen sorunları ve tek tek çözümlerini listeliyoruz."
+                                              },
+                                              {
+                                                  "slug":  "steam-dosya-dogrulama-yama",
+                                                  "baslik":  "Steam dosya bütünlüğünü doğrula Türkçe yamayı siler mi?",
+                                                  "ozet":  "Steam\u0027de \"Dosya bütünlüğünü doğrula\" yaptığında Türkçe yama neden kaybolur, oyunu nasıl eski hâline döndürürsün ve yama kaybını nasıl önlersin?"
+                                              },
+                                              {
+                                                  "slug":  "turkce-yama-nasil-kurulur",
+                                                  "baslik":  "Türkçe yama nasıl kurulur? Baştan sona kurulum rehberi",
+                                                  "ozet":  "Oyun kapalı mı, yedek aldın mı, dosyalar nereye kopyalanır? Türkçe yama kurulumunu adım adım, oyun güncellemelerinde ne olacağını da anlatarak anlatıyoruz."
+                                              }
+                                          ]
                     },
                     {
                         "slug":  "scp-containment-breach",
@@ -480,7 +531,24 @@
                                             "sayfa":  "indir/scp-containment-breach/scp-turkce-gorseller-v2/"
                                         }
                                     ],
-                        "guncelleme":  "2026-12-10"
+                        "guncelleme":  "2026-12-10",
+                        "ilgiliYazilar":  [
+                                              {
+                                                  "slug":  "scp-belgeler-v2",
+                                                  "baslik":  "SCP: Containment Breach belgeleri v2 yayında",
+                                                  "ozet":  "Belge görselleri orijinal çözünürlüğe döndü. 42 görselin tamamı eksiksiz görünüyor ve dosya adlarında _tr eki yok."
+                                              },
+                                              {
+                                                  "slug":  "turkce-yama-virus-mu",
+                                                  "baslik":  "Türkçe yama virüs mü? Antivirüs uyarıları ve dosya güvenliği",
+                                                  "ozet":  "Türkçe yama indirirken antivirüs uyarısı almak normal mi? Yama dosyalarının neden şüpheli göründüğünü, gerçek riski nasıl ayırt edeceğini ve SHA-256 ile doğrulamayı anlatıyoruz."
+                                              },
+                                              {
+                                                  "slug":  "yamalik-nedir",
+                                                  "baslik":  "Yamalık nedir? Türkçe yamalar nasıl hazırlanıyor?",
+                                                  "ozet":  "Yamalık\u0027ın nasıl çalıştığını, yamaların hangi dosyaları değiştirdiğini, sürüm uyumluluğunu ve güvenlik yaklaşımını tek yazıda anlatıyoruz."
+                                              }
+                                          ]
                     }
                 ]
 }
