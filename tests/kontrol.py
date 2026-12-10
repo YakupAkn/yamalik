@@ -815,7 +815,8 @@ def check_a11y(browser, problems):
     try:
         for path in ("/", "/yamalar.html", "/oyun/scp-containment-breach/",
                      "/indir/scp-containment-breach/scp-cb-turkce-yama/",
-                     "/ara.html", "/destek.html", "/kurulum.html", "/hakkinda.html", "/blog/"):
+                     "/ara.html", "/destek.html", "/kurulum.html", "/hakkinda.html",
+                     "/blog/", "/404.html"):
             page.goto(BASE + path, wait_until="networkidle")
             page.wait_for_timeout(300)
             rapor = page.evaluate(
@@ -1008,6 +1009,53 @@ def check_reduced_motion(browser, problems):
             )
             if transform not in (None, "none"):
                 problems.append("hareket: hover yakınlaştırması kapanmadı (%s)" % transform)
+    finally:
+        page.close()
+
+
+def check_404(browser, problems):
+    """Bilinmeyen yol gerçek 404 durumu ve yardımcı 404 sayfası döndürmeli."""
+    yol = "/olmayan-sayfa-kontrol"
+    try:
+        with urllib.request.urlopen(BASE + yol, timeout=10) as yanit:
+            problems.append("404: bilinmeyen yol %s durumu döndürdü" % yanit.status)
+            govde = yanit.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as hata:
+        if hata.code != 404:
+            problems.append("404: bilinmeyen yol %s durumu döndürdü" % hata.code)
+        govde = hata.read().decode("utf-8", "replace")
+    except Exception as hata:  # noqa: BLE001 - ağ hatası da sorundur
+        problems.append("404: bilinmeyen yol isteği başarısız (%s)" % hata)
+        return
+
+    if "Bu sayfa bulunamadı" not in govde:
+        problems.append("404: sayfada 'Bu sayfa bulunamadı' başlığı yok")
+    if 'name="robots" content="noindex' not in govde:
+        problems.append("404: noindex meta etiketi yok")
+    if govde.count("<h1") != 1:
+        problems.append("404: sayfada tek h1 yok")
+
+    page = browser.new_page(viewport={"width": 360, "height": 900})
+    try:
+        page.goto(BASE + yol, wait_until="networkidle")
+        page.wait_for_timeout(600)
+        bilgi = page.evaluate(
+            """() => {
+                const kartlar = document.querySelectorAll('#nf-list .game-card');
+                return {
+                    kart: kartlar.length,
+                    arama: !!document.querySelector('.nf-search input[name="q"]'),
+                    tasma: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
+                        - document.documentElement.clientWidth
+                };
+            }"""
+        )
+        if not bilgi["arama"]:
+            problems.append("404: arama kutusu yok")
+        if bilgi["kart"] < 3:
+            problems.append("404: popüler oyun önerileri yüklenmedi (%d kart)" % bilgi["kart"])
+        if bilgi["tasma"] > 1:
+            problems.append("404: 360 px'te yatay taşma %d px" % bilgi["tasma"])
     finally:
         page.close()
 
@@ -1280,6 +1328,7 @@ def run(shots=None, update_baseline=False):
             check_download(browser, problems)
             check_gallery(browser, problems)
             check_nojs(browser, problems)
+            check_404(browser, problems)
             check_keyboard(browser, problems)
             check_a11y(browser, problems)
             check_reduced_motion(browser, problems)

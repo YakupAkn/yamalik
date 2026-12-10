@@ -909,3 +909,34 @@ Değişen dosyalar: `varliklar/sayfalar.css`, `varliklar/site.js`,
 `tests/kontrol.py`, `ILERLEME.md`, `tests/ekran/adim33/`.
 Test sonucu: Tüm kontroller geçti. Normal görünüm değişmedi.
 
+## Adım 34 — 404 sayfası
+
+Yapılan iş: 404 sayfası gözden geçirildi ve eksikleri tamamlandı; sayfa
+artık kalıcı testlerle korunuyor.
+
+- Sayfa zaten vardı (`404.html`: `noindex`, tek `h1`, arama kutusu,
+  mağaza/yamalar/kurulum düğmeleri, popüler oyun kartları, JS'siz
+  yönlendirme kutusu, yerel önizleme için yol düzeltmesi). Görsel olarak
+  temayla uyumlu olduğu doğrulandı (360/768/1440).
+- Büyük "404" filigranı tekrar eden, süs amaçlı bir metindi ve `--border`
+  rengiyle düşük kontrastlıydı. Ekran okuyucuların iki kez "404" dememesi
+  ve kontrast kuralına takılmaması için `aria-hidden="true"` yapıldı;
+  başlık bilgisini `h1` taşıyor.
+- `tests/kontrol.py`:
+  - `check_404`: bilinmeyen yola istekte gerçek **404 durum kodu**
+    döndüğünü, gövdede "Bu sayfa bulunamadı" başlığını, `noindex`
+    etiketini ve tek `h1` olduğunu; tarayıcıda arama kutusunun ve en az
+    3 popüler oyun kartının yüklendiğini, 360 px'te yatay taşma
+    olmadığını doğruluyor.
+  - `check_a11y` artık `/404.html` sayfasını da tarıyor.
+
+Doğrulama:
+
+- `/olmayan-sayfa-kontrol` → durum 404, tek `h1`, `noindex`, kartlar
+  yüklendi, taşma 0 px.
+- Kontrol betiği geçti (27 sayfa, 360/768/1440 px; 404 denetimi dâhil).
+
+Değişen dosyalar: `404.html`, `tests/kontrol.py`, `ILERLEME.md`,
+`tests/ekran/adim34/`.
+Test sonucu: Tüm kontroller geçti.
+
