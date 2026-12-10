@@ -464,3 +464,30 @@ Bilinen ve sonraki adımlara bırakılan noktalar:
 Değişen dosyalar: `ILERLEME.md`, `tests/ekran/sonra/` görüntüleri.
 
 Test sonucu: Tüm kontroller geçti (27 sayfa, 360/768/1440 px).
+
+## Adım 21 — Oyun listesi ve sayılar tek kaynaktan
+
+Yapılan iş: Ana sayfadaki açıklama ve SSS yanıtı eksik oyunu (Round and
+Round Inc.) içerecek şekilde veriden üretiliyor.
+
+- `dizin-olustur.ps1` artık oyun adlarını `veriler/oyunlar.json` içindeki
+  `oyunlar` dizisinden alıp Türkçe bağlaçla ("A, B, C ve D") birleştiriyor.
+  Bu liste üç yerde kullanılıyor: ana sayfa `description`, `og:description`
+  ve SSS yanıtı (hem görünür paragraf hem `FAQPage` yapısal verisi).
+- Önceki metin yalnızca 3 oyunu sayıyordu; artık 4 oyunun tamamı geçiyor:
+  I Have No Mouth, and I Must Scream, Mind Scanners, Round and Round Inc. ve
+  SCP: Containment Breach.
+- Sayılar zaten üretiliyordu: "4 oyun" rozeti `pill-games`, yamalar
+  sayfasındaki "4 yamalı oyun / 6 indirme paketi" sayaçları ve ana sayfa
+  yapısal verisindeki `ItemList` oyun verisinden geliyor.
+- Yeni bir oyun eklendiğinde açıklama ve SSS kendiliğinden güncellenir;
+  elle metin düzenlemek gerekmez. Betik tekrar çalıştırıldığında çıktı
+  değişmiyor (idempotent).
+- Kontrol betiğine `check_home_text` eklendi: açıklamada, görünür SSS'de ve
+  SSS yapısal verisinde veri kaynağındaki her oyun adı geçmeli.
+
+Değişen dosyalar: `dizin-olustur.ps1`, `index.html`, `tests/kontrol.py`,
+üretilen `veriler/*.json`, `feed.xml`, `ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; oyun listesi
+denetimi). Görüntüler `tests/ekran/adim21/`.

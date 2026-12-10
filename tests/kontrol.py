@@ -392,10 +392,44 @@ def check_sitemap(problems):
         problems.append("sitemap.xml: eksik sayfa (%s)" % url)
 
 
+def check_home_text(problems):
+    """Ana sayfadaki açıklama ve SSS oyun listesi veri kaynağıyla aynı olmalı."""
+    data = json.loads((ROOT / "veriler" / "oyunlar.json").read_text(encoding="utf-8"))
+    names = [g.get("ad", "") for g in data.get("oyunlar", [])]
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    desc = re.search(r'<meta name="description" content="(.*?)"', html, re.S)
+    visible = re.search(r"<p>Şu anda (.*?) için çalışmalar bulunuyor", html)
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    faq = ""
+    for block in blocks:
+        try:
+            payload = json.loads(block)
+        except ValueError:
+            continue
+        if payload.get("@type") == "FAQPage":
+            for item in payload.get("mainEntity", []):
+                if item.get("name") == "Hangi oyunlar için Türkçe yama var?":
+                    faq = item.get("acceptedAnswer", {}).get("text", "")
+    if not desc:
+        problems.append("ana sayfa: açıklama yok")
+    if not visible:
+        problems.append("ana sayfa: SSS oyun listesi bulunamadı")
+    if not faq:
+        problems.append("ana sayfa: SSS yapısal verisinde oyun listesi yok")
+    for name in names:
+        if desc and name not in desc.group(1):
+            problems.append("ana sayfa: açıklamada oyun eksik (%s)" % name)
+        if visible and name not in visible.group(1):
+            problems.append("ana sayfa: görünür SSS'de oyun eksik (%s)" % name)
+        if faq and name not in faq:
+            problems.append("ana sayfa: SSS yapısal verisinde oyun eksik (%s)" % name)
+
+
 def run(shots=None, update_baseline=False):
     problems = []
     check_seo(problems)
     check_sitemap(problems)
+    check_home_text(problems)
     base_problems = check_baseline(update=update_baseline)
     problems.extend(base_problems)
     if shots:

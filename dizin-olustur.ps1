@@ -1178,6 +1178,18 @@ $indexHtml = [IO.File]::ReadAllText($indexPath, [Text.Encoding]::UTF8)
 $indexHtml = [regex]::Replace($indexHtml, '(?s)<!--KARTLAR-START-->.*?<!--KARTLAR-END-->', "<!--KARTLAR-START-->`n" + $cardHtml + "`n<!--KARTLAR-END-->")
 $indexHtml = [regex]::Replace($indexHtml, '(<span class="pill" id="pill-games">)[^<]*(</span>)', ('${1}' + $games.Count + ' oyun${2}'))
 $indexHtml = [regex]::Replace($indexHtml, '(<span class="pill" id="pill-patches">)[^<]*(</span>)', ('${1}' + @($games | ForEach-Object { @($_.yamalar).Count } | Measure-Object -Sum).Sum + ' indirme paketi${2}'))
+
+# Oyun adları tek kaynaktan: açıklama metinleri ve SSS yanıtları buradan üretilir.
+$gameNames = @($games | ForEach-Object { [string]$_.ad } | Where-Object { $_ })
+if ($gameNames.Count -eq 0) { $gameList = 'oyunlar' }
+elseif ($gameNames.Count -eq 1) { $gameList = $gameNames[0] }
+else { $gameList = (($gameNames[0..($gameNames.Count - 2)] -join ', ') + ' ve ' + $gameNames[-1]) }
+$indexDesc = 'Yamalık, ' + $gameList + ' için ücretsiz Türkçe yamalar sunar. Kurulum rehberi, SHA-256 doğrulama ve sürüm notları.'
+$indexHtml = [regex]::Replace($indexHtml, '(<meta name="description" content=")[^"]*(">)', ('${1}' + $indexDesc + '${2}'))
+$indexHtml = [regex]::Replace($indexHtml, '(<meta property="og:description" content=")[^"]*(">)', ('${1}' + $indexDesc + '${2}'))
+$faqAnswer = 'Şu anda ' + $gameList + ' için çalışmalar bulunuyor.'
+$indexHtml = [regex]::Replace($indexHtml, '("name":"Hangi oyunlar için Türkçe yama var\?","acceptedAnswer":\{"@type":"Answer","text":")[^"]*(")', ('${1}' + $faqAnswer + '${2}'))
+$indexHtml = [regex]::Replace($indexHtml, '(<p>Şu anda )[^<]*( için çalışmalar bulunuyor\.)', ('${1}' + $gameList + '${2}'))
 Write-Utf8NoBom $indexPath $indexHtml
 
 $yamalarPath = Join-Path $root 'yamalar.html'
