@@ -1230,6 +1230,66 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
 }
 .ana-giris strong { color: var(--heading-soft); }
 .ana-giris a { color: var(--link); }
+
+/* ---------- İndir → Doğrula → Kur şeridi ---------- */
+.akis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 26px 0 6px;
+  padding: 0;
+  list-style: none;
+  counter-reset: akis;
+}
+.akis-adim {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 18px 18px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.akis-adim:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -15px;
+  width: 14px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  transform: translateY(-50%);
+}
+.akis-no {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(242, 181, 68, .14);
+  border: 1px solid var(--accent-40);
+  color: var(--accent-bright);
+  font-weight: 800;
+  font-size: var(--fs-16);
+}
+.akis-baslik {
+  margin: 4px 0 6px;
+  font-size: var(--fs-16);
+  color: var(--white);
+}
+.akis-adim p {
+  margin: 0;
+  color: var(--text-body);
+  font-size: var(--fs-14);
+  line-height: 1.55;
+}
+.akis-adim a { color: var(--link); }
+@media (max-width: 820px) {
+  .akis { grid-template-columns: 1fr; gap: 10px; }
+  .akis-adim:not(:last-child)::after { display: none; }
+}
 .sss-liste { margin: 0; }
 .sss-madde {
   border: 1px solid var(--border); border-radius: 8px;

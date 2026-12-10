@@ -255,3 +255,22 @@ ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). Tarayıcıda
 `h1` sayısı 1, üst bölüm butonları 2. Görüntüler 	ests/ekran/adim12/.
+
+## Adım 13 — İndir → Doğrula → Kur şeridi
+
+Yapılan iş: Ana sayfaya üç adımlı kurulum şeridi eklendi.
+
+- Giriş paragrafının altına `İndir → Doğrula → Kur` üç adımlı bölüm
+  geldi. Numaralı daireler, başlık ve tek cümlelik açıklama; "Kur" adımı
+  kurulum rehberine bağlanıyor.
+- Masaüstünde üç eşit sütun, adımlar arasında ince bağlantı çizgisi;
+  820 px altında tek sütuna iniyor (çizgiler kalkıyor).
+- Bölüm semantik `ol` listesi ve `aria-label` taşıyor; başlıklar `h2`
+  (sayfa tek `h1` kuralı korunuyor). Renkler mevcut palet belirteçleriyle
+  uyumlu (amber vurgu).
+- Hiçbir yeni kütüphane veya dış kaynak kullanılmadı.
+
+Değişen dosyalar: index.html, arliklar/stil.css, ILERLEME.md.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). 360 px'te
+şerit tek sütunda okunaklı. Görüntüler 	ests/ekran/adim13/.
