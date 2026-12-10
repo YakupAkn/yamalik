@@ -229,7 +229,7 @@ def check_rail(browser, problems):
 
 
 def check_nav(browser, problems):
-    """Üst menü: "Destek" bağlantısı statik HTML'de olmalı, hiçbir genişlikte kesilmemeli."""
+    """Üst menü: "Rehber" bağlantısı statik HTML'de olmalı, hiçbir genişlikte kesilmemeli."""
     for width in (360, 414, 768, 1024):
         page = browser.new_page(viewport={"width": width, "height": 800})
         for path in ("/", "/destek.html"):
@@ -238,7 +238,7 @@ def check_nav(browser, problems):
             info = page.evaluate(
                 """() => {
                     const nav = document.querySelector('.main-nav');
-                    const link = nav && nav.querySelector('a[href$="destek.html"]');
+                    const link = nav && nav.querySelector('a[href$="kurulum.html"]');
                     if (!nav) return { yok: true };
                     const kutu = link ? link.getBoundingClientRect() : null;
                     return {
@@ -254,9 +254,9 @@ def check_nav(browser, problems):
             if info.get("yok"):
                 problems.append("%s %spx: üst menü bulunamadı" % (path, width))
             elif not info["var"]:
-                problems.append("%s %spx: üst menüde statik 'Destek' bağlantısı yok" % (path, width))
+                problems.append("%s %spx: üst menüde statik 'Rehber' bağlantısı yok" % (path, width))
             elif info["kesik"] or info["disarida"]:
-                problems.append("%s %spx: üst menü taşıyor, 'Destek' kesiliyor" % (path, width))
+                problems.append("%s %spx: üst menü taşıyor, 'Rehber' kesiliyor" % (path, width))
             if not info.get("yok") and info["aramaLinki"]:
                 problems.append("%s %spx: menüde ayrıca 'Arama' bağlantısı var (arama kutusuyla tekrar)" % (path, width))
             if not info.get("yok") and info["aramaKutusu"] != 1:

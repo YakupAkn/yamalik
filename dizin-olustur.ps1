@@ -693,14 +693,14 @@ function Get-Header([string]$kok, [string]$current, [string]$anchor) {
     $items = @(
         @{ k = 'magaza';   t = 'Mağaza';   h = 'index.html' },
         @{ k = 'yamalar';  t = 'Yamalar';  h = 'yamalar.html' },
-        @{ k = 'destek';   t = 'Destek';   h = 'destek.html' },
-        @{ k = 'blog';     t = 'Blog';     h = 'blog/' },
-        @{ k = 'hakkinda'; t = 'Hakkında'; h = 'hakkinda.html' }
+        @{ k = 'rehber';   t = 'Rehber';   h = 'kurulum.html' },
+        @{ k = 'blog';     t = 'Blog';     h = 'blog/' }
     )
     $nav = New-Object System.Text.StringBuilder
     foreach ($item in $items) {
         $cur = ''
-        if ($item.k -eq $current) { $cur = ' aria-current="page"' }
+        $rehberSayfasi = ($item.k -eq 'rehber') -and (@('destek', 'kurulum') -contains $current)
+        if ($item.k -eq $current -or $rehberSayfasi) { $cur = ' aria-current="page"' }
         [void]$nav.Append("<a href=""$kok$($item.h)""$cur>$($item.t)</a>`n      ")
     }
     return @"
@@ -726,7 +726,7 @@ function Get-Footer([string]$kok) {
 <footer class="site-footer">
   <div class="wrap">
     <span>YAMALIK • Türkçe yama merkezi</span>
-    <span><a href="$($kok)kurulum.html">Kurulum</a> • <a href="$($kok)hakkinda.html">Bilgi</a> • Gayriresmî hayran çalışması</span>
+    <span><a href="$($kok)kurulum.html">Kurulum</a> • <a href="$($kok)destek.html">Destek</a> • <a href="$($kok)hakkinda.html">Bilgi</a> • Gayriresmî hayran çalışması</span>
   </div>
 </footer>
 "@
