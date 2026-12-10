@@ -1482,9 +1482,12 @@
   let sonIndirme = null;
 
   function hashPanel(patch) {
-    const panel = el('section', 'panel hash-panel');
-    panel.appendChild(el('h2', null, 'Dosya Doğrulama'));
-    panel.appendChild(el('p', null, 'İndirdiğin dosyanın bozulmadığını veya değiştirilmediğini kontrol edebilirsin. Tarayıcı SHA-256 özetini hesaplar ve sunucudaki değerle karşılaştırır. Hesaplama bilgisayarında yapılır, dosya hiçbir yere yüklenmez.'));
+    const panel = el('details', 'panel hash-panel');
+    const summary = el('summary', 'hash-ozet');
+    summary.appendChild(el('h2', null, 'Dosya Doğrulama'));
+    summary.appendChild(el('span', 'hash-ozet-not', 'SHA-256'));
+    panel.appendChild(summary);
+    panel.appendChild(el('p', 'hash-giris', 'İndirdiğin dosyanın bozulmadığını veya değiştirilmediğini kontrol edebilirsin. Tarayıcı SHA-256 özetini hesaplar ve sunucudaki değerle karşılaştırır. Hesaplama bilgisayarında yapılır, dosya hiçbir yere yüklenmez.'));
 
     if (patch.sha256) {
       const row = el('div', 'hash-row');
@@ -1650,6 +1653,18 @@
         });
       }
 
+      // Mobilde ekranın altında duran indirme çubuğu.
+      const mobilBar = document.getElementById('dl-mobil-bar');
+      const mobilButton = document.getElementById('dl-mobil-buton');
+      const mobilAd = document.getElementById('dl-mobil-ad');
+      if (mobilBar && mobilButton) {
+        if (mobilAd) mobilAd.textContent = game.ad + ' — ' + patchAd(game, patch);
+        mobilButton.disabled = false;
+        mobilButton.addEventListener('click', function () { startDownload(game, patch); });
+        mobilBar.hidden = false;
+        document.body.classList.add('dl-mobil-acik');
+      }
+
       // Tek indirme akışı: ana ve yandaki düğme aynı durumu paylaşsın.
       const durum2 = document.getElementById('dl-durum-2');
       const durum1 = document.getElementById('dl-durum');
@@ -1732,6 +1747,8 @@
     }
     if (status) status.textContent = 'İndirme başladı…';
     if (button) button.textContent = 'İndirme başladı ✓';
+    const mobilButton = document.getElementById('dl-mobil-buton');
+    if (mobilButton) mobilButton.textContent = 'İndirme başladı ✓';
 
     function tetikle(kaynak, temizle) {
       const link = document.createElement('a');

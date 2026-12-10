@@ -349,6 +349,79 @@ def check_filters(browser, problems):
             page.close()
 
 
+def check_download(browser, problems):
+    """İndirme sayfası: SHA bloğu katlanabilir, mobilde İndir her an erişilebilir."""
+    data = json.loads((ROOT / "veriler" / "oyunlar.json").read_text(encoding="utf-8"))
+    hedef = ""
+    for game in data.get("oyunlar", []):
+        yamalar = game.get("yamalar") or []
+        if yamalar:
+            hedef = "/indir/%s/%s/" % (game.get("slug"), yamalar[0].get("slug"))
+            break
+    if not hedef:
+        problems.append("indirme denetimi: veri kaynağında paket yok")
+        return
+
+    for width in (360, 1440):
+        page = browser.new_page(viewport={"width": width, "height": 800})
+        try:
+            page.goto(BASE + hedef, wait_until="networkidle")
+            page.wait_for_timeout(300)
+            etiket = "%s %spx" % (hedef, width)
+            info = page.evaluate(
+                """() => {
+                    const det = document.querySelector('.hash-panel');
+                    const bar = document.getElementById('dl-mobil-bar');
+                    const btn = document.getElementById('dl-mobil-buton');
+                    const kutu = bar ? bar.getBoundingClientRect() : null;
+                    return {
+                        etiket: det ? det.tagName : '',
+                        acik: det ? det.open : null,
+                        barVar: !!bar,
+                        barGizli: bar ? bar.hidden : true,
+                        barDisplay: bar ? getComputedStyle(bar).display : '',
+                        btnVar: !!btn,
+                        btnEtkin: btn ? !btn.disabled : false,
+                        btnMetin: btn ? btn.textContent.trim() : '',
+                        ust: kutu ? Math.round(kutu.top) : 0,
+                        alt: kutu ? Math.round(kutu.bottom) : 0,
+                        yukseklik: window.innerHeight
+                    };
+                }"""
+            )
+            if info["etiket"] != "DETAILS":
+                problems.append("%s: SHA bloğu katlanabilir (details) değil (%s)" % (etiket, info["etiket"]))
+            elif info["acik"]:
+                problems.append("%s: SHA bloğu başlangıçta açık" % etiket)
+            else:
+                page.click(".hash-ozet")
+                page.wait_for_timeout(200)
+                if not page.evaluate("document.querySelector('.hash-panel').open"):
+                    problems.append("%s: SHA bloğu başlığa tıklayınca açılmıyor" % etiket)
+                page.click(".hash-ozet")
+                page.wait_for_timeout(200)
+                if page.evaluate("document.querySelector('.hash-panel').open"):
+                    problems.append("%s: SHA bloğu ikinci tıklamada kapanmıyor" % etiket)
+
+            if not info["barVar"] or not info["btnVar"]:
+                problems.append("%s: mobil indirme çubuğu/düğmesi yok" % etiket)
+                continue
+            if width <= 760:
+                if info["barGizli"] or info["barDisplay"] != "flex":
+                    problems.append("%s: mobil indirme çubuğu görünmüyor" % etiket)
+                if not info["btnEtkin"]:
+                    problems.append("%s: mobil indirme düğmesi pasif" % etiket)
+                if "İndir" not in info["btnMetin"]:
+                    problems.append("%s: mobil indirme düğmesi metni 'İndir' değil (%s)" % (etiket, info["btnMetin"]))
+                if info["alt"] > info["yukseklik"] + 1 or info["ust"] < 0:
+                    problems.append("%s: mobil indirme çubuğu ekran dışında" % etiket)
+            else:
+                if info["barDisplay"] != "none":
+                    problems.append("%s: masaüstünde mobil indirme çubuğu görünüyor" % etiket)
+        finally:
+            page.close()
+
+
 def check_seo(problems):
     """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
     site = "https://yakupakn.github.io/yamalik/"
@@ -612,6 +685,7 @@ def run(shots=None, update_baseline=False):
             check_rail(browser, problems)
             check_nav(browser, problems)
             check_filters(browser, problems)
+            check_download(browser, problems)
             browser.close()
     finally:
         server.terminate()

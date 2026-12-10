@@ -582,3 +582,32 @@ Değişen dosyalar: `varliklar/site.js`, `varliklar/stil.css`,
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; filtre
 denetimi). Görüntüler `tests/ekran/adim24/`.
+
+## Adım 25 — Katlanabilir SHA bloğu, mobilde erişilebilir "İndir"
+
+Yapılan iş: İndirme sayfasındaki SHA-256 doğrulama paneli katlanabilir oldu;
+mobilde indirme düğmesi ekranın altında sabit bir çubukta her an erişilebilir.
+
+- Doğrulama paneli `section` yerine `<details class="panel hash-panel">`
+  oldu. Başlık `<summary>`: "Dosya Doğrulama" + "SHA-256" rozeti + dönen
+  ok işareti. Başlangıçta kapalı; böylece kurulum adımları ve dosya özeti
+  ilk bakışta görünüyor. Kopyalama, "Son indirilen dosyayı doğrula" ve
+  "Başka bir dosyayı seçerek doğrula" araçları açılınca aynı yerde duruyor.
+- `<details>` klavyeyle açılıp kapanıyor (Enter/Boşluk) ve odak halkası
+  görünüyor; `::-webkit-details-marker` gizlenip özel ok çizildi.
+- Mobil (760 px ve altı) için sayfanın altına sabit `dl-mobil-bar` eklendi:
+  solda oyun + paket adı (taşarsa üç nokta), sağda "İndir" düğmesi. Çubuk
+  üretim şablonunda boş gelir; JS veriyi yükleyince görünür ve etkinleşir,
+  `body` alt boşluğu artırılarak içerik çubuğun altında kalmıyor. Masaüstünde
+  `display: none`. "İndirme başladı" durumu üç düğmede de yazılıyor
+  (hero, aside, mobil çubuk).
+- Kontrol betiğine `check_download` eklendi (360 ve 1440 px): SHA bloğu
+  `DETAILS` mi, başlangıçta kapalı mı, iki tıklamada açılıp kapanıyor mu,
+  mobil çubuk görünür/etkin ve ekran içinde mi, masaüstünde gizli mi.
+
+Değişen dosyalar: `dizin-olustur.ps1` (indirme şablonu), `varliklar/site.js`,
+`varliklar/stil.css`, üretilen indirme sayfaları, `veriler/*.json`,
+`feed.xml`, `tests/kontrol.py`, `ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; indirme
+denetimi). Görüntüler `tests/ekran/adim25/`.
