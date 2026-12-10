@@ -46,5 +46,13 @@
     "yol": "indirler/SCP_Turkce_Gorseller_v2.zip",
     "sha256": "faf72674378e9d9e4a9b98432d8141f223c9850877b48aa8eb5234a011a01a6f",
     "sayfa": "indir/scp-containment-breach/scp-turkce-gorseller-v2/"
+  },
+  {
+    "oyun": "scp-containment-breach-multiplayer",
+    "paket": "scp-mp-turkce-yama",
+    "dosya": "SCP-MP-Turkce-Yama.zip",
+    "yol": "indirler/SCP-MP-Turkce-Yama.zip",
+    "sha256": "ab4944b821f3a26ac8b07c9e85466562324e0efcf4b8b4a6a91114847935b538",
+    "sayfa": "indir/scp-containment-breach-multiplayer/scp-mp-turkce-yama/"
   }
 ]

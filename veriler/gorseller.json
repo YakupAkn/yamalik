@@ -90,6 +90,31 @@
       "h": 1080,
       "webp": "oyunlar/scp-containment-breach/galeri/3.webp"
     },
+    "oyunlar/scp-containment-breach-multiplayer/kapak.jpg": {
+      "w": 460,
+      "h": 215,
+      "webp": "oyunlar/scp-containment-breach-multiplayer/kapak.webp"
+    },
+    "oyunlar/scp-containment-breach-multiplayer/galeri/1.jpg": {
+      "w": 1000,
+      "h": 563,
+      "webp": "oyunlar/scp-containment-breach-multiplayer/galeri/1.webp"
+    },
+    "oyunlar/scp-containment-breach-multiplayer/galeri/2.jpg": {
+      "w": 1000,
+      "h": 563,
+      "webp": "oyunlar/scp-containment-breach-multiplayer/galeri/2.webp"
+    },
+    "oyunlar/scp-containment-breach-multiplayer/galeri/3.jpg": {
+      "w": 1000,
+      "h": 562,
+      "webp": "oyunlar/scp-containment-breach-multiplayer/galeri/3.webp"
+    },
+    "oyunlar/scp-containment-breach-multiplayer/galeri/4.jpg": {
+      "w": 1000,
+      "h": 563,
+      "webp": "oyunlar/scp-containment-breach-multiplayer/galeri/4.webp"
+    },
     "blogu/diger-siteler-guvenli-mi/kapak.jpg": {
       "w": 1200,
       "h": 630,
@@ -104,6 +129,11 @@
       "w": 1200,
       "h": 630,
       "webp": "blogu/scp-belgeler-v2/kapak.webp"
+    },
+    "blogu/scp-multiplayer-turkce-yama/kapak.jpg": {
+      "w": 1200,
+      "h": 630,
+      "webp": "blogu/scp-multiplayer-turkce-yama/kapak.webp"
     },
     "blogu/sha256-ile-turkce-yama-dogrulama/kapak.jpg": {
       "w": 1200,

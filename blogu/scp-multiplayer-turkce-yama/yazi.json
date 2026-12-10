@@ -1,0 +1,14 @@
+{
+  "baslik": "SCP: Containment Breach Multiplayer Türkçe yaması yayında",
+  "tarih": "2026-12-10",
+  "ozet": "Çok oyunculu SCP deneyimi için güvenli Türkçe yama hazır: 1.470 metin ve 46 belge görseli Türkçe. Menü ve HUD İngilizce kalıyor.",
+  "etiketler": ["SCP: Containment Breach Multiplayer", "yeni yama", "duyuru", "SCP"],
+  "icerik": [
+    "SCP: Containment Breach Multiplayer artık Türkçe. Arkadaşlarınla tesisin koridorlarında hayatta kalmaya çalışırken yükleme ipuçları, başarımlar, SCP-294 içecekleri ve yükleme ekranı belgeleri Türkçe görünecek. 46 oyun içi belge sayfası da Türkçeye çevrildi.",
+    "Yama v2.1, oyunun Steam'deki 1.3.05 sürümü için hazırlandı. Toplamda 1.470 metin ve 46 belge görseli içeriyor. Metinlerin tamamı ASCII (c, g, i, o, s, u) yazımla hazırlandığı için font veya kodlama sorunu çıkarmıyor.",
+    "En önemli fark: yama oyun motoruna hiç dokunmuyor. Yalnızca serbest metin içeren INI dosyaları ve belge görselleri değiştiriliyor. Bu sayede çok oyunculu oturumlarda ve harita oluştururken çökme riski oluşmuyor. Karşılığında menü ve HUD İngilizce kalıyor; yama metin ve belge odaklı.",
+    "Kurulum oldukça basit: oyunu kapat, `SCP-MP-Turkce-Yama.zip` paketini indir ve `Turkce` klasöründeki dosyaları oyunun `Data`, `Loadingscreens` ve `GFX\\items` klasörlerine çıkar. Yamalık aracını kullanıyorsan zip'i olduğu gibi seçmen yeterli; araç `manifest.json` üzerinden dosyaları yerleştiriyor.",
+    "Paketi ve SHA-256 doğrulamasını [oyunun indirme sayfasında](@/oyun/scp-containment-breach-multiplayer/) bulabilirsin. Kurulumda takılırsan [adım adım yama kurulumu](@/blog/turkce-yama-nasil-kurulur/) ve [SHA-256 doğrulama](@/blog/sha256-ile-turkce-yama-dogrulama/) rehberleri yardımcı olur.",
+    "Not: `doc173`, `docORI` ve `docStrange` belgeleri şu an İngilizce. Oyun güncellenirse dosyaların üzerine yazılması gerekebilir; Steam dosya doğrulaması yamayı temizler."
+  ]
+}

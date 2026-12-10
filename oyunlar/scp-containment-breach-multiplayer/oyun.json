@@ -1,0 +1,106 @@
+{
+    "ad": "SCP: Containment Breach Multiplayer",
+    "etiket": "Steam • PC • Ücretsiz",
+    "kisa": "Tesisin çok oyunculu kabusunda yükleme ipuçları, başarımlar, SCP-294 menüsü ve 46 belge artık Türkçe.",
+    "gelistirici": "Fusion Creators Studio",
+    "yayinci": "Fusion Creators Studio",
+    "cikis": "2021",
+    "turler": [
+        "Korku",
+        "Hayatta Kalma",
+        "Çok Oyunculu"
+    ],
+    "aciklama": [
+        "SCP: Containment Breach Multiplayer, SCP Vakfı evreninde arkadaşlarınla birlikte bir ihlalden kaçmaya çalıştığın ücretsiz bir hayatta kalma korku oyunu. Tesisi keşfederken kapıları, eşyaları ve peşindeki SCP'leri yönetiyor; yükleme ekranlarındaki belgelerle evrenin hikâyesine dalıyorsun.",
+        "Bu Türkçe yama oyun motoruna dokunmadan yalnızca serbest metin içeren INI dosyalarını ve belge görsellerini değiştirir. Yükleme ipuçları (11), başarımlar (184), SCP-294 içecekleri (999), yükleme ekranı belgeleri (276) ve 46 oyun içi belge sayfası Türkçeye çevrildi. Menü ve HUD güvenlik nedeniyle İngilizce kalır; böylece çok oyunculu oturumlarda çökme riski oluşmaz."
+    ],
+    "ozellikler": [
+        "Yükleme ipuçları",
+        "Başarımlar",
+        "SCP-294 içecekleri",
+        "Yükleme ekranı belgeleri",
+        "46 Türkçe belge görseli",
+        "Çökme riski yok",
+        "Yalnızca INI ve görseller",
+        "Manifest destekli kurulum"
+    ],
+    "kurulum": [
+        "Oyunu tamamen kapat.",
+        "`SCP-MP-Turkce-Yama.zip` paketini indir.",
+        "`Turkce\\Data` içindeki 3 INI dosyasını oyunun `Data` klasörüne, `Turkce\\Loadingscreens\\loadingscreens.ini` dosyasını `Loadingscreens` klasörüne çıkar.",
+        "`Turkce\\GFX\\items` içindeki belge görsellerini `GFX\\items` klasörüne çıkar; var olan dosyaların üzerine yaz.",
+        "Oyunu Steam'den başlat. Yamalık aracıyla kuruyorsan zip'i olduğu gibi seç; araç `manifest.json` üzerinden dosyaları yerleştirir."
+    ],
+    "notlar": [
+        "Menü ve HUD İngilizce kalır; yama metin ve belge odaklıdır.",
+        "Tüm metinler ASCII (c, g, i, o, s, u) yazımla hazırlandı; font veya kodlama sorunu çıkmaz.",
+        "Şu an İngilizce kalan belgeler: `doc173`, `docORI`, `docStrange`. Oyunda kullanılmayanlar: `doc914`, `docAC`, `doc_arce`.",
+        "Belge görselleri orijinal boyutlarıyla aynıdır; oyun motoru, DLL veya exe dosyaları değiştirilmez.",
+        "Kaldırmak için yedekteki orijinal dosyaları geri koy; Steam üzerinden dosya doğrulamak da yamayı temizler.",
+        "Yama gayriresmî bir hayran çalışmasıdır; oyun güncellemelerinden sonra yeniden uygulanması gerekebilir."
+    ],
+    "istatistikler": [
+        {
+            "deger": "1.470",
+            "etiket": "çevrilen metin"
+        },
+        {
+            "deger": "46",
+            "etiket": "Türkçe belge görseli"
+        },
+        {
+            "deger": "4 INI",
+            "etiket": "metin dosyası"
+        },
+        {
+            "deger": "0",
+            "etiket": "değişen motor dosyası"
+        }
+    ],
+    "surum": "2.1.0",
+    "dilAyari": false,
+    "uyumluluk": {
+        "surum": "SCP: Containment Breach Multiplayer 1.3.05 (Steam)",
+        "platform": "Steam (PC, Windows)",
+        "uyari": "Menü ve HUD İngilizce kalır; yalnızca INI metinleri ve belge görselleri değişir. Oyun güncellenirse dosyaların üzerine yazılması gerekebilir.",
+        "kontrol": ""
+    },
+    "degisiklikler": [
+        {
+            "surum": "2.1.0",
+            "tarih": "2026-12-10",
+            "maddeler": [
+                "46 oyun içi belge görseli Türkçeye çevrildi.",
+                "Yükleme ipuçları, başarımlar, SCP-294 içecekleri ve yükleme ekranı belgeleri eklendi.",
+                "Paket, `manifest.json` ile Yamalık aracına uyumlu hâle getirildi."
+            ]
+        },
+        {
+            "surum": "2.0.0",
+            "tarih": "2026-12-09",
+            "maddeler": [
+                "Motor bellek yaması kaldırıldı; yalnızca INI ve belge görselleriyle çalışan güvenli sürüm hazırlandı.",
+                "Menü ve HUD İngilizce bırakılarak harita oluşturma sırasındaki çökme riski ortadan kaldırıldı."
+            ]
+        }
+    ],
+    "oneCikanYama": "SCP-MP-Turkce-Yama.zip",
+    "yamaAdlari": {
+        "SCP-MP-Turkce-Yama.zip": "Türkçe Yama (v2.1.0)"
+    },
+    "yamaAciklamalari": {
+        "SCP-MP-Turkce-Yama.zip": "1.470 metin ve 46 Türkçe belge görseli; menü ve HUD İngilizce kalır."
+    },
+    "platformlar": [
+        "PC"
+    ],
+    "destek": {
+        "arayuz": "Kısmi",
+        "altyazi": "Yok",
+        "dublaj": "Yok",
+        "fanYama": true,
+        "fanArayuz": true,
+        "fanAltyazi": false,
+        "fanDublaj": false
+    }
+}

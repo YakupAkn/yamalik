@@ -95,19 +95,21 @@ sunucu.py              yerel önizleme sunucusu
 4. Yama dosyalarını `yamalar/` altına koy (depoya girmez) ve yayınlandıktan
    sonra `hariciYamalar` içinde adres + SHA-256 ile eşle. Birden fazla paket
    varsa `yamaAdlari` / `yamaAciklamalari` ile görünen adları belirle.
-5. Görselleri WebP'ye çevir (JPEG yedek olarak kalır):
-
-   ```powershell
-   python araclar/webp-olustur.py
-   ```
-
-   Betik `veriler/gorseller.json` içine genişlik, yükseklik ve `.webp`
-   yolunu yazar; sayfalar `<picture>` ile WebP, `<img>` ile JPEG sunar.
-6. Dizini ve sayfaları yenile:
+5. Yeni oyunu dizine ekle, sonra görselleri WebP'ye çevir (JPEG yedek olarak
+   kalır), ardından dizini bir kez daha üret:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\dizin-olustur.ps1
+   python araclar/webp-olustur.py
+   powershell -ExecutionPolicy Bypass -File .\dizin-olustur.ps1
    ```
+
+   `webp-olustur.py` görsel listesini `veriler/oyunlar.json` üzerinden okur;
+   bu yüzden yeni oyunda önce dizin üretilmelidir. Betik
+   `veriler/gorseller.json` içine genişlik, yükseklik ve `.webp` yolunu
+   yazar; sayfalar `<picture>` ile WebP, `<img>` ile JPEG sunar.
+6. Kontrol betiğini çalıştır (aşağıdaki "Kontrol betiği" bölümü). Yeni oyun
+   kartı, galerisi, indirme sayfası ve bağlantıları otomatik taranır.
 
 Betik galerideki tüm görselleri ve `yamalar/` içindeki tüm dosyaları otomatik
 toplar, boyutlarını hesaplar, JSON dosyalarını ve statik sayfaları UTF-8 olarak
@@ -300,6 +302,16 @@ gh release upload <etiket> <yeni-dosya> --clobber
   görseli. Dosya adları oyuna hazırdır (`_tr` eki yoktur); görseller doğrudan
   `GFX\items` klasörüne çıkarılır. Eski `SCP_Turkce_Belgeler_Yama.zip` arşivde
   durur, sitede gösterilmez.
+
+### SCP: Containment Breach Multiplayer
+
+- `SCP-MP-Turkce-Yama.zip` — Steam'deki 1.3.05 sürümü için güvenli Türkçe yama.
+  Yalnızca serbest metin içeren INI dosyaları ve belge görselleri değiştirilir;
+  oyun motoruna, DLL'lere veya exe'ye dokunulmaz. `Turkce\Data` ve
+  `Turkce\Loadingscreens` içindeki dosyalar oyunun aynı adlı klasörlerine,
+  `Turkce\GFX\items` içindeki 46 belge görseli `GFX\items` klasörüne çıkarılır.
+  Menü ve HUD İngilizce kalır. Paket `manifest.json` sayesinde Yamalık aracıyla
+  da kurulabilir; ayrıntılar zip içindeki `OKU-BENI.txt` dosyasında.
 
 ### Mind Scanners
 

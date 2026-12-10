@@ -219,9 +219,10 @@ function Get-GameFaq($game) {
     if ($game.uyumluluk -and $game.uyumluluk.uyari) { $uyari = [string]$game.uyumluluk.uyari }
 
     $faq = New-Object System.Collections.ArrayList
+    $dilAdimi = if ($game.dilAyari -eq $false) { '' } else { ' Ardından oyunun dil ayarını Türkçe yap.' }
     [void]$faq.Add([pscustomobject]@{
         soru = "$ad Türkçe yama nasıl kurulur?"
-        cevap = "Kurulum adımları: $stepText Ardından oyunun dil ayarını Türkçe yap. Ayrıntılı anlatım kurulum rehberinde."
+        cevap = "Kurulum adımları: $stepText$dilAdimi Ayrıntılı anlatım kurulum rehberinde."
     })
     if ($uyum) {
         [void]$faq.Add([pscustomobject]@{
@@ -1199,6 +1200,7 @@ foreach ($dir in (Get-ChildItem $gamesDir -Directory | Sort-Object Name)) {
         notlar        = @($meta.notlar)
         istatistikler = @($meta.istatistikler)
         surum         = if ($meta.surum) { [string]$meta.surum } else { '' }
+        dilAyari      = if ($meta.dilAyari -ne $null) { [bool]$meta.dilAyari } else { $true }
         uyumluluk     = $meta.uyumluluk
         degisiklikler = @($meta.degisiklikler)
         yamalar       = @($patches)
