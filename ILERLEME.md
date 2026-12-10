@@ -324,3 +324,31 @@ sitemap.xml, ILERLEME.md.
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). 1440 px'te
 kaydırma sırasında indirme grubu `top: 82px`'te sabit kalıyor; 360 px'te
 `position: static`. Görüntüler 	ests/ekran/adim15/.
+
+## Adım 16 — İndirme sayfası sağ sütunu
+
+Yapılan iş: İndirme sayfasının boş duran sağ sütunu dosya özetiyle
+dolduruldu ve "İndir" düğmesi en belirgin eylem oldu.
+
+- Sağ sütundaki "Dosya Bilgisi" paneli "Dosya Özeti" oldu ve yeni alanlar
+  kazandı: dosya adı, boyut, tür, kaynak (GitHub Releases / yerel), sürüm,
+  platform, güncelleme tarihi, doğrulama ve kısaltılmış SHA-256.
+  Altında "SHA-256 aracıyla doğrula" ipucu var.
+- Panelin içine ikinci bir `İndir` düğmesi eklendi; ikisi aynı indirme
+  akışını tetikliyor ve durum metni birbirine yansıyor. Böylece sayfa
+  aşağı kaydırıldığında da indirme hep erişilebilir.
+- İndirme düğmeleri indirme simgesi (SVG) taşıyor, genişliği ve vurgusu
+  artırıldı; masaüstünde sağ sütun yapışkan (`top: 82px`), 960 px altında
+  sabitlik kapanıyor. 360 px'te düğme tam genişlikte kalıyor.
+- "Dosya Doğrulama" paneli (SHA-256 aracı) önceki adımda planlanan yere,
+  kurulum adımlarının hemen altına yerleşmiş durumda; bu adımda yalnızca
+  sağ sütun ve indirme eylemi değişti.
+
+Değişen dosyalar: dizin-olustur.ps1, arliklar/site.js,
+arliklar/stil.css, üretilen indirme sayfaları, eriler/*.json,
+eed.xml, sitemap.xml, ILERLEME.md.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). 1440 px'te
+kaydırma sırasında sağ sütun `top: 82px`'te sabit; 360 px'te
+`position: static` ve düğme 290 px genişlikte görünür. Görüntüler
+	ests/ekran/adim16/.

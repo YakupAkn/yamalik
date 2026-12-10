@@ -1565,14 +1565,38 @@
 
       const fileList = document.getElementById('dl-dosya');
       if (fileList) {
+        const sha = String(patch.sha256 || '');
         factList(fileList, [
           ['Dosya', patch.dosya],
           ['Boyut', patch.boyut],
-          ['Sürüm', game.surum ? 'v' + game.surum : ''],
           ['Tür', (patch.uzanti || '').toUpperCase()],
           ['Kaynak', patch.harici ? 'GitHub Releases' : 'Yerel sunucu'],
-          ['Doğrulama', patch.dogrulama === 'ok' ? (patch.dogrulamaT || 'ok') : '']
+          ['Sürüm', game.surum ? 'v' + game.surum : ''],
+          ['Platform', game.etiket],
+          ['Güncelleme', patch.tarih || game.guncelleme],
+          ['Doğrulama', patch.dogrulama === 'ok' ? (patch.dogrulamaT || 'SHA-256 doğrulandı') : ''],
+          ['SHA-256', sha ? sha.slice(0, 16).toUpperCase() + '…' : '']
         ]);
+      }
+
+      // Sağ sütundaki ikinci indirme düğmesi (sayfa boyunca erişilebilir).
+      const asideButton = document.getElementById('dl-buton-2');
+      if (asideButton) {
+        asideButton.disabled = false;
+        asideButton.addEventListener('click', function () {
+          const status2 = document.getElementById('dl-durum-2');
+          if (status2) status2.textContent = 'İndirme başlatılıyor…';
+          startDownload(game, patch);
+        });
+      }
+
+      // Tek indirme akışı: ana ve yandaki düğme aynı durumu paylaşsın.
+      const durum2 = document.getElementById('dl-durum-2');
+      const durum1 = document.getElementById('dl-durum');
+      if (durum1 && durum2 && 'MutationObserver' in window) {
+        new MutationObserver(function () {
+          durum2.textContent = durum1.textContent;
+        }).observe(durum1, { childList: true, characterData: true, subtree: true });
       }
 
       // Full SHA-256 + in-browser verification tool.

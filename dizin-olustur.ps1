@@ -1265,7 +1265,10 @@ $downloadBody = @'
     <p class="dl-alt" id="dl-alt"></p>
     <div class="dl-facts" id="dl-facts"></div>
     <div class="dl-action">
-      <button class="btn btn-primary btn-lg" id="dl-buton" type="button" disabled>İndir</button>
+      <button class="btn btn-primary btn-lg" id="dl-buton" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        İndir
+      </button>
       <span class="dl-durum" id="dl-durum" role="status" aria-live="polite"></span>
     </div>
     <p class="dl-token" id="dl-token" hidden></p>
@@ -1293,9 +1296,17 @@ $downloadBody = @'
       <p class="dl-geri"><a id="dl-geri" href="#">← Oyun sayfasına dön</a></p>
     </div>
     <aside class="dl-aside">
-      <section class="panel">
-        <h2>Dosya Bilgisi</h2>
+      <section class="panel dl-ozet">
+        <h2>Dosya Özeti</h2>
         <dl class="info-list" id="dl-dosya"></dl>
+        <p class="dl-ozet-ipucu">İndirdikten sonra dosyayı sayfadaki SHA-256 aracıyla doğrulayabilirsin.</p>
+        <div class="dl-ozet-eylem">
+          <button class="btn btn-primary btn-lg" id="dl-buton-2" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            İndir
+          </button>
+          <span class="dl-durum" id="dl-durum-2" role="status" aria-live="polite"></span>
+        </div>
       </section>
       <div class="legal-note">
         <strong>Yasal not</strong> Bu indirme oyunun tam sürümünü içermez; yalnızca yama dosyasını içerir. Oyunu ayrıca satın almanız gerekir.
