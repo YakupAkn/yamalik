@@ -1301,6 +1301,7 @@ $downloadBody = @'
       </button>
       <span class="dl-durum" id="dl-durum" role="status" aria-live="polite"></span>
     </div>
+    <!--DL-NOSCRIPT-->
     <p class="dl-token" id="dl-token" hidden></p>
     <p class="dl-note" id="dl-not"></p>
   </div>
@@ -1412,6 +1413,8 @@ foreach ($game in $games) {
         $pcontent = $pcontent.Replace('<p class="dl-geri"><a id="dl-geri" href="#">← Oyun sayfasına dön</a></p>', '<p class="dl-geri"><a id="dl-geri" href="' + $kok + 'oyun/' + (Html ([string]$game.slug)) + '/">← ' + (Html ([string]$game.ad)) + ' sayfasına dön</a></p>')
         $pcontent = $pcontent.Replace('<button class="btn btn-primary btn-lg" id="dl-buton" type="button" disabled>İndir</button>', '<button class="btn btn-primary btn-lg" id="dl-buton" type="button" disabled>İndir</button>')
         $static = Get-DownloadStatic $game $patch $kok
+        $noscript = '<noscript><div class="js-fallback"><p>JavaScript kapalıyken indirme düğmesi çalışmaz; dosyayı doğrudan aşağıdaki bağlantıdan indirebilirsin.</p><div class="js-fallback-links"><a class="btn btn-primary btn-sm" href="' + $kok + (Html (SafeHref ([string]$patch.yol) '')) + '" download>Dosyayı indir</a></div></div></noscript>'
+        $pcontent = $pcontent.Replace('<!--DL-NOSCRIPT-->', $noscript)
         $pcontent = $pcontent.Replace('<div class="dl-facts" id="dl-facts"></div>', '<div class="dl-facts" id="dl-facts">' + "`n" + $static.Hero + '</div>')
         $pcontent = $pcontent.Replace('<ol class="steps" id="dl-adimlar"></ol>', '<ol class="steps" id="dl-adimlar">' + "`n" + $static.Steps + '</ol>')
         $pcontent = $pcontent.Replace('<section class="panel" id="dl-notlar-panel" hidden>', '<section class="panel" id="dl-notlar-panel">')

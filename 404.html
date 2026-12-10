@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,16 +12,18 @@
 <link rel="icon" href="/yamalik/varliklar/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/yamalik/varliklar/apple-touch-icon.png">
 <link rel="manifest" href="/yamalik/manifest.webmanifest">
+<link rel="stylesheet" href="/yamalik/varliklar/stil.css" data-kok-css>
 <script>
   // GitHub Pages serves this file for any missing path under /yamalik/,
   // while local previews run from the site root. Detect the prefix once.
   (function () {
     var kok = location.pathname.indexOf('/yamalik/') === 0 ? '/yamalik/' : '/';
     window.__YAMALIK_KOK = kok;
-    document.write(
-      '<link rel="stylesheet" href="' + kok + 'varliklar/stil.css">' +
-      '<script src="' + kok + 'varliklar/site.js" defer><\/script>'
-    );
+    if (kok !== '/yamalik/') {
+      var css = document.querySelector('link[data-kok-css]');
+      if (css) css.href = kok + 'varliklar/stil.css';
+    }
+    document.write('<script src="' + kok + 'varliklar/site.js" defer><\/script>');
   })();
 </script>
 </head>
@@ -67,10 +69,16 @@
     <h2>Popüler oyunlar</h2>
     <div class="line"></div>
   </div>
-  <div class="card-grid" id="nf-list">
-    <div class="skeleton"></div>
-    <div class="skeleton"></div>
-  </div>
+  <div class="card-grid" id="nf-list"></div>
+  <noscript>
+    <div class="js-fallback">
+      <p>JavaScript kapalıyken öneriler yüklenemiyor. Tüm oyunlara ve yamalara yukarıdaki bağlantılardan ulaşabilirsin.</p>
+      <div class="js-fallback-links">
+        <a href="/yamalik/index.html">Tüm oyunlar</a>
+        <a href="/yamalik/yamalar.html">Tüm yamalar</a>
+      </div>
+    </div>
+  </noscript>
 </main>
 
 <script>

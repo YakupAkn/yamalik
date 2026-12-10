@@ -497,6 +497,109 @@ def check_gallery(browser, problems):
         page.close()
 
 
+def check_nojs(browser, problems):
+    """JavaScript kapalıyken de oyun adları, açıklamalar ve indirme bağlantıları görünmeli."""
+    data = json.loads((ROOT / "veriler" / "oyunlar.json").read_text(encoding="utf-8"))
+    oyunlar = data.get("oyunlar", [])
+    if not oyunlar:
+        problems.append("JS'siz denetim: veri kaynağında oyun yok")
+        return
+
+    ctx = browser.new_context(java_script_enabled=False, viewport={"width": 1280, "height": 900})
+    page = ctx.new_page()
+    try:
+        def bak(path):
+            page.goto(BASE + path, wait_until="load")
+            page.wait_for_timeout(120)
+            return page.evaluate(
+                """() => ({
+                    metin: (document.body.innerText || '').replace(/\\s+/g, ' '),
+                    linkler: Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href')),
+                    skeletonGorunur: Array.from(document.querySelectorAll('.skeleton'))
+                        .some(el => getComputedStyle(el).display !== 'none')
+                })"""
+            )
+
+        ana = bak("/")
+        for game in oyunlar:
+            ad = str(game.get("ad") or "")
+            if ad not in ana["metin"]:
+                problems.append("JS'siz ana sayfa: '%s' adı görünmüyor" % ad)
+            hedef = "oyun/%s/" % game.get("slug")
+            if not any(hedef in (link or "") for link in ana["linkler"]):
+                problems.append("JS'siz ana sayfa: '%s' sayfasına bağlantı yok" % ad)
+            kisa = str(game.get("kisa") or "")
+            if kisa and kisa[:40] not in ana["metin"]:
+                problems.append("JS'siz ana sayfa: '%s' açıklaması görünmüyor" % ad)
+
+        yamalar = bak("/yamalar.html")
+        for game in oyunlar:
+            for patch in game.get("yamalar", []):
+                dosya = str(patch.get("dosya") or "")
+                if dosya and dosya not in yamalar["metin"]:
+                    problems.append("JS'siz yamalar sayfası: '%s' paketi görünmüyor" % dosya)
+                hedef = "indir/%s/%s/" % (game.get("slug"), patch.get("slug"))
+                if not any(hedef in (link or "") for link in yamalar["linkler"]):
+                    problems.append("JS'siz yamalar sayfası: '%s' indirme sayfasına bağlantı yok" % dosya)
+
+        for game in oyunlar:
+            slug = str(game.get("slug") or "")
+            detay = bak("/oyun/%s/" % slug)
+            if str(game.get("ad") or "") not in detay["metin"]:
+                problems.append("JS'siz oyun sayfası %s: oyun adı yok" % slug)
+            aciklama = " ".join(game.get("aciklama") or [])
+            if aciklama and aciklama[:60] not in detay["metin"]:
+                problems.append("JS'siz oyun sayfası %s: açıklama yok" % slug)
+            for patch in game.get("yamalar", []):
+                hedef = "indir/%s/%s" % (slug, patch.get("slug"))
+                if not any(hedef in (link or "") for link in detay["linkler"]):
+                    problems.append(
+                        "JS'siz oyun sayfası %s: '%s' indirme bağlantısı yok" % (slug, patch.get("slug"))
+                    )
+            if detay["skeletonGorunur"]:
+                problems.append("JS'siz oyun sayfası %s: iskelet yükleniyor olarak kaldı" % slug)
+
+        for game in oyunlar:
+            for patch in game.get("yamalar", []):
+                sayfa = bak("/indir/%s/%s/" % (game.get("slug"), patch.get("slug")))
+                yol = str(patch.get("yol") or "")
+                if yol and not any(yol in (link or "") for link in sayfa["linkler"]):
+                    problems.append(
+                        "JS'siz indirme sayfası %s/%s: doğrudan dosya bağlantısı yok"
+                        % (game.get("slug"), patch.get("slug"))
+                    )
+                adim = (game.get("kurulum") or [""])[0].replace("`", "")
+                metin = sayfa["metin"].replace("`", "")
+                if adim and adim[:30] not in metin:
+                    problems.append(
+                        "JS'siz indirme sayfası %s/%s: kurulum adımları yok"
+                        % (game.get("slug"), patch.get("slug"))
+                    )
+
+        for path in ("/ara.html", "/404.html"):
+            sayfa = bak(path)
+            if "js-fallback" not in page.content():
+                problems.append("%s: JavaScript kapalıyken yönlendirme kutusu yok" % path)
+            if sayfa["skeletonGorunur"]:
+                problems.append("%s: JavaScript kapalıyken iskelet görünüyor" % path)
+            if not any("yamalar.html" in (link or "") for link in sayfa["linkler"]):
+                problems.append("%s: JavaScript kapalıyken yamalar bağlantısı yok" % path)
+
+        # JS açıkken no-js sınıfı kalkmalı (iskeletler normal çalışsın).
+        ctx2 = browser.new_context(viewport={"width": 1280, "height": 900})
+        p2 = ctx2.new_page()
+        try:
+            p2.goto(BASE + "/", wait_until="networkidle")
+            if p2.evaluate("document.documentElement.classList.contains('no-js')"):
+                problems.append("JS açıkken html üzerinde 'no-js' sınıfı kaldı")
+        finally:
+            p2.close()
+            ctx2.close()
+    finally:
+        page.close()
+        ctx.close()
+
+
 def check_seo(problems):
     """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
     site = "https://yakupakn.github.io/yamalik/"
@@ -762,6 +865,7 @@ def run(shots=None, update_baseline=False):
             check_filters(browser, problems)
             check_download(browser, problems)
             check_gallery(browser, problems)
+            check_nojs(browser, problems)
             browser.close()
     finally:
         server.terminate()

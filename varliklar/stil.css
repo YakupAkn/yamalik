@@ -1624,6 +1624,40 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
 .hash-pick-detay summary:hover { color: var(--text-soft-6); }
 .hash-pick-detay .hash-pick { margin-top: 10px; }
 
+/* ---------- JavaScript kapalıyken ---------- */
+.no-js .skeleton { display: none; }
+.js-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 16px 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+}
+.js-fallback p { margin: 0; color: var(--text-body); font-size: var(--fs-14); }
+.js-fallback .js-fallback-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.js-fallback a { color: var(--accent); font-weight: 700; }
+.js-fallback a.btn { color: var(--on-accent); }
+/* JS yokken yatay sıra yerine alt alta ızgara: tüm kartlar görünür. */
+.no-js .card-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  overflow: visible;
+  cursor: auto;
+  padding-bottom: 4px;
+}
+.no-js .card-rail > .game-card { flex: none; }
+.no-js .rail-nav { display: none; }
+.no-js .card-rail:focus-visible { outline: none; }
+/* JS ile dolan boş kutular ve "kaydır" ipucu JS'siz gösterilmez. */
+.no-js .filter-bar:empty { display: none; }
+.no-js .section-head .hint { display: none; }
+.no-js #result-meta,
+.no-js .search-tipleri { display: none; }
+
 /* ---------- 404 ---------- */
 .notfound {
   text-align: center;

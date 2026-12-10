@@ -8,6 +8,7 @@
  */
 (function () {
   const KOK = document.body.dataset.kok || '';
+  document.documentElement.classList.remove('no-js');
   let KOK_OVERRIDE = null;
   function kok() { return KOK_OVERRIDE === null ? KOK : KOK_OVERRIDE; }
   const DATA_URL = KOK + 'veriler/oyunlar.json';

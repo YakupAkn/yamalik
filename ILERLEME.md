@@ -640,3 +640,44 @@ Değişen dosyalar: `varliklar/stil.css`, `varliklar/site.js`,
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; galeri
 denetimi). Görüntüler `tests/ekran/adim26/`.
+
+## Adım 27 — JavaScript kapalıyken içerik görünür
+
+Yapılan iş: Site JavaScript olmadan da oyun adlarını, açıklamaları ve
+indirme bağlantılarını gösteriyor; JS'siz çalışan bir test eklendi.
+
+- Tüm sayfaların `<html>` etiketine `class="no-js"` eklendi (28 dosya +
+  şablon). `site.js` çalışır çalışmaz sınıfı kaldırıyor, böylece normal
+  ziyaretçide hiçbir görünüm değişmiyor.
+- JS'siz ana sayfada yatay kart sırası alt alta ızgaraya dönüşüyor
+  (`.no-js .card-rail`), oklar ve "kaydırarak gezin" ipucu gizleniyor.
+  Böylece dört oyunun hepsi, kapağı, tür etiketi, açıklaması, fiyatı ve
+  "Detay"/"İndir" düğmeleriyle görünüyor; kartlar zaten üretici tarafından
+  statik basılıyor.
+- Boş kalan JS kutuları JS'siz gizlendi: `filter-bar`, arama sonucu sayacı,
+  sonuç türü düğmeleri ve iskelet kutular.
+- `ara.html`: "Arama JavaScript gerektiriyor" açıklaması ve Tüm oyunlar /
+  Tüm yamalar / Kurulum / Destek bağlantıları içeren `noscript` kutusu.
+  `404.html`: öneri listesi artık boş geliyor (iskelet yok), `noscript`
+  kutusunda mağaza ve yamalar bağlantıları var. 404'ün stil dosyası
+  `document.write` yerine normal `<link>` ile yükleniyor; yerel önizlemede
+  yol düzeltmesi JS ile yapılıyor, böylece CSS JS'siz de geliyor.
+- İndirme sayfaları: JS'siz "İndir" düğmesinin çalışmadığını söyleyen ve
+  dosyayı doğrudan veren `noscript` bağlantısı eklendi (`download`
+  özniteliğiyle). Kurulum adımları, notlar, dosya özeti ve uyumluluk
+  bilgisi zaten statik basılıyor.
+- Kontrol betiğine `check_nojs` eklendi: JS kapalı tarayıcıda ana sayfada
+  her oyunun adı + kısa açıklaması + oyun bağlantısı, yamalar sayfasında
+  her paketin dosya adı + indirme bağlantısı, oyun sayfalarında ad +
+  açıklama + indirme bağlantısı, indirme sayfalarında doğrudan dosya
+  bağlantısı + kurulum adımı, `ara.html`/`404.html` sayfalarında
+  yönlendirme kutusu ve iskelet olmaması doğrulanıyor. JS açıkken `no-js`
+  sınıfının kalktığı da sınanıyor.
+
+Değişen dosyalar: `varliklar/site.js`, `varliklar/stil.css`,
+`dizin-olustur.ps1`, `sablonlar/sayfa.html`, `ara.html`, `404.html`,
+tüm HTML sayfaları, `tests/kontrol.py`, `veriler/*.json`, `feed.xml`,
+`ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; JS'siz
+denetim). Görüntüler `tests/ekran/adim27/`.
