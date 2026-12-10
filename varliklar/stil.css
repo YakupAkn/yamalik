@@ -434,6 +434,24 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
   gap: 20px;
 }
 
+/* Ana sayfa: kartlar tek satırda yatay kaydırılır */
+.card-rail {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.card-rail > .game-card {
+  flex: 0 0 clamp(258px, 78vw, 340px);
+  scroll-snap-align: start;
+}
+
 .game-card {
   display: flex;
   flex-direction: column;

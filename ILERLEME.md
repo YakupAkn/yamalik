@@ -155,3 +155,25 @@ Değişen dosyalar: `dizin-olustur.ps1`, `varliklar/site.js`,
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 3 genişlik). `node --check
 varliklar/site.js` temiz. Görüntüler `tests/ekran/adim08/`.
+
+## Adım 09 — Yatay kaydırmalı oyun sırası
+
+Yapılan iş: Ana sayfadaki oyun kartları yatay kaydırmalı tek sıraya alındı.
+
+- #cardlist kapsayıcısına card-rail sınıfı eklendi. Kapsayıcı
+  `display: flex` + `overflow-x: auto` + `scroll-snap-type: x mandatory`
+  kullanıyor; her kart `scroll-snap-align: start` ile hizalanıyor.
+- Kart genişliği `clamp(258px, 78vw, 340px)`: 360 px'te kart ekranın
+  büyük kısmını kaplar, sağda bir sonraki kartın kenarı görünür. Kenar
+  boşlukları `scroll-padding-inline` ile hizalandı.
+- Dokunmatikte parmakla kaydırma `-webkit-overflow-scrolling: touch` ve
+  `overscroll-behavior-x: contain` ile sayfa kaydırmasına taşmadan çalışır.
+- Sıra başlığındaki ipucu "kaydırarak gezin, karta tıkla" oldu.
+- Diğer sayfalardaki (arama, 404) klasik ızgara düzeni değişmedi; yeni
+  `card-rail` yalnızca ana sayfada kullanılıyor.
+
+Değişen dosyalar: arliklar/stil.css, index.html, ILERLEME.md.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). Tarayıcıda
+ölçüm: 360 px'te kapsayıcı 332 px, içerik 1187 px (kaydırma etkin, 4 kart);
+768 px'te 728/1424; 1440 px'te 1080/1424. Görüntüler 	ests/ekran/adim09/.
