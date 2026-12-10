@@ -172,11 +172,11 @@ Yapılan iş: Ana sayfadaki oyun kartları yatay kaydırmalı tek sıraya alınd
 - Diğer sayfalardaki (arama, 404) klasik ızgara düzeni değişmedi; yeni
   `card-rail` yalnızca ana sayfada kullanılıyor.
 
-Değişen dosyalar: arliklar/stil.css, index.html, ILERLEME.md.
+Değişen dosyalar: varliklar/stil.css, index.html, ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). Tarayıcıda
 ölçüm: 360 px'te kapsayıcı 332 px, içerik 1187 px (kaydırma etkin, 4 kart);
-768 px'te 728/1424; 1440 px'te 1080/1424. Görüntüler 	ests/ekran/adim09/.
+768 px'te 728/1424; 1440 px'te 1080/1424. Görüntüler tests/ekran/adim09/.
 
 ## Adım 10 — Sıra ok butonları
 
@@ -184,7 +184,7 @@ Yapılan iş: Yatay oyun sırasına sol/sağ ok butonları eklendi.
 
 - index.html içinde sıra kapsayıcısı ail-shell oldu; ok butonları
   (ail-prev, ail-next) SVG ok ikonlarıyla bu kabuğun içinde duruyor.
-  Butonlar ria-controls="cardlist" ve anlamlı ria-label taşıyor.
+  Butonlar aria-controls="cardlist" ve anlamlı aria-label taşıyor.
 - site.js'e `initCardRail` eklendi:
   - oklar bir kart + boşluk kadar yumuşak kaydırıyor;
   - başta "önceki", sonda "sonraki" pasifleşiyor (`disabled`);
@@ -198,14 +198,14 @@ Yapılan iş: Yatay oyun sırasına sol/sağ ok butonları eklendi.
 - Ok butonları temaya uygun: yuvarlak, panel zeminli, üzerine gelince amber.
   Mobilde 36 px'e küçülüyor.
 
-Değişen dosyalar: arliklar/stil.css, arliklar/site.js, index.html,
+Değişen dosyalar: varliklar/stil.css, varliklar/site.js, index.html,
 ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px).
 Tarayıcıda ölçüm: 360 px'te kaydırma 855 px; "sonraki" bir tıkla 301 px
 kaydırıyor, sonda "sonraki" pasif, başta "önceki" pasif; klavye ile sağ ok
 aynı adımı atıyor. 1440 px'te taşma 344 px, ok davranışı aynı. Görüntüler
-	ests/ekran/adim10/.
+tests/ekran/adim10/.
 
 ## Adım 11 — Fare ile tutup çekme
 
@@ -226,11 +226,11 @@ Yapılan iş: Oyun sırası fare ile tutup çekilerek kaydırılabiliyor.
   taşma yoksa gizlenmesi, klavye oku, fare ile çekince sayfanın açılmaması ve
   sıranın kayması, normal tıkla oyun sayfasının açılması sınanıyor.
 
-Değişen dosyalar: arliklar/site.js, arliklar/stil.css,
-	ests/kontrol.py, ILERLEME.md.
+Değişen dosyalar: varliklar/site.js, varliklar/stil.css,
+tests/kontrol.py, ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px) ve yeni
-`check_rail` testleri dahil tümü yeşil. Görüntüler 	ests/ekran/adim11/.
+`check_rail` testleri dahil tümü yeşil. Görüntüler tests/ekran/adim11/.
 
 ## Adım 12 — Ana sayfa üst bölümü
 
@@ -250,11 +250,11 @@ Yapılan iş: Ana sayfanın üst bölümü sadeleştirildi.
 - `feature-actions` içeriği JS ile üretilmiyor; statik HTML. Böylece JS
   kapalıyken de iki buton görünür.
 
-Değişen dosyalar: index.html, arliklar/site.js, arliklar/stil.css,
+Değişen dosyalar: index.html, varliklar/site.js, varliklar/stil.css,
 ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). Tarayıcıda
-`h1` sayısı 1, üst bölüm butonları 2. Görüntüler 	ests/ekran/adim12/.
+`h1` sayısı 1, üst bölüm butonları 2. Görüntüler tests/ekran/adim12/.
 
 ## Adım 13 — İndir → Doğrula → Kur şeridi
 
@@ -270,10 +270,10 @@ Yapılan iş: Ana sayfaya üç adımlı kurulum şeridi eklendi.
   uyumlu (amber vurgu).
 - Hiçbir yeni kütüphane veya dış kaynak kullanılmadı.
 
-Değişen dosyalar: index.html, arliklar/stil.css, ILERLEME.md.
+Değişen dosyalar: index.html, varliklar/stil.css, ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). 360 px'te
-şerit tek sütunda okunaklı. Görüntüler 	ests/ekran/adim13/.
+şerit tek sütunda okunaklı. Görüntüler tests/ekran/adim13/.
 
 ## Adım 14 — SSS akordeonu
 
@@ -291,13 +291,13 @@ Yapılan iş: Sık sorulan sorular bölümü açılır-kapanır akordeona çevri
 - Renkler mevcut palet belirteçlerinden; yeni bağımlılık yok.
 
 Değişen dosyalar: index.html, dizin-olustur.ps1, üretilen oyun sayfaları,
-eriler/*.json, eed.xml, sitemap.xml, arliklar/stil.css,
-	ests/kontrol.py, ILERLEME.md.
+veriler/*.json, feed.xml, sitemap.xml, varliklar/stil.css,
+tests/kontrol.py, ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). Kart tıklama
 testi kapak bağlantısına yönlendirildi (kartın ortası başlık metnine denk
 geldiği için tıklama bağlantıya ulaşmıyordu); davranış değişmedi, test
-gerçek bağlantıyı hedefliyor. Görüntüler 	ests/ekran/adim14/.
+gerçek bağlantıyı hedefliyor. Görüntüler tests/ekran/adim14/.
 
 ## Adım 15 — Detay sayfası: destek tablosu ve sabit indirme kartı
 
@@ -317,13 +317,13 @@ Yapılan iş: Oyun detay sayfasının sağ sütunu ve destek bölümü düzenlen
 - Sağ sütunun kendi yapışkanlığı kaldırıldı; yalnızca indirme grubu
   yapışıyor, böylece "Bilgiler" paneli normal akışta kalıyor.
 
-Değişen dosyalar: dizin-olustur.ps1, arliklar/site.js,
-arliklar/stil.css, üretilen oyun sayfaları, eriler/*.json, eed.xml,
+Değişen dosyalar: dizin-olustur.ps1, varliklar/site.js,
+varliklar/stil.css, üretilen oyun sayfaları, veriler/*.json, feed.xml,
 sitemap.xml, ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). 1440 px'te
 kaydırma sırasında indirme grubu `top: 82px`'te sabit kalıyor; 360 px'te
-`position: static`. Görüntüler 	ests/ekran/adim15/.
+`position: static`. Görüntüler tests/ekran/adim15/.
 
 ## Adım 16 — İndirme sayfası sağ sütunu
 
@@ -344,14 +344,14 @@ dolduruldu ve "İndir" düğmesi en belirgin eylem oldu.
   kurulum adımlarının hemen altına yerleşmiş durumda; bu adımda yalnızca
   sağ sütun ve indirme eylemi değişti.
 
-Değişen dosyalar: dizin-olustur.ps1, arliklar/site.js,
-arliklar/stil.css, üretilen indirme sayfaları, eriler/*.json,
-eed.xml, sitemap.xml, ILERLEME.md.
+Değişen dosyalar: dizin-olustur.ps1, varliklar/site.js,
+varliklar/stil.css, üretilen indirme sayfaları, veriler/*.json,
+feed.xml, sitemap.xml, ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). 1440 px'te
 kaydırma sırasında sağ sütun `top: 82px`'te sabit; 360 px'te
 `position: static` ve düğme 290 px genişlikte görünür. Görüntüler
-	ests/ekran/adim16/.
+tests/ekran/adim16/.
 
 ## Adım 17 — Mobil üst menü ve statik "Destek" bağlantısı
 
@@ -374,13 +374,13 @@ bağlantısı JavaScript enjeksiyonundan statik HTML'e taşındı.
 - Kontrol betiğine `check_nav` eklendi: her sayfada statik "Destek"
   bağlantısı var mı, menü taşıyor/kesiliyor mu (360, 414, 768, 1024 px).
 
-Değişen dosyalar: index.html, yamalar.html, ra.html,
+Değişen dosyalar: index.html, yamalar.html, ara.html,
 hakkinda.html, kurulum.html, detay.html, 404.html,
-arliklar/site.js, arliklar/stil.css, 	ests/kontrol.py,
+varliklar/site.js, varliklar/stil.css, tests/kontrol.py,
 ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px + menü
-kontrolü). Görüntüler 	ests/ekran/adim17/.
+kontrolü). Görüntüler tests/ekran/adim17/.
 
 ## Adım 18 — Title, açıklama, canonical, og:site_name ve favicon
 
@@ -401,11 +401,11 @@ tamamlandı ve bunlar test altına alındı.
   tekil mi, canonical doğru mu, `og:site_name` "Yamalık" mı, favicon
   bağlantısı var mı ve ana sayfa JSON-LD `WebSite` adı doğru mu.
 
-Değişen dosyalar: 404.html, detay.html, 	ests/kontrol.py,
+Değişen dosyalar: 404.html, detay.html, tests/kontrol.py,
 ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; 28 dosyada
-SEO denetimi). Görüntüler 	ests/ekran/adim18/.
+SEO denetimi). Görüntüler tests/ekran/adim18/.
 
 ## Adım 19 — sitemap.xml yalnızca gerçek sayfalar
 
@@ -424,8 +424,43 @@ denetimi otomatikleştirildi.
   durumlarını yakalıyor. Site haritası ile sayfalar bir daha sessizce
   ayrışamaz.
 
-Değişen dosyalar: dizin-olustur.ps1, sitemap.xml, 	ests/kontrol.py,
-üretilen eriler/*.json, eed.xml, ILERLEME.md.
+Değişen dosyalar: dizin-olustur.ps1, sitemap.xml, tests/kontrol.py,
+üretilen veriler/*.json, feed.xml, ILERLEME.md.
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; sitemap
-denetimi 27 adres). Görüntüler 	ests/ekran/adim19/.
+denetimi 27 adres). Görüntüler tests/ekran/adim19/.
+
+## Adım 20 — Ara kontrol
+
+Yapılan iş: 19 adımın sonunda tüm testler çalıştırıldı, sayfaların "sonra"
+görüntüleri alındı ve durum özetlendi.
+
+- `python tests/kontrol.py --shots tests/ekran/sonra` → geçti: 27 sayfa,
+  360/768/1440 px, konsol hatası yok, kırık iç bağlantı/görsel yok,
+  yatay taşma yok, indirme adresleri ve SHA-256 değerleri başlangıçla aynı.
+  Ek olarak `check_rail` (oklar/klavye/fare), `check_nav` (statik Destek,
+  menü taşması), `check_seo` (title/açıklama/canonical/og:site_name/favicon)
+  ve `check_sitemap` (27 adres) yeşil.
+- 360 px ve 1440 px'te ana sayfa, destek, oyun detayı, indirme ve yamalar
+  sayfaları gözle karşılaştırıldı: palet tutarlı (zemin `#111318`, panel
+  `#171a20`, tek amber vurgu), kart sırası, akordeonlar ve sabit indirme
+  kartı beklendiği gibi.
+- `ILERLEME.md` içinde önceki adımların PowerShell here-string ile
+  yazılmasından kalan 42 kontrol karakteri (\t, \x07, \x0b, \x0c) düzeltildi;
+  dosya adları yeniden okunur hâle geldi. İçerik değişmedi.
+
+Bilinen ve sonraki adımlara bırakılan noktalar:
+- Adım 21: ana sayfa SSS'si ve meta açıklamalar hâlâ "3 oyun" diyor; sitede
+  4 oyun var (Round and Round Inc. eksik). Sayılar tek kaynaktan üretilecek.
+- Adım 22: Mind Scanners'ta "Yama v1.0.0" ile paket adındaki "(v1.0.4)"
+  karışıyor; ikincisi oyun sürümü uyumluluğu olarak ayrılacak. Diğer üç
+  oyunda yama sürümü ile oyun sürümü ayrımı doğru görünüyor.
+- Adım 23: `theme-color` hâlâ `#1b2838`; "⌕" düğmesi ile "Arama" menü
+  bağlantısı birlikte duruyor.
+- SCP Türkçe dil paketi (ayrı iş) dosya olarak teslim edildi; bu kurulumda
+  dil seçimi motor/Steam düzeyinde çalışmadığı için oyun içi doğrulama
+  yapılamadı. Sitede buna dair bir iddia yok.
+
+Değişen dosyalar: `ILERLEME.md`, `tests/ekran/sonra/` görüntüleri.
+
+Test sonucu: Tüm kontroller geçti (27 sayfa, 360/768/1440 px).
