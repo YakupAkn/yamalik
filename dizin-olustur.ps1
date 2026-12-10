@@ -1539,6 +1539,7 @@ foreach ($game in $games) {
     $jsonld = Get-JsonLd $titlePlain $descPlain $canonical $(if ($game.kapak) { "$siteUrl/$($game.kapak)" } else { '' }) (@(Get-GameGraph $game $siteUrl) + @(Get-GameFaqGraph $game))
     $content = (Get-Header $kok '' '#detail-root') + "`n" + (Get-GameDetailHtml $game $kok) + "`n" + (Get-GameFaqHtml $game $kok) + "`n" + (Get-Footer $kok)
     $tokens = Get-Tokens $kok 'detay' (Html $titlePlain) (Html $descPlain) $canonical $ogimage $jsonld " data-oyun=""$($game.slug)"""
+    $tokens['OGRTYPE'] = 'article'
     New-Page $tokens (Join-Path $root "oyun/$($game.slug)/index.html") $content
 
     # --- download pages ---
@@ -1571,6 +1572,7 @@ foreach ($game in $games) {
             $pcontent = $pcontent.Replace('<div class="dl-col">', '<div class="dl-col">' + "`n" + $static.Compat)
         }
         $ptokens = Get-Tokens $kok 'indirme' (Html $ptitlePlain) (Html $pdescPlain) $pcanonical $pogimage $pjsonld " data-oyun=""$($game.slug)"" data-paket=""$($patch.dosya)"" data-statik=""1"""
+        $ptokens['OGRTYPE'] = 'product'
         New-Page $ptokens (Join-Path $root "indir/$($game.slug)/$($patch.slug)/index.html") $pcontent
     }
 }

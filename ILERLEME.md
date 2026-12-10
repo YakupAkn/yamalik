@@ -1187,3 +1187,26 @@ Değişen dosyalar: `ara.html`, `dizin-olustur.ps1`, `sitemap.xml`,
 `tests/kontrol.py`, `ILERLEME.md`.
 Test sonucu: Tüm kontroller geçti.
 
+## Denetim turu 2 — Sayfa türüne göre `og:type`
+
+**Bulgu — Tüm sayfalar `og:type=website` bildiriyordu.** Oyun ve indirme
+sayfaları ile rehber yazıları `website` olarak paylaşılıyordu; içerik türü
+sosyal platformlara ve arama motorlarına yanlış aktarılıyordu.
+
+- `dizin-olustur.ps1`: oyun detayı ve blog yazısı `article`, indirme
+  sayfası `product` olarak işaretlendi. Ana sayfa, yamalar, destek,
+  hakkında ve arama `website` kalıyor; kurulum rehberi `article`.
+- `tests/kontrol.py`: `check_seo` artık her sayfanın `og:type` değerini
+  yoluyla eşleştiriyor (oyun/blog/kurulum `article`, indirme `product`,
+  diğerleri `website`).
+
+Doğrulama:
+
+- Oyun `article`, indirme `product`, blog yazısı `article`, ana sayfa
+  `website`.
+- Kontrol betiği geçti (27 sayfa, 360/768/1440 px).
+
+Değişen dosyalar: `dizin-olustur.ps1`, üretilen sayfalar,
+`tests/kontrol.py`, `ILERLEME.md`.
+Test sonucu: Tüm kontroller geçti.
+

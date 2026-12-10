@@ -1241,6 +1241,7 @@ def check_seo(problems):
         desc = re.search(r'<meta name="description" content="(.*?)"', html, re.S)
         canon = re.search(r'<link rel="canonical" href="(.*?)"', html)
         ogsite = re.search(r'<meta property="og:site_name" content="(.*?)"', html)
+        ogtype = re.search(r'<meta property="og:type" content="(.*?)"', html)
         icon = re.search(r'<link rel="icon"[^>]*>', html)
 
         if not title or not title.group(1).strip():
@@ -1261,6 +1262,18 @@ def check_seo(problems):
             problems.append("%s: og:site_name 'Yamalık' değil (%s)" % (rel, ogsite.group(1)))
         if not icon:
             problems.append("%s: favicon bağlantısı yok" % rel)
+
+        beklenen_tip = "website"
+        if rel.startswith("oyun/") or rel == "kurulum.html" or (
+            rel.startswith("blog/") and rel != "blog/index.html"
+        ):
+            beklenen_tip = "article"
+        elif rel.startswith("indir/"):
+            beklenen_tip = "product"
+        if not ogtype:
+            problems.append("%s: og:type yok" % rel)
+        elif ogtype.group(1) != beklenen_tip:
+            problems.append("%s: og:type '%s' değil (%s)" % (rel, beklenen_tip, ogtype.group(1)))
 
     for title, paths in titles.items():
         if len(paths) > 1:
