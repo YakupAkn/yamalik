@@ -1828,6 +1828,50 @@
     }
   }
 
+  function initCardRail() {
+    const list = document.getElementById('cardlist');
+    if (!list) return;
+    const shell = list.closest('.rail-shell') || list.parentElement;
+    const prev = shell.querySelector('[data-rail="prev"]');
+    const next = shell.querySelector('[data-rail="next"]');
+    if (!prev || !next) return;
+
+    function maxScroll() { return list.scrollWidth - list.clientWidth; }
+
+    function step() {
+      const card = list.firstElementChild;
+      if (!card) return list.clientWidth;
+      const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    }
+
+    function update() {
+      const max = maxScroll();
+      shell.classList.toggle('no-overflow', max <= 2);
+      prev.disabled = list.scrollLeft <= 2;
+      next.disabled = list.scrollLeft >= max - 2;
+    }
+
+    function kaydir(yon) {
+      list.scrollBy({ left: yon * step(), behavior: 'smooth' });
+    }
+
+    prev.addEventListener('click', function () { kaydir(-1); });
+    next.addEventListener('click', function () { kaydir(1); });
+    list.addEventListener('scroll', update, { passive: true });
+    list.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight') { event.preventDefault(); kaydir(1); }
+      else if (event.key === 'ArrowLeft') { event.preventDefault(); kaydir(-1); }
+      else if (event.key === 'Home') { event.preventDefault(); list.scrollTo({ left: 0, behavior: 'smooth' }); }
+      else if (event.key === 'End') { event.preventDefault(); list.scrollTo({ left: maxScroll(), behavior: 'smooth' }); }
+    });
+    window.addEventListener('resize', update);
+    if ('MutationObserver' in window) {
+      new MutationObserver(update).observe(list, { childList: true });
+    }
+    update();
+  }
+
   function initHeaderSearch() {
     const forms = document.querySelectorAll('.searchbox');
     const mobile = window.matchMedia('(max-width: 460px)');
@@ -1962,6 +2006,7 @@
   }
 
   injectDestekNav();
+  initCardRail();
   initHeaderSearch();
   const page = document.body.dataset.page;
   if (page === 'magaza') initStore();

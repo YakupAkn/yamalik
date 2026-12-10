@@ -177,3 +177,32 @@ Değişen dosyalar: arliklar/stil.css, index.html, ILERLEME.md.
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px). Tarayıcıda
 ölçüm: 360 px'te kapsayıcı 332 px, içerik 1187 px (kaydırma etkin, 4 kart);
 768 px'te 728/1424; 1440 px'te 1080/1424. Görüntüler 	ests/ekran/adim09/.
+
+## Adım 10 — Sıra ok butonları
+
+Yapılan iş: Yatay oyun sırasına sol/sağ ok butonları eklendi.
+
+- index.html içinde sıra kapsayıcısı ail-shell oldu; ok butonları
+  (ail-prev, ail-next) SVG ok ikonlarıyla bu kabuğun içinde duruyor.
+  Butonlar ria-controls="cardlist" ve anlamlı ria-label taşıyor.
+- site.js'e `initCardRail` eklendi:
+  - oklar bir kart + boşluk kadar yumuşak kaydırıyor;
+  - başta "önceki", sonda "sonraki" pasifleşiyor (`disabled`);
+  - içerik taşmıyorsa kabuğa `no-overflow` sınıfı ekleniyor ve oklar
+    tamamen gizleniyor;
+  - pencere yeniden boyutlandığında ve kartlar yeniden çizildiğinde
+    (MutationObserver) durum güncelleniyor.
+- Liste `tabindex="0"` + `role="region"` ile klavyeyle odaklanabilir;
+  odaktayken sol/sağ ok birer kart, Home/End başa/sona kaydırıyor. Odak
+  halkası sıra kapsayıcısında görünür.
+- Ok butonları temaya uygun: yuvarlak, panel zeminli, üzerine gelince amber.
+  Mobilde 36 px'e küçülüyor.
+
+Değişen dosyalar: arliklar/stil.css, arliklar/site.js, index.html,
+ILERLEME.md.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px).
+Tarayıcıda ölçüm: 360 px'te kaydırma 855 px; "sonraki" bir tıkla 301 px
+kaydırıyor, sonda "sonraki" pasif, başta "önceki" pasif; klavye ile sağ ok
+aynı adımı atıyor. 1440 px'te taşma 344 px, ok davranışı aynı. Görüntüler
+	ests/ekran/adim10/.

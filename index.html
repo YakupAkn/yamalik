@@ -79,7 +79,8 @@
 
   <div class="filter-bar" id="filter-bar"></div>
 
-  <div class="card-grid card-rail" id="cardlist">
+  <div class="rail-shell" id="rail-shell">
+    <div class="card-grid card-rail" id="cardlist" tabindex="0" role="region" aria-label="Oyunlar, yatay kaydırılabilir liste">
 <!--KARTLAR-START-->
 <article class="game-card">
   <a class="card-cover" href="oyun/i-have-no-mouth-and-i-must-scream/">
@@ -154,6 +155,13 @@
 </article>
 
 <!--KARTLAR-END-->
+    </div>
+    <button class="rail-nav rail-prev" type="button" data-rail="prev" aria-label="Önceki oyunlar" aria-controls="cardlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="rail-nav rail-next" type="button" data-rail="next" aria-label="Sonraki oyunlar" aria-controls="cardlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </div>
 
   <section class="seo-sss" aria-label="Sık sorulan sorular">
