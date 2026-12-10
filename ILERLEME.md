@@ -547,3 +547,38 @@ sayfaları, `manifest.webmanifest`, `tests/kontrol.py`, üretilen
 
 Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; menü/arama/
 tema denetimi). Görüntüler `tests/ekran/adim23/`.
+
+## Adım 24 — Filtreler sadeleşti: arama + en fazla 5 ana kategori
+
+Yapılan iş: Oyun listesi ve yama listesindeki filtre çubuğu sabit beş ana
+kategoriye indirildi, yanına arama kutusu eklendi.
+
+- Yeni `ANA_KATEGORILER` / `ANA_KATEGORI_ESLEME` tablosu (`site.js`):
+  ayrıntılı tür etiketleri ana başlıklara toplanıyor. Macera ← Macera,
+  Puanla ve Tıkla; Simülasyon ← Simülasyon, Yönetim, Artımlı; Korku ←
+  Korku, Psikolojik Korku, Hayatta Kalma; Bulmaca ← Bulmaca. Eşlenmeyen
+  bir tür eklenirse oyun "Diğer" altında görünür, böylece hiçbir oyun
+  filtresiz kalmaz.
+- Sonuç: ana sayfa ve "Yamalar" sayfasında sırasıyla Tümü · Macera ·
+  Simülasyon · Korku · Bulmaca. Önceki 10 ayrıntılı çip (Puanla ve Tıkla,
+  Yönetim, Artımlı, Psikolojik Korku, Hayatta Kalma, Birinci Şahıs…)
+  kalktı; bu etiketler kartlarda ve oyun sayfalarında okunmaya devam ediyor.
+- Filtre çubuğuna "Oyun ara" kutusu eklendi: oyun adı, kısa açıklama ve
+  geliştirici içinde Türkçe'ye duyarlı arama yapıyor. Arama ve kategori
+  birlikte çalışıyor; ikisi de adres çubuğuna yazılıyor (`?q=`, `?tur=`).
+- "Yalnızca yaması olanlar" onay kutusu kaldırıldı: dört oyunun da yaması
+  olduğu için hiçbir zaman sonucu değiştirmiyordu; "Yamalar" sayfası zaten
+  yalnızca paketli oyunları listeliyor.
+- Mobilde (≤760 px) arama, çipler ve sıralama tam satır olarak alt alta
+  diziliyor; 360 px'de çipler tek satıra sıkışmıyor.
+- Kontrol betiğine `check_filters` eklendi: iki sayfada da arama kutusu ve
+  erişilebilir adı var mı, çip sayısı Tümü + en fazla 5 mi, arama "mind"
+  için tek sonucu (Mind Scanners) veriyor mu, adres güncelleniyor mu,
+  arama temizlenince tüm kayıtlar dönüyor mu, her kategori boş değil mi ve
+  kategoriler veri kaynağındaki tüm oyunları kapsıyor mu (360 ve 1440 px).
+
+Değişen dosyalar: `varliklar/site.js`, `varliklar/stil.css`,
+`tests/kontrol.py`, `ILERLEME.md`.
+
+Test sonucu: Kontrol betiği geçti (27 sayfa, 360/768/1440 px; filtre
+denetimi). Görüntüler `tests/ekran/adim24/`.

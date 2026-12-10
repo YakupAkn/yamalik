@@ -264,6 +264,91 @@ def check_nav(browser, problems):
         page.close()
 
 
+def check_filters(browser, problems):
+    """Liste filtreleri: arama kutusu + en fazla 5 ana kategori, tüm oyunları kapsar."""
+    data = json.loads((ROOT / "veriler" / "oyunlar.json").read_text(encoding="utf-8"))
+    oyunlar = data.get("oyunlar", [])
+    tum_adlar = [str(g.get("ad") or "") for g in oyunlar]
+    yamali_adlar = [str(g.get("ad") or "") for g in oyunlar if g.get("yamalar")]
+    cases = (
+        ("/", "#cardlist", ".game-card", tum_adlar),
+        ("/yamalar.html", "#patch-list", ".patch-group", yamali_adlar),
+    )
+    for width in (360, 1440):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        try:
+            for path, list_sel, item_sel, beklenen in cases:
+                page.goto(BASE + path, wait_until="networkidle")
+                page.wait_for_timeout(300)
+                info = page.evaluate(
+                    """(sel) => {
+                        const bar = document.getElementById('filter-bar');
+                        const input = bar ? bar.querySelector('input[type="search"]') : null;
+                        const chips = bar ? Array.from(bar.querySelectorAll('.filter-chips .chip')) : [];
+                        return {
+                            aramaVar: !!input,
+                            aramaEtiket: input ? (input.getAttribute('aria-label') || '') : '',
+                            cipler: chips.map(function (c) { return c.textContent.trim(); }),
+                            adet: document.querySelectorAll(sel).length
+                        };
+                    }""",
+                    item_sel,
+                )
+                etiket = "%s %spx" % (path, width)
+                if not info["aramaVar"]:
+                    problems.append("%s: filtre çubuğunda arama kutusu yok" % etiket)
+                elif not info["aramaEtiket"]:
+                    problems.append("%s: filtre aramasının erişilebilir adı yok" % etiket)
+                if len(info["cipler"]) > 6:
+                    problems.append(
+                        "%s: %d filtre çipi var (Tümü + en fazla 5 kategori olmalı)"
+                        % (etiket, len(info["cipler"]))
+                    )
+                if info["adet"] != len(beklenen):
+                    problems.append(
+                        "%s: filtre öncesi %d kayıt görünüyor (%d olmalı)"
+                        % (etiket, info["adet"], len(beklenen))
+                    )
+
+                arama = '#filter-bar input[type="search"]'
+                page.fill(arama, "mind")
+                page.wait_for_timeout(300)
+                metinler = page.eval_on_selector_all(item_sel, "els => els.map(e => e.textContent)")
+                if len(metinler) != 1 or "Mind Scanners" not in metinler[0]:
+                    problems.append("%s: arama 'mind' tek sonuç (Mind Scanners) vermiyor" % etiket)
+                if "q=mind" not in page.url:
+                    problems.append("%s: arama adresi güncellemiyor (%s)" % (etiket, page.url))
+
+                page.fill(arama, "")
+                page.wait_for_timeout(300)
+                if page.locator(item_sel).count() != len(beklenen):
+                    problems.append("%s: arama temizlenince tüm kayıtlar dönmüyor" % etiket)
+
+                # Her kategori en az bir oyun göstermeli; kategorilerin birleşimi
+                # veri kaynağındaki oyunların tamamını kapsamalı.
+                chips = page.locator("#filter-bar .filter-chips .chip")
+                gorulen = set()
+                for i in range(1, chips.count()):
+                    chips.nth(i).click()
+                    page.wait_for_timeout(250)
+                    parcalar = page.eval_on_selector_all(item_sel, "els => els.map(e => e.textContent)")
+                    if not parcalar:
+                        problems.append(
+                            "%s: '%s' kategorisi boş sonuç veriyor" % (etiket, info["cipler"][i])
+                        )
+                    for parca in parcalar:
+                        for ad in beklenen:
+                            if ad in parca:
+                                gorulen.add(ad)
+                eksik = [ad for ad in beklenen if ad not in gorulen]
+                if eksik:
+                    problems.append(
+                        "%s: kategoriler şu oyunları kapsamıyor: %s" % (etiket, ", ".join(eksik))
+                    )
+        finally:
+            page.close()
+
+
 def check_seo(problems):
     """Her sayfada benzersiz title/açıklama, doğru canonical, og:site_name ve favicon."""
     site = "https://yakupakn.github.io/yamalik/"
@@ -526,6 +611,7 @@ def run(shots=None, update_baseline=False):
                         problems.append("%s %spx yatay taşma: %spx" % (path, width, overflow))
             check_rail(browser, problems)
             check_nav(browser, problems)
+            check_filters(browser, problems)
             browser.close()
     finally:
         server.terminate()

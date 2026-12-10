@@ -303,6 +303,47 @@
       .replace(/-+$/g, '');
   }
 
+  // Filtreler en fazla beş ana kategoride toplanır. Ayrıntılı tür etiketleri
+  // kartlarda ve oyun sayfalarında olduğu gibi kalır; burada yalnızca ana
+  // başlıklar kullanılır. Eşlenmeyen bir tür varsa oyun "Diğer" altına düşer.
+  const ANA_KATEGORILER = ['Macera', 'Simülasyon', 'Korku', 'Bulmaca', 'Diğer'];
+  const ANA_KATEGORI_ESLEME = {
+    'Macera': 'Macera',
+    'Puanla ve Tıkla': 'Macera',
+    'Simülasyon': 'Simülasyon',
+    'Yönetim': 'Simülasyon',
+    'Artımlı': 'Simülasyon',
+    'Korku': 'Korku',
+    'Psikolojik Korku': 'Korku',
+    'Hayatta Kalma': 'Korku',
+    'Bulmaca': 'Bulmaca'
+  };
+
+  function mainCategories(game) {
+    const list = [];
+    (Array.isArray(game.turler) ? game.turler : []).forEach(function (label) {
+      const main = ANA_KATEGORI_ESLEME[label];
+      if (main && list.indexOf(main) === -1) list.push(main);
+    });
+    if (!list.length) list.push('Diğer');
+    return list;
+  }
+
+  function categoryOrder(a, b) {
+    const ia = ANA_KATEGORILER.indexOf(a);
+    const ib = ANA_KATEGORILER.indexOf(b);
+    if (ia !== -1 || ib !== -1) {
+      return (ia === -1 ? ANA_KATEGORILER.length : ia) - (ib === -1 ? ANA_KATEGORILER.length : ib);
+    }
+    return a.localeCompare(b, 'tr');
+  }
+
+  function gameMatchesQuery(game, term) {
+    if (!term) return true;
+    const text = [game.ad, game.kisa, game.gelistirici].filter(Boolean).join(' ');
+    return trLower(text).indexOf(trLower(term)) !== -1;
+  }
+
   function readQuery() {
     try {
       return new URLSearchParams(window.location.search);
@@ -324,6 +365,21 @@
   function buildFilterBar(container, config, state, onChange) {
     if (!container) return;
     clear(container);
+
+    if (config.search) {
+      const searchWrap = el('div', 'filter-search');
+      const input = el('input');
+      input.type = 'search';
+      input.value = state.arama || '';
+      input.placeholder = 'Oyun ara';
+      input.setAttribute('aria-label', 'Oyun ara');
+      input.addEventListener('input', function () {
+        state.arama = input.value.trim();
+        onChange();
+      });
+      searchWrap.appendChild(input);
+      container.appendChild(searchWrap);
+    }
 
     const chips = el('div', 'filter-chips');
     const all = el('button', 'chip', 'Tümü');
@@ -361,20 +417,6 @@
     }
 
     container.appendChild(chips);
-
-    if (config.onlyPatched) {
-      const wrap = el('label', 'filter-toggle');
-      const box = el('input');
-      box.type = 'checkbox';
-      box.checked = !!state.yamali;
-      box.addEventListener('change', function () {
-        state.yamali = box.checked;
-        onChange();
-      });
-      wrap.appendChild(box);
-      wrap.appendChild(document.createTextNode(' Yalnızca yaması olanlar'));
-      container.appendChild(wrap);
-    }
 
     if (config.sort) {
       const select = el('select', 'filter-select');
@@ -423,7 +465,7 @@
 
   function gameHasTur(game, turSlug) {
     if (!turSlug) return true;
-    return (Array.isArray(game.turler) ? game.turler : []).some(function (label) {
+    return mainCategories(game).some(function (label) {
       return paramSlug(label) === turSlug;
     });
   }
@@ -477,38 +519,38 @@
       const query = readQuery();
       const turler = [];
       games.forEach(function (game) {
-        (Array.isArray(game.turler) ? game.turler : []).forEach(function (label) {
-          if (label && turler.indexOf(label) === -1) turler.push(label);
+        mainCategories(game).forEach(function (label) {
+          if (turler.indexOf(label) === -1) turler.push(label);
         });
       });
-      turler.sort(function (a, b) { return a.localeCompare(b, 'tr'); });
+      turler.sort(categoryOrder);
 
       const state = {
         tur: paramSlug(query.get('tur') || ''),
-        sirala: query.get('sirala') || 'yeni',
-        yamali: query.get('yamali') === '1'
+        arama: query.get('q') || '',
+        sirala: query.get('sirala') || 'yeni'
       };
 
       function render() {
         const visible = games.filter(function (game) {
           if (!gameHasTur(game, state.tur)) return false;
-          if (state.yamali && !(Array.isArray(game.yamalar) && game.yamalar.length)) return false;
+          if (!gameMatchesQuery(game, state.arama)) return false;
           return true;
         });
         clear(list);
         if (!visible.length) {
-          showState(list, 'Bu filtreye uyan oyun yok', 'Başka bir tür seç veya filtreyi temizle.');
+          showState(list, 'Bu filtreye uyan oyun yok', 'Başka bir kategori seç veya aramayı temizle.');
         } else {
           sortGames(visible, state.sirala).forEach(function (game) {
             list.appendChild(gameCard(game));
           });
         }
         writeQuery('tur', state.tur);
+        writeQuery('q', state.arama);
         writeQuery('sirala', state.sirala === 'yeni' ? '' : state.sirala);
-        writeQuery('yamali', state.yamali ? '1' : '');
       }
 
-      buildFilterBar(bar, { turler: turler, sort: true, onlyPatched: true }, state, render);
+      buildFilterBar(bar, { turler: turler, search: true, sort: true }, state, render);
 
       const pillGames = document.getElementById('pill-games');
       const pillPatches = document.getElementById('pill-patches');
@@ -566,14 +608,15 @@
       const query = readQuery();
       const turler = [];
       withPatches.forEach(function (game) {
-        (Array.isArray(game.turler) ? game.turler : []).forEach(function (label) {
-          if (label && turler.indexOf(label) === -1) turler.push(label);
+        mainCategories(game).forEach(function (label) {
+          if (turler.indexOf(label) === -1) turler.push(label);
         });
       });
-      turler.sort(function (a, b) { return a.localeCompare(b, 'tr'); });
+      turler.sort(categoryOrder);
 
       const state = {
         tur: paramSlug(query.get('tur') || ''),
+        arama: query.get('q') || '',
         sirala: query.get('sirala') || 'yeni'
       };
 
@@ -591,11 +634,13 @@
 
       function render() {
         clear(root);
-        const filtered = withPatches.filter(function (game) { return gameHasTur(game, state.tur); });
+        const filtered = withPatches.filter(function (game) {
+          return gameHasTur(game, state.tur) && gameMatchesQuery(game, state.arama);
+        });
         const ordered = sortGames(filtered, state.sirala);
 
         if (!ordered.length) {
-          showState(root, 'Bu filtreye uyan yama yok', 'Başka bir tür seç veya filtreyi temizle.');
+          showState(root, 'Bu filtreye uyan yama yok', 'Başka bir kategori seç veya aramayı temizle.');
         }
 
         ordered.forEach(function (game) {
@@ -632,6 +677,7 @@
         });
 
         writeQuery('tur', state.tur);
+        writeQuery('q', state.arama);
         writeQuery('sirala', state.sirala === 'yeni' ? '' : state.sirala);
 
         const total = ordered.reduce(function (sum, game) { return sum + game.yamalar.length; }, 0);
@@ -641,7 +687,7 @@
         if (statPatches) statPatches.textContent = total;
       }
 
-      buildFilterBar(bar, { turler: turler, sort: true }, state, render);
+      buildFilterBar(bar, { turler: turler, search: true, sort: true }, state, render);
       render();
     } catch (error) {
       showState(root, 'Veri yüklenemedi', 'veriler/oyunlar.json okunamadı. Dizin betiğini yeniden çalıştır.');

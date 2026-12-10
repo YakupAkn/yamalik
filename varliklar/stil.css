@@ -1404,16 +1404,19 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
   color: var(--on-accent);
   font-weight: 700;
 }
-.filter-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--text-body);
+.filter-search { flex: 0 1 220px; min-width: 150px; }
+.filter-search input {
+  width: 100%;
+  background: var(--sunken);
+  border: 1px solid var(--border);
+  color: var(--text-bright);
+  font: inherit;
   font-size: var(--fs-12);
-  white-space: nowrap;
-  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 5px;
 }
-.filter-toggle input { accent-color: var(--accent); width: 15px; height: 15px; }
+.filter-search input::placeholder { color: var(--text-soft-5); }
+.filter-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .filter-select {
   background: var(--sunken);
   border: 1px solid var(--border);
@@ -1633,6 +1636,10 @@ h1, h2, h3 { color: var(--text-strong); line-height: 1.2; }
 
 @media (max-width: 760px) {
   .searchbox { min-width: 190px; flex: 1; }
+  .filter-bar { gap: 10px; }
+  .filter-search { flex: 1 1 100%; }
+  .filter-chips { flex: 1 1 100%; }
+  .filter-select { flex: 1 1 100%; }
   .feature { min-height: 0; }
   .feature .wrap { padding-top: 36px; padding-bottom: 34px; }
   .feature::after { background: linear-gradient(180deg, var(--stage-72), var(--stage-95)); }
