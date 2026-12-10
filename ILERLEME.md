@@ -1155,3 +1155,35 @@ Doğrulama:
 Değişen dosyalar: `ILERLEME.md`, `tests/ekran/adim40/`.
 Test sonucu: Tüm kontroller geçti.
 
+## Denetim turu 1 — Arama sayfası ve sitemap `lastmod`
+
+PLAN'ın 40 sonrası denetim turu kapsamında site bir kez daha gözden
+geçirildi. İki gerçek bulgu düzeltildi.
+
+**Bulgu 1 — Arama sonuç sayfası dizine açıktı.** `ara.html` sitemap'te yer
+alıyordu ve `noindex` taşımıyordu. `?q=` ile sonsuz sayıda sonuç adresi
+oluşabildiği için arama sayfaları genelde dizine alınmaz.
+
+- `ara.html`: `<meta name="robots" content="noindex, follow">` eklendi.
+- `dizin-olustur.ps1`: `ara.html` sitemap listesinden çıkarıldı.
+
+**Bulgu 2 — Statik sayfaların `lastmod` değeri her üretimde "bugün"
+oluyordu.** Bu, arama motorlarına sayfaların sürekli değiştiği sinyalini
+veriyordu.
+
+- `dizin-olustur.ps1`: `Get-SonDegisiklik` eklendi. Statik sayfaların
+  (`/`, `yamalar`, `destek`, `hakkinda`, `kurulum`, `blog/`) `lastmod`
+  değeri artık dosyanın son git commit tarihinden geliyor; git yoksa dosya
+  değişiklik zamanına düşüyor.
+- `tests/kontrol.py`: sitemap `lastmod` değerlerinin `YYYY-MM-DD`
+  biçiminde ve gelecekte olmadığı doğrulanıyor.
+
+Doğrulama:
+
+- `sitemap.xml`: 26 adres; `ara.html`, `404.html`, `detay.html` yok.
+- Kontrol betiği geçti (27 sayfa, 360/768/1440 px).
+
+Değişen dosyalar: `ara.html`, `dizin-olustur.ps1`, `sitemap.xml`,
+`tests/kontrol.py`, `ILERLEME.md`.
+Test sonucu: Tüm kontroller geçti.
+

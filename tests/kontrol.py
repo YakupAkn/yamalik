@@ -15,6 +15,7 @@ Kontroller:
 """
 
 import argparse
+import datetime
 import html as html_module
 import json
 import os
@@ -1298,6 +1299,13 @@ def check_sitemap(problems):
     locs = re.findall(r"<loc>(.*?)</loc>", xml)
     if len(locs) != len(set(locs)):
         problems.append("sitemap.xml: tekrarlanan adres var")
+
+    bugun = datetime.date.today().isoformat()
+    for mod in re.findall(r"<lastmod>(.*?)</lastmod>", xml):
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", mod):
+            problems.append("sitemap.xml: geçersiz lastmod biçimi (%s)" % mod)
+        elif mod > bugun:
+            problems.append("sitemap.xml: gelecekteki lastmod (%s)" % mod)
 
     def dosya(url):
         if not url.startswith(site):

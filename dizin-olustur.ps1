@@ -1825,10 +1825,27 @@ Write-Utf8NoBom (Join-Path $root 'feed.xml') $feed.ToString()
 # ---------------------------------------------------------------------------
 # Sitemap + robots
 # ---------------------------------------------------------------------------
+# Statik sayfaların lastmod değeri dosyanın son git commit tarihinden gelir;
+# böylece her üretimde "bugün" yazıp arama motorlarına yanlış sinyal
+# gönderilmez. Git yoksa dosya değişiklik zamanına düşer.
+function Get-SonDegisiklik([string]$rel) {
+    $tam = Join-Path $root $rel
+    try {
+        $gitTarih = & git -C $root log -1 --format=%cs -- $rel 2>$null
+        if ($LASTEXITCODE -eq 0 -and $gitTarih -match '^\d{4}-\d{2}-\d{2}$') {
+            return $gitTarih
+        }
+    } catch {
+        # git yoksa aşağıdaki dosya tarihine düşülür
+    }
+    if (Test-Path $tam) { return (Get-Item $tam).LastWriteTime.ToString('yyyy-MM-dd') }
+    return (Get-Date).ToString('yyyy-MM-dd')
+}
+
 $urls = New-Object System.Collections.ArrayList
-[void]$urls.Add([pscustomobject]@{ loc = "$siteUrl/"; mod = (Get-Date).ToString('yyyy-MM-dd') })
-foreach ($page in @('yamalar.html', 'destek.html', 'hakkinda.html', 'kurulum.html', 'ara.html', 'blog/')) {
-    [void]$urls.Add([pscustomobject]@{ loc = "$siteUrl/$page"; mod = (Get-Date).ToString('yyyy-MM-dd') })
+[void]$urls.Add([pscustomobject]@{ loc = "$siteUrl/"; mod = (Get-SonDegisiklik 'index.html') })
+foreach ($page in @('yamalar.html', 'destek.html', 'hakkinda.html', 'kurulum.html', 'blog/')) {
+    [void]$urls.Add([pscustomobject]@{ loc = "$siteUrl/$page"; mod = (Get-SonDegisiklik $page) })
 }
 foreach ($game in $games) {
     [void]$urls.Add([pscustomobject]@{ loc = "$siteUrl/oyun/$($game.slug)/"; mod = $game.guncelleme })
