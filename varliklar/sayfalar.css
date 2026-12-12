@@ -473,6 +473,67 @@
   line-height: 1.55;
 }
 .akis-adim a { color: var(--link); }
+
+/* ---------- Kurulum yardımcısı tanıtım kutusu ---------- */
+.yardimci {
+  position: relative;
+  margin: 26px 0 6px;
+  padding: 26px 26px 24px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(242, 181, 68, .12), transparent 55%),
+    var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.yardimci-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+.yardimci h2 {
+  margin: 0;
+  font-size: var(--fs-28);
+  color: var(--white);
+}
+.yardimci > p {
+  margin: 0 0 12px;
+  max-width: 68ch;
+  color: var(--text-body);
+  font-size: var(--fs-16);
+}
+.yardimci .feature-list { margin: 0 0 18px; }
+.yardimci-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.yardimci-hash {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-14);
+  overflow-wrap: anywhere;
+}
+.yardimci-hash code {
+  color: var(--text-soft-6);
+  background: var(--code-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: var(--fs-14);
+}
+.yardimci-not {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+@media (max-width: 640px) {
+  .yardimci { padding: 20px 18px; }
+  .yardimci h2 { font-size: var(--fs-20); }
+  .yardimci-actions .btn { width: 100%; justify-content: center; }
+}
 @media (max-width: 820px) {
   .akis { grid-template-columns: 1fr; gap: 10px; }
   .akis-adim:not(:last-child)::after { display: none; }
