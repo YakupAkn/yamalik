@@ -1,6 +1,6 @@
 {
     "surum":  1,
-    "guncelleme":  "2026-12-12 17:33",
+    "guncelleme":  "2026-12-12 21:18",
     "yazilar":  [
                     {
                         "slug":  "scp-multiplayer-turkce-yama",
@@ -412,7 +412,7 @@
                                        "Kuruluma başlamadan önce oyunu tamamen kapat ve `Mind Scanners_Data` klasörünün bir yedeğini al. Bu klasör, oyunun kurulu olduğu yerde Steam üzerinden bulunabilir.",
                                        "İndirdiğin `Mind-Scanners-Turkce-Yama.zip` paketini aç. İçindeki iki dosyayı `Mind Scanners_Data` klasörüne kopyala ve var olan dosyaların üzerine yaz.",
                                        "Oyunu açtıktan sonra Ayarlar menüsünden Dil bölümüne gir ve Türkçe seç. Arayüz ve diyaloglar artık Türkçe görünecek.",
-                                       "Steam üzerinden dosya doğrulaması yaparsan yama silinir; bu durumda zip paketini yeniden uygulaman yeterli. `system_sheet.csv` kaynak çeviri tablosudur, doğrudan oyuna kopyalanmaz."
+                                       "Steam üzerinden dosya doğrulaması yaparsan yama silinir; bu durumda zip paketini yeniden uygulaman yeterli."
                                    ],
                         "kapak":  "blogu/mind-scanners-kurulum/kapak.jpg"
                     },

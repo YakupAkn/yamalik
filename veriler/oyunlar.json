@@ -1,6 +1,6 @@
 {
     "surum":  2,
-    "guncelleme":  "2026-12-12 17:33",
+    "guncelleme":  "2026-12-12 21:18",
     "oyunlar":  [
                     {
                         "slug":  "i-have-no-mouth-and-i-must-scream",
@@ -169,7 +169,7 @@
                                    ],
                         "aciklama":  [
                                          "Mind Scanners, bürokratik bir distopyada geçen bir zihin tarama simülasyonu. Hastaları dinliyor, zihinlerini tarıyor ve toplumun normlarına uyup uymadıklarına karar veriyorsun. Her karar hem hastanın hem de senin hikâyeni değiştiriyor.",
-                                         "Türkçe çalışma; menü, arayüz, diyalog ve görev metinleri dahil 5.854 satırın tamamını kapsıyor. Kurulum paketi, oyunun v1.0.4 sürümündeki `resources.assets` ve `level1` dosyalarına uygulanmış hâli içerir. `system_sheet.csv` ise yamanın kaynak çeviri tablosudur."
+                                         "Türkçe çalışma; menü, arayüz, diyalog ve görev metinleri dahil 5.854 satırın tamamını kapsıyor. Kurulum paketi, oyunun v1.0.4 sürümündeki `resources.assets` ve `level1` dosyalarına uygulanmış hâli içerir."
                                      ],
                         "ozellikler":  [
                                            "Menü ve arayüz",
@@ -189,7 +189,6 @@
                                     ],
                         "notlar":  [
                                        "Kurulum paketi Mind Scanners v1.0.4 için hazırlandı.",
-                                       "`system_sheet.csv` kaynak çeviri tablosudur; doğrudan oyuna kopyalanmaz. Uygulanmış hâli zip içindeki `resources.assets` ve `level1` dosyalarıdır.",
                                        "Tabloda boş veya İngilizce bırakılmış satır yok; 4.252 satırda Türkçe karakter bulunuyor."
                                    ],
                         "istatistikler":  [
@@ -225,8 +224,7 @@
                                                   "tarih":  "2026-12-06",
                                                   "maddeler":  [
                                                                    "Menü, arayüz, diyalog ve görev metinleri dahil 5.854 satır Türkçeye çevrildi.",
-                                                                   "v1.0.4 uyumlu `resources.assets` + `level1` kurulum paketi hazırlandı.",
-                                                                   "Kaynak çeviri tablosu `system_sheet.csv` olarak eklendi; parantezli dosya adı kaldırıldı."
+                                                                   "v1.0.4 uyumlu `resources.assets` + `level1` kurulum paketi hazırlandı."
                                                                ]
                                               }
                                           ],
@@ -246,22 +244,6 @@
                                             "dogrulama":  "",
                                             "dogrulamaT":  "",
                                             "sayfa":  "indir/mind-scanners/mind-scanners-turkce-yama/"
-                                        },
-                                        {
-                                            "ad":  "Çeviri Tablosu",
-                                            "slug":  "system-sheet",
-                                            "dosya":  "system_sheet.csv",
-                                            "yol":  "indirler/system_sheet.csv",
-                                            "boyut":  "4 MB",
-                                            "bayt":  4182118,
-                                            "uzanti":  "csv",
-                                            "aciklama":  "5.854 satırlık kaynak çeviri tablosu; id, en ve tr sütunları.",
-                                            "tarih":  "2026-12-06",
-                                            "harici":  true,
-                                            "sha256":  "b020fd0200a8d9d0f0aae9a19f0ce7312f098de5064d6779eed78eccfb045f3f",
-                                            "dogrulama":  "",
-                                            "dogrulamaT":  "",
-                                            "sayfa":  "indir/mind-scanners/system-sheet/"
                                         }
                                     ],
                         "guncelleme":  "2026-12-06",

@@ -1,6 +1,6 @@
 {
     "surum":  1,
-    "guncelleme":  "2026-12-12 17:33",
+    "guncelleme":  "2026-12-12 21:18",
     "kayitlar":  [
                      {
                          "slug":  "i-have-no-mouth-and-i-must-scream",
@@ -16,7 +16,7 @@
                          "ad":  "Mind Scanners",
                          "kisa":  "Distopik bir toplumda zihin taraması yapan psikiyatr rolündesin; hastaların diyalogları ve arayüz Türkçe.",
                          "kapak":  "oyunlar/mind-scanners/kapak.jpg",
-                         "metin":  "Mind Scanners Distopik bir toplumda zihin taraması yapan psikiyatr rolündesin; hastaların diyalogları ve arayüz Türkçe. The Outer Zone 1.0.0 Simülasyon Macera Bulmaca Menü ve arayüz Diyaloglar Görev metinleri Kurulum paketi v1.0.4 uyumlu 5.854 satır %100 dolu çeviri Türkçe Yama (v1.0.4) Oyun v1.0.4 uyumlu resources.assets + level1 kurulum paketi. Çeviri Tablosu 5.854 satırlık kaynak çeviri tablosu; id, en ve tr sütunları."
+                         "metin":  "Mind Scanners Distopik bir toplumda zihin taraması yapan psikiyatr rolündesin; hastaların diyalogları ve arayüz Türkçe. The Outer Zone 1.0.0 Simülasyon Macera Bulmaca Menü ve arayüz Diyaloglar Görev metinleri Kurulum paketi v1.0.4 uyumlu 5.854 satır %100 dolu çeviri Türkçe Yama (v1.0.4) Oyun v1.0.4 uyumlu resources.assets + level1 kurulum paketi."
                      },
                      {
                          "slug":  "round-and-round-inc",
@@ -138,7 +138,7 @@
                          "ad":  "Mind Scanners Türkçe yama nasıl kurulur?",
                          "kisa":  "v1.0.4 uyumlu kurulum paketi iki dosyadan oluşuyor: resources.assets ve level1. Adım adım kurulum rehberi.",
                          "kapak":  "blogu/mind-scanners-kurulum/kapak.jpg",
-                         "metin":  "Mind Scanners Türkçe yama nasıl kurulur? v1.0.4 uyumlu kurulum paketi iki dosyadan oluşuyor: resources.assets ve level1. Adım adım kurulum rehberi. Mind Scanners kurulum rehber Mind Scanners Türkçe yaması, oyunun v1.0.4 sürümü için hazırlandı. Paket, çevirinin uygulanmış hâli olan `resources.assets` ve `level1` dosyalarını içeriyor. Kuruluma başlamadan önce oyunu tamamen kapat ve `Mind Scanners_Data` klasörünün bir yedeğini al. Bu klasör, oyunun kurulu olduğu yerde Steam üzerinden bulunabilir. İndirdiğin `Mind-Scanners-Turkce-Yama.zip` paketini aç. İçindeki iki dosyayı `Mind Scanners_Data` klasörüne kopyala ve var olan dosyaların üzerine yaz. Oyunu açtıktan sonra Ayarlar menüsünden Dil bölümüne gir ve Türkçe seç. Arayüz ve diyaloglar artık Türkçe görünecek. Steam üzerinden dosya doğrulaması yaparsan yama silinir; bu durumda zip paketini yeniden uygulaman yeterli. `system_sheet.csv` kaynak çeviri tablosudur, doğrudan oyuna kopyalanmaz.",
+                         "metin":  "Mind Scanners Türkçe yama nasıl kurulur? v1.0.4 uyumlu kurulum paketi iki dosyadan oluşuyor: resources.assets ve level1. Adım adım kurulum rehberi. Mind Scanners kurulum rehber Mind Scanners Türkçe yaması, oyunun v1.0.4 sürümü için hazırlandı. Paket, çevirinin uygulanmış hâli olan `resources.assets` ve `level1` dosyalarını içeriyor. Kuruluma başlamadan önce oyunu tamamen kapat ve `Mind Scanners_Data` klasörünün bir yedeğini al. Bu klasör, oyunun kurulu olduğu yerde Steam üzerinden bulunabilir. İndirdiğin `Mind-Scanners-Turkce-Yama.zip` paketini aç. İçindeki iki dosyayı `Mind Scanners_Data` klasörüne kopyala ve var olan dosyaların üzerine yaz. Oyunu açtıktan sonra Ayarlar menüsünden Dil bölümüne gir ve Türkçe seç. Arayüz ve diyaloglar artık Türkçe görünecek. Steam üzerinden dosya doğrulaması yaparsan yama silinir; bu durumda zip paketini yeniden uygulaman yeterli.",
                          "href":  "blog/mind-scanners-kurulum/"
                      },
                      {

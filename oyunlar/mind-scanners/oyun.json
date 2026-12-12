@@ -11,7 +11,7 @@
     ],
     "aciklama": [
         "Mind Scanners, bürokratik bir distopyada geçen bir zihin tarama simülasyonu. Hastaları dinliyor, zihinlerini tarıyor ve toplumun normlarına uyup uymadıklarına karar veriyorsun. Her karar hem hastanın hem de senin hikâyeni değiştiriyor.",
-        "Türkçe çalışma; menü, arayüz, diyalog ve görev metinleri dahil 5.854 satırın tamamını kapsıyor. Kurulum paketi, oyunun v1.0.4 sürümündeki `resources.assets` ve `level1` dosyalarına uygulanmış hâli içerir. `system_sheet.csv` ise yamanın kaynak çeviri tablosudur."
+        "Türkçe çalışma; menü, arayüz, diyalog ve görev metinleri dahil 5.854 satırın tamamını kapsıyor. Kurulum paketi, oyunun v1.0.4 sürümündeki `resources.assets` ve `level1` dosyalarına uygulanmış hâli içerir."
     ],
     "ozellikler": [
         "Menü ve arayüz",
@@ -31,7 +31,6 @@
     ],
     "notlar": [
         "Kurulum paketi Mind Scanners v1.0.4 için hazırlandı.",
-        "`system_sheet.csv` kaynak çeviri tablosudur; doğrudan oyuna kopyalanmaz. Uygulanmış hâli zip içindeki `resources.assets` ve `level1` dosyalarıdır.",
         "Tabloda boş veya İngilizce bırakılmış satır yok; 4.252 satırda Türkçe karakter bulunuyor."
     ],
     "istatistikler": [
@@ -74,8 +73,7 @@
             "tarih": "2026-12-06",
             "maddeler": [
                 "Menü, arayüz, diyalog ve görev metinleri dahil 5.854 satır Türkçeye çevrildi.",
-                "v1.0.4 uyumlu `resources.assets` + `level1` kurulum paketi hazırlandı.",
-                "Kaynak çeviri tablosu `system_sheet.csv` olarak eklendi; parantezli dosya adı kaldırıldı."
+                "v1.0.4 uyumlu `resources.assets` + `level1` kurulum paketi hazırlandı."
             ]
         }
     ],
@@ -84,19 +82,13 @@
         "Mind-Scanners-Turkce-Yama.zip": {
             "url": "https://github.com/YakupAkn/yamalik/releases/download/mind-scanners-v1.0.0/Mind-Scanners-Turkce-Yama.zip",
             "sha256": "db7218608abae8ca2163cf1cc54443079be0286ea062c049a80384bdd7302646"
-        },
-        "system_sheet.csv": {
-            "url": "https://github.com/YakupAkn/yamalik/releases/download/mind-scanners-v1.0.0/system_sheet.csv",
-            "sha256": "b020fd0200a8d9d0f0aae9a19f0ce7312f098de5064d6779eed78eccfb045f3f"
         }
     },
     "yamaAdlari": {
-        "Mind-Scanners-Turkce-Yama.zip": "Türkçe Yama (v1.0.4)",
-        "system_sheet.csv": "Çeviri Tablosu"
+        "Mind-Scanners-Turkce-Yama.zip": "Türkçe Yama (v1.0.4)"
     },
     "yamaAciklamalari": {
-        "Mind-Scanners-Turkce-Yama.zip": "Oyun v1.0.4 uyumlu resources.assets + level1 kurulum paketi.",
-        "system_sheet.csv": "5.854 satırlık kaynak çeviri tablosu; id, en ve tr sütunları."
+        "Mind-Scanners-Turkce-Yama.zip": "Oyun v1.0.4 uyumlu resources.assets + level1 kurulum paketi."
     },
     "platformlar": [
         "PC",

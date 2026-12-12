@@ -229,7 +229,7 @@ değiştirilmez.
 Yama dosyaları depoda tutulmaz. Her sürüm bir GitHub Release olarak yayınlanır:
 
 - `scp-cb-v1.1.0` — `SCP-CB-Turkce-Yama.zip`, `SCP_Turkce_Gorseller_v2.zip`
-- `mind-scanners-v1.0.0` — `Mind-Scanners-Turkce-Yama.zip`, `system_sheet.csv`
+- `mind-scanners-v1.0.0` — `Mind-Scanners-Turkce-Yama.zip`
 
 `oyun.json` içindeki `hariciYamalar` alanı dosya adını indirme adresine ve
 SHA-256 özetine bağlar:
@@ -332,10 +332,6 @@ gh release upload <etiket> <yeni-dosya> --clobber
 - `Mind-Scanners-Turkce-Yama.zip` — v1.0.4 için kurulum paketi. Zip içindeki
   `resources.assets` ve `level1` dosyaları oyunun `Mind Scanners_Data`
   klasörüne çıkarılır; ardından Ayarlar > Dil bölümünden Türkçe seçilir.
-- `system_sheet.csv` — 5.854 satırlık kaynak çeviri tablosu. `id` ve `en`
-  sütunları kaynaktır; Türkçe karşılıklar `tr` sütunundadır. CSV doğrudan
-  oyuna kopyalanmaz; uygulanmış hâli kurulum paketindeki iki dosyadır.
-
 ## Yasal not
 
 Bu sitedeki indirmeler oyunların tam sürümünü içermez. Yalnızca Türkçe yama
