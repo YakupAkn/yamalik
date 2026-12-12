@@ -2,3 +2,7 @@
 # Yerel kopyalar onizleme icin diskte kalabilir, depoya girmez.
 oyunlar/*/yamalar/*
 PLAN.md
+
+# Yerel calisma artefaktlari
+files.zip
+
